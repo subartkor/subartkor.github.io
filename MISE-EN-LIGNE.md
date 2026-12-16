@@ -1,55 +1,76 @@
-# Mettre le site en ligne et le confier à ton ami
+# Galerie de Julien : guide
 
-Tout est gratuit : GitHub (stockage et hébergement du site) + Pages CMS (l'espace admin).
-Ton ami n'a besoin que de son e-mail : pas de compte GitHub, pas de code.
+- **Site** : https://sanaeb.github.io/galerie/
+- **Admin** : https://app.pagescms.org (projet « galerie »)
+- **Code** : dépôt GitHub `sanaeb/galerie` (compte de Sanae, qui s'occupe de la partie technique)
 
-## Étape 1 — Toi, une seule fois (environ 15 minutes, sur ordinateur)
+## Déjà fait
 
-1. Crée un compte gratuit sur github.com.
-2. Clique « New repository ». Nom : `galerie` (ou le nom de la galerie). Choisis **Public**. Crée-le.
-3. Clique « uploading an existing file » et glisse **tout le contenu** du dossier `site-pro`
-   (y compris le fichier caché `.pages.yml` : sur Mac, Cmd + Maj + . pour l'afficher). Valide (« Commit changes »).
-4. Dans le dépôt : Settings → Pages → Source : « Deploy from a branch », branche `main`, dossier `/ (root)` → Save.
-   Après une ou deux minutes, le site est en ligne à `https://TON-PSEUDO.github.io/galerie/`.
-5. Va sur **app.pagescms.org**, connecte-toi avec GitHub, autorise l'accès au dépôt `galerie`.
-6. Dans Pages CMS, ouvre le dépôt → **Collaborators** → invite l'e-mail de ton ami.
+- Le site est en ligne, hébergé gratuitement par GitHub Pages sur le compte de Sanae.
+- L'admin Pages CMS est installé sur le dépôt `galerie`.
+- Julien est invité comme collaborateur.
+- Chaque enregistrement dans l'admin republie le site automatiquement en 1 à 2 minutes. Les photos sont réduites et compressées au passage.
 
-## Étape 2 — Ton ami, depuis son téléphone
+## Julien : première connexion (téléphone)
 
-1. Il ouvre l'e-mail d'invitation, puis **app.pagescms.org** (il peut l'ajouter à son écran d'accueil).
-2. **Tableaux** : « Ajouter » → titre, photo (appareil photo ou galerie), prix, format, statut → **Enregistrer**.
-   Pour modifier un prix ou marquer un tableau « Vendu » : il l'ouvre, change, enregistre.
-3. **Réglages du site** : nom de la galerie, son nom d'artiste, e-mail, WhatsApp, Instagram, date limite de Noël.
-   Quand les vraies photos sont en place : supprimer les tableaux d'exemple et décocher « mention œuvres d'exemple ».
-4. Chaque enregistrement **publie automatiquement** : le site est à jour une à deux minutes plus tard.
+1. Ouvrir l'e-mail d'invitation de Pages CMS (regarder dans les spams s'il n'arrive pas) et cliquer sur le lien.
+2. Se connecter avec son adresse e-mail : un lien de connexion arrive par e-mail, pas de mot de passe ni de compte GitHub.
+3. Ajouter app.pagescms.org à l'écran d'accueil :
+   - iPhone : bouton Partager → « Sur l'écran d'accueil » ;
+   - Android : menu ⋮ → « Ajouter à l'écran d'accueil ».
 
-## Étape 3 — Paiement par carte (ton ami, quand il est prêt)
+## Julien : remplir le site
 
-1. Il crée son propre compte sur stripe.com (ses infos et son IBAN : l'argent va directement chez lui).
-2. Pour chaque tableau : Liens de paiement → Créer → le tableau à son prix.
-   - « Limiter le nombre de paiements » = 1 (pièce unique).
+Dans le projet **galerie**, menu de gauche :
+
+### Tableaux
+- Supprimer les 12 tableaux d'exemple.
+- « Ajouter » pour chaque tableau : titre, photo (de face, à la lumière du jour, sans reflet), prix, format, statut. Puis **Enregistrer**.
+- « Position dans la galerie » : 1 = affiché en premier.
+- Après une vente : ouvrir le tableau, statut → **Vendu**, enregistrer. À faire tout de suite, surtout avec PayPal.
+
+### Réglages du site
+- Nom de la galerie, nom d'artiste, ville, e-mail, WhatsApp, Instagram.
+- Nom PayPal.me : fait apparaître « Payer avec PayPal » sur tous les tableaux.
+- Livraison, délai d'envoi, nombre de jours pour changer d'avis (14 minimum).
+- Date limite pour Noël : vider le champ pour masquer le bandeau.
+- Décocher « mention œuvres d'exemple » quand les vrais tableaux sont en ligne.
+
+### Textes du site
+- Tous les textes de l'accueil, de la page Informations, des questions fréquentes et de la page après paiement.
+- Une ligne vide = nouveau paragraphe.
+- Mots remplacés automatiquement : `{jours}`, `{livraison}`, `{delai}`, `{artiste}`, `{nom}`.
+
+### Mentions légales
+- Nom, statut, SIRET, adresse, e-mail, TVA, zone de livraison, frais de retour, médiateur.
+- Tant qu'un champ manque, le site affiche « à compléter » surligné : à remplir avant de vendre.
+- Pour vendre ses propres tableaux, il faut déclarer l'activité (souvent le régime des artistes-auteurs auprès de l'URSSAF). À vérifier selon sa situation : ce guide n'est pas un conseil juridique.
+
+## Paiement
+
+### PayPal (le plus simple)
+1. Activer son lien sur paypal.me (ex. `paypal.me/MonAtelier`).
+2. Réglages du site → « Nom PayPal.me » : écrire `MonAtelier`.
+3. PayPal ne bloque pas le tableau et ne demande pas l'adresse : passer le tableau en « Vendu » et demander l'adresse si elle manque dans la note.
+
+### Stripe (carte bancaire, facultatif)
+1. Créer son compte sur stripe.com (ses infos et son IBAN).
+2. Pour chaque tableau : Liens de paiement → Créer.
+   - Limiter le nombre de paiements à 1.
    - Collecter l'adresse de livraison.
-   - Après paiement : rediriger vers `https://ADRESSE-DU-SITE/merci.html`.
-3. Il colle le lien dans le champ « Lien de paiement Stripe » du tableau. Le bouton « Acheter » apparaît.
-4. Après une vente : statut → « Vendu ».
+   - Après paiement, rediriger vers `https://sanaeb.github.io/galerie/merci.html`.
+3. Coller le lien dans le champ « Lien de paiement Stripe » du tableau.
 
-Stripe n'a pas d'abonnement mais prend une commission sur chaque vente.
+PayPal et Stripe prennent une commission sur chaque vente, sans abonnement.
 
-## Option simple — PayPal (sans rien créer par tableau)
+Faire un achat test de quelques euros, puis se rembourser, avant d'annoncer le site.
 
-1. Ton ami crée (ou utilise) son compte PayPal et active son lien sur paypal.me (ex. `paypal.me/MonAtelier`).
-2. Dans **Réglages du site** → « Nom PayPal.me » : il écrit `MonAtelier`.
-3. Toutes les fiches affichent alors « Payer avec PayPal », avec le bon prix déjà rempli.
+## Avant d'annoncer le site
+- Vérifier chaque promesse affichée : livraison offerte, délai d'envoi, jours pour changer d'avis, certificat, emballage cadeau. Modifier ce qui ne peut pas être tenu.
+- Prévoir cartons, coins de protection et envoi suivi (surtout pour le 60 × 40).
+- Envoyer le lien aux proches par WhatsApp avec 2 ou 3 photos, et le mettre dans la bio Instagram.
 
-Différences avec Stripe :
-- PayPal ne bloque pas le tableau après paiement : il faut le passer en « Vendu » rapidement.
-- L'adresse de livraison n'est pas demandée automatiquement : l'acheteur l'écrit dans la note, ou on la lui demande.
-- PayPal prend aussi une commission sur les ventes.
-
-Les deux peuvent coexister : « Acheter par carte » (Stripe) et « Payer avec PayPal » s'affichent l'un sous l'autre.
-
-## Bon à savoir
-- Plus tard, tu peux transférer le dépôt GitHub à ton ami (Settings → Transfer) pour qu'il en soit propriétaire.
-- Un nom de domaine à lui (ex. `piece-unique.fr`) est optionnel, environ 10 € par an.
-- Avant d'ouvrir les ventes : compléter `legal.html` (mentions légales et CGV obligatoires en France).
-- Photos : de face, lumière du jour, le tableau seul et bien droit. Les formats JPG ou PNG passent partout.
+## Pour Sanae (technique)
+- Si une modification n'apparaît pas après 5 minutes : dépôt GitHub → onglet **Actions** → relancer la dernière publication.
+- Domaine personnalisé (ex. `piece-unique.fr`, environ 10 € par an) : à acheter puis à déclarer dans Settings → Pages du dépôt.
+- Pour donner le site à Julien plus tard : il crée un compte GitHub, puis Settings → Transfer.
