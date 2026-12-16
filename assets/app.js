@@ -154,7 +154,7 @@ ${t.paiement||S.paypal?`<p class="sec-pay">${[t.paiement&&'Carte bancaire, Apple
 <div class="msg" id="box"><label for="msg" class="mute s">Votre message</label><textarea id="msg"></textarea>
 <div class="row2">${S.whatsapp?'<a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>':''}<button class="btn ghost" type="button" id="copy">Copier</button>${S.email?'<a class="btn ghost" id="mail">E-mail</a>':''}</div>
 ${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou WhatsApp.</p>`}</div>`}
-<dl class="spec"><dt>Livraison</dt><dd>${esc(S.livraison)}, ${esc(S.delaiEnvoi)}</dd><dt>Retour</dt><dd>${S.essaiJours} jours pour changer d'avis</dd><dt>Authenticité</dt><dd>Signée, avec certificat</dd><dt>Présentation</dt><dd>Sur châssis, prête à accrocher</dd><dt>Référence</dt><dd>${esc(t.id.toUpperCase())}</dd></dl>
+<dl class="spec"><dt>Livraison</dt><dd>${esc(S.livraison)}, ${esc(S.delaiEnvoi)}</dd><dt>Retour</dt><dd>${S.essaiJours} jours pour changer d'avis</dd><dt>Original</dt><dd>Pièce unique, peinte à la main</dd><dt>Présentation</dt><dd>Sur châssis, prête à accrocher</dd><dt>Référence</dt><dd>${esc(t.id.toUpperCase())}</dd></dl>
 </div>`;
    const st=$('#stage'),v=m=>{st.innerHTML=m===2?`<div style="width:100%;height:100%;padding:4%;color:inherit">${scaleView(t)}</div>`:hang(t,a>=b?70:70*a/b);$('#v1').setAttribute('aria-pressed',m===1);$('#v2').setAttribute('aria-pressed',m===2)};
    v(1);$('#v1').onclick=()=>v(1);$('#v2').onclick=()=>v(2);

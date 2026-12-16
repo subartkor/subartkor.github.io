@@ -67,7 +67,7 @@ PayPal et Stripe prennent une commission sur chaque vente, sans abonnement.
 Faire un achat test de quelques euros, puis se rembourser, avant d'annoncer le site.
 
 ## Avant d'annoncer le site
-- Vérifier chaque promesse affichée : livraison offerte, délai d'envoi, jours pour changer d'avis, certificat, emballage cadeau. Modifier ce qui ne peut pas être tenu.
+- Vérifier chaque promesse affichée : livraison offerte, délai d'envoi, jours pour changer d'avis, emballage cadeau. Modifier ce qui ne peut pas être tenu.
 - Prévoir cartons, coins de protection et envoi suivi (surtout pour le 60 × 40).
 - Envoyer le lien aux proches par WhatsApp avec 2 ou 3 photos, et le mettre dans la bio Instagram.
 
