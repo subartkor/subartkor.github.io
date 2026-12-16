@@ -46,6 +46,12 @@ if (sharp) {
   const { createHash } = await import('node:crypto');
   const v = f => createHash('md5').update(fs.readFileSync(path.join(out, f))).digest('hex').slice(0, 8);
   const css = v('assets/style.css'), js = v('assets/app.js');
+  const tj = path.join(out, 'data/tableaux.json');
+  const tabs = JSON.parse(fs.readFileSync(tj, 'utf8')).map(t => {
+    const rel = (t.image || '').replace(/^\//, '');
+    return rel && fs.existsSync(path.join(out, rel)) ? { ...t, image: `${rel}?v=${v(rel)}` } : t;
+  });
+  fs.writeFileSync(tj, JSON.stringify(tabs));
   for (const f of fs.readdirSync(out).filter(f => f.endsWith('.html'))) {
     const p = path.join(out, f);
     fs.writeFileSync(p, fs.readFileSync(p, 'utf8')
