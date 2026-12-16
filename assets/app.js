@@ -1,0 +1,162 @@
+{
+let S = {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const dims = t => t.format.split('x').map(Number);
+const fmt = t => t.format.replace('x',' × ') + ' cm';
+const tech = t => t.technique || 'Acrylique sur toile';
+const sold = t => t.statut === 'vendu';
+const page = document.body.dataset.page;
+
+/* ---------- œuvres d'exemple : rendu pictural, remplacé par les photos ---------- */
+const PAL=[["#e7dfd0","#c9b79a","#8c6f52","#2f2a26","#b4532f"],["#d9d4c7","#9aa89a","#4f6152","#1f2622","#c7a55a"],["#e9e3da","#d6a07c","#9b4a32","#3b2b26","#e8c9a8"],["#c9cfd2","#7d8f9b","#2e3f4c","#e6e1d6","#a8563d"],["#ece6dc","#2d3a55","#7e8aa3","#c0a47a","#1b1b1d"],["#d8cfc6","#b98d86","#6e4a4f","#efe2d6","#40393b"]];
+function rnd(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+let uid=0;
+function artInner(t,w,h){
+  if(t.image) return `<image href="${esc(t.image)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
+  const r=rnd(t.id+t.titre),p=PAL[Math.floor(r()*PAL.length)],k=Math.floor(r()*4),u=++uid,sd=Math.floor(r()*99);
+  const pick=()=>p[1+Math.floor(r()*4)];
+  let s=`<defs><filter id="d${u}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="${(.9/w).toFixed(4)} ${(2.2/h).toFixed(4)}" numOctaves="4" seed="${sd}"/><feDisplacementMap in="SourceGraphic" scale="${w*.05}"/></filter>
+<filter id="g${u}"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="${sd}"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+<rect width="${w}" height="${h}" fill="${p[0]}"/><g filter="url(#d${u})">`;
+  if(k===0){let y=h*.06;for(let i=0;i<3;i++){const hh=h*(.22+r()*.12);s+=`<rect x="${w*.07}" y="${y}" width="${w*.86}" height="${hh}" fill="${pick()}" opacity="${.82+r()*.18}"/>`;y+=hh+h*.04}}
+  else if(k===1){for(let i=0;i<5;i++){const y=h*(.25+i*.16);s+=`<path d="M-20 ${y} C ${w*.3} ${y-h*(.06+r()*.16)}, ${w*.65} ${y+h*.12*r()}, ${w+20} ${y-h*.08*r()} V ${h+20} H -20Z" fill="${p[1+i%4]}" opacity="${.85+r()*.15}"/>`}}
+  else if(k===2){for(let i=0;i<9;i++){const x=r()*w,y=r()*h;s+=`<path d="M${x} ${y} c ${w*(r()-.5)*.5} ${h*(r()-.5)*.5} ${w*(r()-.5)*.7} ${h*(r()-.5)*.7} ${w*(r()-.5)*.9} ${h*(r()-.5)*.9}" stroke="${pick()}" stroke-width="${w*(.04+r()*.1)}" stroke-linecap="round" fill="none" opacity=".9"/>`}}
+  else{for(let i=0;i<6;i++)s+=`<rect x="${r()*w*.7}" y="${r()*h*.7}" width="${w*(.15+r()*.45)}" height="${h*(.12+r()*.4)}" fill="${pick()}" opacity="${.75+r()*.25}"/>`}
+  s+='</g>';
+  for(let i=0;i<70;i++){const y=r()*h,x=r()*w,l=w*(.08+r()*.3);s+=`<path d="M${x} ${y} l ${l} ${(r()-.5)*h*.03}" stroke="${r()>.5?'#fff':'#000'}" stroke-width="${1+r()*3}" opacity="${.03+r()*.05}" stroke-linecap="round"/>`}
+  return s+`<rect width="${w}" height="${h}" filter="url(#g${u})" opacity=".14" style="mix-blend-mode:multiply"/>`;
+}
+const art = t => {const [a,b]=dims(t),w=400,h=Math.round(400*b/a);return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t.titre)}">${artInner(t,w,h)}</svg>`};
+const hang = (t,wPct) => {const [a,b]=dims(t);return `<div class="hang" style="width:${wPct}%;aspect-ratio:${a}/${b}">${art(t)}</div>`};
+
+/* ---------- vue à l'échelle, façon plan (2 px = 1 cm) ---------- */
+function scaleView(t){
+  const [a,b]=dims(t),k=2,F=520,W=a*k,H=b*k,cx=560,cy=F-145*k,x=cx-W/2,y=cy-H/2,px=180,y0=F-340;
+  return `<svg viewBox="0 0 1000 560" role="img" aria-label="${esc(t.titre)}, ${esc(fmt(t))}, à l'échelle à côté d'une personne de 1,70 m et d'un canapé de 2,10 m" style="width:100%;height:100%">
+<g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55">
+<path d="M40 ${F}H960"/>
+<path d="M350 ${F}v-8M770 ${F}v-8"/><rect x="345" y="${F-170}" width="430" height="150" rx="6"/><path d="M345 ${F-90}H775M380 ${F-90}v-80M740 ${F-90}v-80"/>
+</g>
+<path fill="currentColor" opacity=".16" d="M${px-40} ${y0+60}Q${px-48} ${y0+64} ${px-50} ${y0+84}L${px-52} ${y0+182}L${px-42} ${y0+184}L${px-38} ${y0+96}L${px-32} ${y0+178}L${px-26} ${F}L${px-8} ${F}L${px-2} ${y0+204}L${px+2} ${y0+204}L${px+8} ${F}L${px+26} ${F}L${px+32} ${y0+178}L${px+38} ${y0+96}L${px+42} ${y0+184}L${px+52} ${y0+182}L${px+50} ${y0+84}Q${px+48} ${y0+64} ${px+40} ${y0+60}Z"/>
+<circle cx="${px}" cy="${y0+22}" r="20" fill="currentColor" opacity=".16"/>
+<rect x="${x+3}" y="${y+5}" width="${W}" height="${H}" fill="#000" opacity=".12"/>
+<svg x="${x}" y="${y}" width="${W}" height="${H}" viewBox="0 0 ${W*2} ${H*2}" preserveAspectRatio="none">${artInner(t,W*2,H*2)}</svg>
+<g fill="currentColor" font-size="15" font-family="inherit" opacity=".75">
+<text x="${px}" y="${F+28}" text-anchor="middle">1,70 m</text>
+<text x="560" y="${F+28}" text-anchor="middle">canapé 2,10 m</text>
+<text x="${cx}" y="${y-14}" text-anchor="middle">${esc(fmt(t))}</text>
+</g></svg>`;
+}
+
+function go(all){
+document.title=document.title.replace('Pièce Unique',S.nom||'');
+S.whatsapp=String(S.whatsapp||'').replace(/\D/g,'');S.paypal=String(S.paypal||'').replace(/^.*paypal\.me\//i,'').replace(/^@/,'').replace(/\/.*$/,'').trim();S.instagram=String(S.instagram||'').replace(/^@/,'').trim();
+/* ---------- en-tête, pied ---------- */
+const nav=[['galerie.html','Œuvres','galerie'],['index.html#atelier',"L'atelier",'atelier'],['infos.html','Informations','infos'],['infos.html#contact','Contact','contact']];
+const contacts=[S.email&&['E-mail',`<a class="u" href="mailto:${esc(S.email)}">${esc(S.email)}</a>`],S.whatsapp&&['WhatsApp',`<a class="u" href="https://wa.me/${esc(S.whatsapp)}" target="_blank" rel="noopener">+${esc(S.whatsapp)}</a>`],S.instagram&&['Instagram',`<a class="u" href="https://instagram.com/${esc(S.instagram)}" target="_blank" rel="noopener">@${esc(S.instagram)}</a>`]].filter(Boolean);
+function bar(){
+  if(!S.noelLimite)return'';
+  const [Y,M,D]=S.noelLimite.split('-').map(Number),lim=new Date(Y,M-1,D),n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  if(today>lim)return'';
+  return `<div class="note-bar"><span>Livraison avant Noël pour toute commande passée jusqu'au ${new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(lim)}.</span><a href="infos.html#livraison">Détails</a></div>`;
+}
+$('#top').outerHTML=`${bar()}<header class="top"><div class="in">
+<a class="logo" href="index.html">${esc(S.nom)}</a>
+<nav class="nav" id="nav" aria-label="Navigation principale">${nav.map(([h,l,k])=>`<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('')}</nav>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`;
+$('#foot').outerHTML=`<footer class="foot pad">
+<div><b>${esc(S.nom)}</b><p>Peintures originales${S.artiste?' de '+esc(S.artiste):''}${S.ville?', '+esc(S.ville):''}.<br>© ${new Date().getFullYear()}</p></div>
+<div><b>Œuvres</b><ul><li><a href="galerie.html">Toutes</a></li><li><a href="galerie.html#15x15">15 × 15 cm</a></li><li><a href="galerie.html#30x30">30 × 30 cm</a></li><li><a href="galerie.html#60x40">60 × 40 cm</a></li></ul></div>
+<div><b>Informations</b><ul><li><a href="infos.html#livraison">Livraison</a></li><li><a href="infos.html#retours">Retours</a></li><li><a href="infos.html#paiement">Paiement</a></li><li><a href="legal.html">Mentions légales</a></li><li><a href="legal.html#cgv">CGV</a></li></ul></div>
+<div><b>Contact</b><ul>${contacts.length?contacts.map(([k,v])=>`<li>${v}</li>`).join(''):'<li><a href="infos.html#contact">Écrire à l\'atelier</a></li>'}</ul></div>
+</footer>`;
+$('#burger').addEventListener('click',e=>{const o=$('#nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Fermer':'Menu'});
+
+/* ---------- vignette d'œuvre ---------- */
+const SC={'15x15':22,'30x30':42,'60x40':80};
+const work=t=>`<a class="work" href="tableau.html#${esc(t.id)}"><div class="wall">${hang(t,SC[t.format]||50)}</div>
+<div class="lab"><b>${esc(t.titre)}</b>, ${esc(t.annee||'')}<br><span class="mute">${esc(tech(t))}, ${esc(fmt(t))}</span>
+<div class="p">${sold(t)?'<span class="dot" aria-hidden="true"></span>Vendu':eur(t.prix)}</div></div></a>`;
+const ex=()=>S.exemples?'<p class="ex">Œuvres d\'exemple, en attendant les photographies des tableaux.</p>':'';
+
+/* ---------- pages ---------- */
+const render={
+ accueil(all){
+  const free=all.filter(t=>!sold(t)),star=free.find(t=>t.format==='60x40')||free[0];
+  if(star){$('#hero').innerHTML=`<div class="wall">${hang(star,innerWidth<720?78:46)}</div>
+<div class="cartel"><b>${esc(star.titre)}, ${esc(star.annee||'')}</b><span class="mute">${esc(tech(star))}, ${esc(fmt(star))} · ${eur(star.prix)}</span><a class="u" href="tableau.html#${esc(star.id)}">Voir l'œuvre</a></div>`}
+  $('#sel').innerHTML=free.slice(0,6).map(work).join('');
+  $('#cnt').textContent=`${free.length} œuvre${free.length>1?'s':''} disponible${free.length>1?'s':''}`;
+  $('#ex').innerHTML=ex();
+  if(S.artiste)document.querySelectorAll('[data-artiste]').forEach(e=>e.textContent=S.artiste);
+ },
+ galerie(all){
+  let F=location.hash.slice(1)||'tous',sort='recent',dispo=false;
+  const fl=$('#fl');
+  const draw=()=>{
+   let l=all.filter(t=>(F==='tous'||t.format===F)&&(!dispo||!sold(t)));
+   l=[...l].sort(sort==='asc'?(a,b)=>a.prix-b.prix:sort==='desc'?(a,b)=>b.prix-a.prix:(a,b)=>(b.annee||0)-(a.annee||0));
+   fl.innerHTML=['tous','15x15','30x30','60x40'].map(f=>`<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f===F}">${f==='tous'?'Tout':f.replace('x',' × ')}</button>`).join('')+
+    `<button type="button" id="dispo" aria-pressed="${dispo}">Disponibles</button>
+<label class="mute" for="sort" style="margin-left:auto">Trier</label><select id="sort"><option value="recent">Plus récentes</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>`;
+   $('#sort').value=sort;
+   $('#n').textContent=`${l.length} œuvre${l.length>1?'s':''}`;
+   $('#all').innerHTML=l.map(work).join('')||'<p class="mute">Aucune œuvre dans cette sélection.</p>';
+  };
+  fl.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){F=f.dataset.f;history.replaceState(null,'',F==='tous'?location.pathname:'#'+F);draw()}if(e.target.id==='dispo'){dispo=!dispo;draw()}});
+  fl.addEventListener('change',e=>{if(e.target.id==='sort'){sort=e.target.value;draw()}});
+  addEventListener('hashchange',()=>{F=location.hash.slice(1)||'tous';draw()});
+  draw();$('#ex').innerHTML=ex();
+ },
+ tableau(all){
+  const show=()=>{
+   const t=all.find(x=>x.id===location.hash.slice(1))||all[0];if(!t)return;
+   const [a,b]=dims(t);
+   document.title=`${t.titre}, ${S.nom}`;
+   $('#p').innerHTML=`<div><div class="wall" id="stage"></div>
+<div class="views" role="group" aria-label="Affichage"><button type="button" id="v1" aria-pressed="true">Œuvre</button><button type="button" id="v2" aria-pressed="false">À l'échelle</button></div>${ex()}</div>
+<div class="side">
+<a class="mute s" href="galerie.html">← Œuvres</a>
+<div><h1>${esc(t.titre)}</h1><p class="meta mute" style="margin-top:10px">${esc(t.annee||'')}<br>${esc(tech(t))}<br>${esc(fmt(t))}</p></div>
+${t.texte?`<p>${esc(t.texte)}</p>`:''}
+${sold(t)?`<p class="price"><span class="dot" aria-hidden="true"></span>Vendu</p><p class="mute">Cette œuvre a rejoint une collection privée. <a class="u" href="infos.html#contact">Écrire à l'atelier</a></p>`:
+`<p class="price">${eur(t.prix)}</p>
+<div>${t.paiement?`<a class="btn" href="${esc(t.paiement)}" target="_blank" rel="noopener">Acheter par carte</a>`:''}
+${S.paypal?`<a class="btn${t.paiement?' ghost':''}" style="${t.paiement?'margin-top:10px':''}" href="https://www.paypal.me/${encodeURIComponent(S.paypal)}/${t.prix}EUR" target="_blank" rel="noopener">Payer avec PayPal</a>`:''}
+${t.paiement||S.paypal?`<p class="sec-pay">${[t.paiement&&'Carte bancaire, Apple Pay ou Google Pay via Stripe',S.paypal&&'PayPal : indiquez le titre de l\'œuvre et votre adresse de livraison dans la note'].filter(Boolean).join('<br>')}</p>
+<p style="margin-top:14px;text-align:center"><button type="button" id="ask" class="u" style="background:none;border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px">Poser une question</button></p>`:`<button class="btn" type="button" id="ask">Réserver cette œuvre</button>`}</div>
+<div class="msg" id="box"><label for="msg" class="mute s">Votre message</label><textarea id="msg"></textarea>
+<div class="row2">${S.whatsapp?'<a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>':''}<button class="btn ghost" type="button" id="copy">Copier</button>${S.email?'<a class="btn ghost" id="mail">E-mail</a>':''}</div>
+${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou WhatsApp.</p>`}</div>`}
+<dl class="spec"><dt>Livraison</dt><dd>${esc(S.livraison)}, ${esc(S.delaiEnvoi)}</dd><dt>Retour</dt><dd>${S.essaiJours} jours pour changer d'avis</dd><dt>Authenticité</dt><dd>Signée, avec certificat</dd><dt>Présentation</dt><dd>Sur châssis, prête à accrocher</dd><dt>Référence</dt><dd>${esc(t.id.toUpperCase())}</dd></dl>
+</div>`;
+   const st=$('#stage'),v=m=>{st.innerHTML=m===2?`<div style="width:100%;height:100%;padding:4%;color:var(--ink)">${scaleView(t)}</div>`:hang(t,a>=b?70:70*a/b);$('#v1').setAttribute('aria-pressed',m===1);$('#v2').setAttribute('aria-pressed',m===2)};
+   v(1);$('#v1').onclick=()=>v(1);$('#v2').onclick=()=>v(2);
+   const ask=$('#ask');if(ask)ask.onclick=()=>{
+    const m=`Bonjour${S.artiste?' '+S.artiste:''}, je suis intéressé·e par « ${t.titre} » (${fmt(t)}, ${eur(t.prix)}). Est-elle toujours disponible ?`;
+    $('#msg').value=m;$('#box').classList.add('open');
+    if($('#wa'))$('#wa').href=`https://wa.me/${encodeURIComponent(S.whatsapp)}?text=${encodeURIComponent(m)}`;
+    if($('#mail'))$('#mail').href=`mailto:${S.email}?subject=${encodeURIComponent(t.titre)}&body=${encodeURIComponent(m)}`;
+    $('#msg').focus();
+   };
+   const cp=$('#copy');if(cp)cp.onclick=()=>navigator.clipboard.writeText($('#msg').value).then(()=>cp.textContent='Copié',()=>{$('#msg').select();cp.textContent='Sélectionné'});
+   $('#more').innerHTML=all.filter(x=>x.id!==t.id&&!sold(x)).slice(0,3).map(work).join('');
+   scrollTo(0,0);
+  };
+  addEventListener('hashchange',show);show();
+ },
+ infos(){
+  $('#contactbox').innerHTML=contacts.length?`<dl class="spec">${contacts.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:'<p class="mute">Les coordonnées de l\'atelier seront indiquées ici.</p>';
+ }
+};
+document.querySelectorAll('[data-s]').forEach(e=>e.textContent=S[e.dataset.s]??'');
+if(render[page])render[page](all);
+}
+const slug=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'oeuvre';
+function prep(list){const seen={};return (list||[]).filter(t=>t&&t.titre&&t.format).map(t=>{let id=t.id||slug(t.titre);if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;return{...t,id,prix:Number(t.prix)||0,image:(t.image||'').replace(/^\//,'')}})}
+const j=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([j('data/site.json'),j('data/tableaux.json')]).then(([s,t])=>{S=s||{};go(prep(t))})
+ .catch(()=>{const m=document.querySelector('main');if(m)m.insertAdjacentHTML('afterbegin','<p class="pad sec mute">Le site n\'a pas pu être chargé. Rechargez la page.</p>')});
+}

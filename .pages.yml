@@ -1,0 +1,108 @@
+# Espace d'administration (Pages CMS, app.pagescms.org)
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: tableaux
+    label: Tableaux
+    type: file
+    path: data/tableaux.json
+    format: json
+    list: true
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: image
+        label: Photo du tableau (de face, lumière du jour)
+        type: image
+      - name: prix
+        label: Prix en euros
+        type: number
+        required: true
+      - name: format
+        label: Format
+        type: select
+        required: true
+        default: 30x30
+        options:
+          values:
+            - name: 15x15
+              label: 15 × 15 cm
+            - name: 30x30
+              label: 30 × 30 cm
+            - name: 60x40
+              label: 60 × 40 cm
+      - name: statut
+        label: Statut
+        type: select
+        default: disponible
+        options:
+          values:
+            - name: disponible
+              label: Disponible
+            - name: vendu
+              label: Vendu
+      - name: annee
+        label: Année
+        type: number
+      - name: technique
+        label: Technique (vide = Acrylique sur toile)
+        type: string
+      - name: texte
+        label: Quelques mots sur le tableau
+        type: text
+      - name: paiement
+        label: Lien de paiement Stripe (https://buy.stripe.com/...)
+        type: string
+      - name: id
+        label: Référence (laisser vide, créée à partir du titre)
+        type: string
+
+  - name: reglages
+    label: Réglages du site
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: nom
+        label: Nom de la galerie
+        type: string
+      - name: artiste
+        label: Nom de l'artiste
+        type: string
+      - name: ville
+        label: Ville de l'atelier
+        type: string
+      - name: email
+        label: E-mail de contact
+        type: string
+      - name: whatsapp
+        label: Numéro WhatsApp (ex. 33612345678)
+        type: string
+      - name: instagram
+        label: Compte Instagram (sans @)
+        type: string
+      - name: paypal
+        label: Nom PayPal.me (ex. pour paypal.me/MonAtelier, écrire MonAtelier)
+        type: string
+      - name: livraison
+        label: Livraison
+        type: string
+      - name: delaiEnvoi
+        label: Délai d'envoi
+        type: string
+      - name: essaiJours
+        label: Jours pour changer d'avis (14 minimum)
+        type: number
+      - name: noelLimite
+        label: Dernier jour de commande pour Noël (vide = pas de bandeau)
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: exemples
+        label: Afficher la mention « œuvres d'exemple »
+        type: boolean

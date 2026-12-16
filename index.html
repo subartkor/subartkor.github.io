@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pièce Unique</title>
+<meta name="claude:search" content="Site de galerie d'art d'une artiste peintre qui vend ses tableaux originaux. On parcourt les œuvres sur des murs blancs, on filtre par format, on voit chaque tableau à l'échelle à côté d'une silhouette et on l'achète par carte ou on le réserve par message. Style de galerie contemporaine : noir et blanc, typographie sans empattement, cartels sobres, pastille rouge pour les œuvres vendues.">
+<meta name="description" content="Peintures originales, chacune en un seul exemplaire. Livraison soignée et paiement sécurisé.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="accueil">
+<div id="top"></div>
+<main>
+<section class="hero" id="hero"><div class="wall"></div></section>
+
+<section class="pad sec"><div class="intro">
+<h1>Peintures originales.<br>Une seule de chaque.</h1>
+<p class="mute">Chaque toile est peinte à la main à l'atelier et n'existe qu'en un exemplaire. Elle est livrée signée, avec son certificat, et vous avez <span data-s="essaiJours"></span> jours pour la garder ou la renvoyer.</p>
+</div></section>
+
+<section class="pad" style="padding-bottom:clamp(56px,8vw,128px)">
+<div class="hd"><h2>Œuvres disponibles</h2><span class="mute" id="cnt"></span></div>
+<div class="grid" id="sel"></div>
+<div id="ex" style="margin-top:20px"></div>
+<p style="margin-top:40px"><a class="u" href="galerie.html">Voir toutes les œuvres</a></p>
+</section>
+
+<section class="pad sec" id="atelier" style="background:var(--wall)">
+<div class="hd" style="border-color:color-mix(in srgb,var(--ink) 12%,transparent)"><h2>L'atelier</h2></div>
+<div class="about">
+<p>Les toiles de <span data-artiste>l'atelier</span> sont peintes une à une, sans reproduction ni série. Quand une œuvre est vendue, elle quitte la galerie.</p>
+<div><p class="mute">Chaque tableau part avec un certificat d'authenticité signé et quelques mots sur son histoire. Pour toute question sur une œuvre, sa matière ou ses couleurs, l'atelier répond personnellement et peut envoyer une courte vidéo prise à la lumière du jour.</p>
+<p style="margin-top:20px"><a class="u" href="infos.html#contact">Écrire à l'atelier</a></p></div>
+</div>
+</section>
+
+<section class="pad sec"><div class="cols">
+<div><h3>Livraison</h3><p><span data-s="livraison"></span>, <span data-s="delaiEnvoi"></span>. Emballage renforcé, envoi suivi et assuré.</p></div>
+<div><h3>Retours</h3><p><span data-s="essaiJours"></span> jours pour changer d'avis, remboursement à réception.</p></div>
+<div><h3>Paiement</h3><p>Carte bancaire, Apple Pay ou Google Pay, sur la page sécurisée de Stripe.</p></div>
+<div><h3>Offrir</h3><p>Emballage cadeau sur demande, avec une carte d'échange.</p></div>
+</div></section>
+</main>
+<div id="foot"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
