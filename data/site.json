@@ -1,14 +1,11 @@
 {
-  "nom": "Pièce Unique",
-  "artiste": "",
-  "ville": "",
-  "email": "",
-  "whatsapp": "",
-  "instagram": "",
-  "paypal": "",
+  "nom": "Sub Art Kor",
+  "artiste": "Subli",
+  "ville": "Villeurbanne",
+  "email": "roux.julien1979@gmail.com",
   "livraison": "Offerte en France métropolitaine",
   "delaiEnvoi": "sous 3 jours ouvrés",
-  "essaiJours": 30,
-  "noelLimite": "",
+  "essaiJours": 14,
+  "noelLimite": "2026-12-22",
   "exemples": true
 }
