@@ -121,6 +121,88 @@ content:
         label: Afficher la mention « œuvres d'exemple »
         type: boolean
 
+  - name: style
+    label: Couleurs et polices
+    type: file
+    path: data/style.json
+    format: json
+    fields:
+      - name: theme
+        label: Thème de couleurs
+        description: Change d'un coup toutes les couleurs du site. Les cases en dessous permettent d'ajuster une couleur précise.
+        type: select
+        options:
+          values:
+            - { value: rouge-musee, label: "Rouge musée (bordeaux)" }
+            - { value: vert-galerie, label: "Vert galerie" }
+            - { value: bleu-nuit, label: "Bleu nuit" }
+            - { value: prune, label: "Prune" }
+            - { value: ocre, label: "Ocre (terre cuite)" }
+            - { value: noir, label: "Noir" }
+            - { value: blanc, label: "Blanc galerie (murs clairs)" }
+      - name: mur
+        label: "Couleur des murs (accueil, en-tête, fiches, boutons)"
+        description: "Facultatif. Code couleur comme #5c1a1f (trouver un code sur htmlcolorcodes.com). Vide = couleur du thème."
+        type: string
+        pattern:
+          regex: "^(#?[0-9a-fA-F]{6})?$"
+          message: "Un code de 6 caractères, par exemple #5c1a1f"
+      - name: fond
+        label: "Couleur du fond des pages"
+        description: "Facultatif. Code couleur comme #5c1a1f (trouver un code sur htmlcolorcodes.com). Vide = couleur du thème."
+        type: string
+        pattern:
+          regex: "^(#?[0-9a-fA-F]{6})?$"
+          message: "Un code de 6 caractères, par exemple #5c1a1f"
+      - name: texte
+        label: "Couleur du texte"
+        description: "Facultatif. Code couleur comme #5c1a1f (trouver un code sur htmlcolorcodes.com). Vide = couleur du thème."
+        type: string
+        pattern:
+          regex: "^(#?[0-9a-fA-F]{6})?$"
+          message: "Un code de 6 caractères, par exemple #5c1a1f"
+      - name: bandeaux
+        label: "Couleur des bandeaux (Noël, cadeau)"
+        description: "Facultatif. Code couleur comme #5c1a1f (trouver un code sur htmlcolorcodes.com). Vide = couleur du thème."
+        type: string
+        pattern:
+          regex: "^(#?[0-9a-fA-F]{6})?$"
+          message: "Un code de 6 caractères, par exemple #5c1a1f"
+      - name: police_titres
+        label: Police des titres
+        type: select
+        options:
+          values:
+            - "Bricolage Grotesque"
+            - "Inter"
+            - "DM Sans"
+            - "Space Grotesk"
+            - "Syne"
+            - "Archivo"
+            - "Montserrat"
+            - "Josefin Sans"
+            - "Playfair Display"
+            - "Fraunces"
+            - "Cormorant Garamond"
+            - "Libre Baskerville"
+      - name: police_texte
+        label: Police du texte
+        type: select
+        options:
+          values:
+            - "Bricolage Grotesque"
+            - "Inter"
+            - "DM Sans"
+            - "Space Grotesk"
+            - "Syne"
+            - "Archivo"
+            - "Montserrat"
+            - "Josefin Sans"
+            - "Playfair Display"
+            - "Fraunces"
+            - "Cormorant Garamond"
+            - "Libre Baskerville"
+
   - name: textes
     label: Textes du site
     type: file

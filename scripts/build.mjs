@@ -52,9 +52,15 @@ if (sharp) {
     return rel && fs.existsSync(path.join(out, rel)) ? { ...t, image: `${rel}?v=${v(rel)}` } : t;
   });
   fs.writeFileSync(tj, JSON.stringify(tabs));
+  const { styleHead } = await import('./style.mjs');
+  let st = {};
+  try { st = JSON.parse(fs.readFileSync(path.join(out, 'data/style.json'), 'utf8')); } catch {}
+  const head = styleHead(st);
   for (const f of fs.readdirSync(out).filter(f => f.endsWith('.html'))) {
     const p = path.join(out, f);
     fs.writeFileSync(p, fs.readFileSync(p, 'utf8')
+      .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^>]*>/, head.font)
+      .replace('</head>', head.css + '\n</head>')
       .replace('assets/style.css"', `assets/style.css?v=${css}"`)
       .replace('assets/app.js"', `assets/app.js?v=${js}"`));
   }
