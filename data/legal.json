@@ -1,13 +1,10 @@
 {
-  "nom": "",
-  "statut": "",
-  "siret": "",
-  "adresse": "",
-  "email": "",
-  "franchise_tva": true,
+  "nom": "ROUX JULIEN",
+  "statut": "artiste",
+  "adresse": "83 rue henri legay",
+  "email": "roux.julien1979@gmail.com",
+  "franchise_tva": false,
   "hebergeur": "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
   "pays_livraison": "France métropolitaine",
-  "frais_retour": "",
-  "mediateur": "",
-  "complement": ""
+  "frais_retour": "à la charge de l'acheteur"
 }
