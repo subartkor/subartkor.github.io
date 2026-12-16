@@ -4,31 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pièce Unique</title>
-<meta name="claude:search" content="Site de galerie d'art d'une artiste peintre qui vend ses tableaux originaux. On parcourt les œuvres sur des murs blancs, on filtre par format, on voit chaque tableau à l'échelle à côté d'une silhouette et on l'achète par carte ou on le réserve par message. Style de galerie contemporaine : noir et blanc, typographie sans empattement, cartels sobres, pastille rouge pour les œuvres vendues.">
+<meta name="claude:search" content="Site de galerie d\'art d\'un peintre qui vend ses tableaux originaux. L\'accueil montre toutes les toiles accrochées ensemble sur un mur vert profond, à l\'échelle les unes des autres, comme un accrochage de salon ; on choisit aussi par taille au-dessus d\'un canapé, puis on achète par carte ou PayPal. Style chaleureux : vert profond, crème, terracotta, typographie Bricolage Grotesque.">
 <meta name="description" content="Peintures originales, chacune en un seul exemplaire. Livraison soignée et paiement sécurisé.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="accueil">
 <div id="top"></div>
 <main>
-<section class="hero" id="hero"><div class="wall"></div></section>
-
-<section class="pad sec"><div class="intro">
+<section class="salon">
+<div class="salon-hd pad">
 <h1 data-t="accueil_titre" data-inline></h1>
-<p class="mute" data-t="accueil_intro" data-inline></p>
-</div></section>
-
-<section class="pad" style="padding-bottom:clamp(56px,8vw,128px)">
-<div class="hd"><h2>Œuvres disponibles</h2><span class="mute" id="cnt"></span></div>
-<div class="grid" id="sel"></div>
-<div id="ex" style="margin-top:20px"></div>
-<p style="margin-top:40px"><a class="u" href="galerie.html">Voir toutes les œuvres</a></p>
+<p data-t="accueil_intro" data-inline></p>
+</div>
+<div class="mur" id="mur"></div>
+<p class="mur-note" data-t="salon_note" data-inline></p>
+<div id="ex" class="pad"></div>
 </section>
 
-<section class="pad sec" id="atelier" style="background:var(--wall)">
-<div class="hd" style="border-color:color-mix(in srgb,var(--ink) 12%,transparent)"><h2>L'atelier</h2></div>
+<section class="pad sec" id="tailles-sec">
+<h2 data-t="tailles_titre" data-inline></h2>
+<p class="mute lead" style="margin-top:12px" data-t="tailles_texte" data-inline></p>
+<div class="tailles" id="tailles"></div>
+</section>
+
+<section class="cadeau pad sec">
+<h2 data-t="cadeau_titre" data-inline></h2>
+<div><b>1</b><p data-t="cadeau_1" data-inline></p></div>
+<div><b>2</b><p data-t="cadeau_2" data-inline></p></div>
+<div><b>3</b><p data-t="cadeau_3" data-inline></p></div>
+</section>
+
+<section class="pad sec" id="atelier">
+<div class="hd"><h2>L'atelier</h2></div>
 <div class="about">
 <div data-t="atelier_1"></div>
 <div><div class="mute" data-t="atelier_2"></div>
@@ -36,7 +45,7 @@
 </div>
 </section>
 
-<section class="pad sec"><div class="cols">
+<section class="pad" style="padding-bottom:clamp(64px,8vw,112px)"><div class="cols">
 <div><h3>Livraison</h3><p data-t="bloc_livraison" data-inline></p></div>
 <div><h3>Retours</h3><p data-t="bloc_retours" data-inline></p></div>
 <div><h3>Paiement</h3><p data-t="bloc_paiement" data-inline></p></div>

@@ -87,13 +87,34 @@ const ex=()=>S.exemples?'<p class="ex">Œuvres d\'exemple, en attendant les phot
 /* ---------- pages ---------- */
 const render={
  accueil(all){
-  const free=all.filter(t=>!sold(t)),star=free.find(t=>t.format==='60x40')||free[0];
-  if(star){$('#hero').innerHTML=`<div class="wall">${hang(star,innerWidth<720?78:46)}</div>
-<div class="cartel"><b>${esc(star.titre)}, ${esc(star.annee||'')}</b><span class="mute">${esc(tech(star))}, ${esc(fmt(star))} · ${eur(star.prix)}</span><a class="u" href="tableau.html#${esc(star.id)}">Voir l'œuvre</a></div>`}
-  $('#sel').innerHTML=free.slice(0,6).map(work).join('');
-  $('#cnt').textContent=`${free.length} œuvre${free.length>1?'s':''} disponible${free.length>1?'s':''}`;
+  // Le mur : toutes les toiles, à l'échelle, rangées en lignes centrées (accrochage salon).
+  const box=$('#mur');
+  const g={};all.slice(0,24).forEach(t=>(g[t.format]=g[t.format]||[]).push(t));
+  const keys=['30x30','60x40','15x15'].filter(k=>g[k]).concat(Object.keys(g).filter(k=>!['30x30','60x40','15x15'].includes(k)));
+  const mix=[];while(keys.some(k=>g[k].length))keys.forEach(k=>{if(g[k].length)mix.push(g[k].shift())});
+  const small=innerWidth<720,W=small?130:320,G=small?8:11,rows=[];
+  let row=[],rw=0;
+  mix.forEach(t=>{const [a]=dims(t);if(row.length&&rw+G+a>W){rows.push(row);row=[];rw=0}rw+=(row.length?G:0)+a;row.push(t)});
+  if(row.length)rows.push(row);
+  const items=[];let y=0;
+  rows.forEach(r=>{const rh=Math.max(...r.map(t=>dims(t)[1])),tw=r.reduce((s,t)=>s+dims(t)[0],0)+G*(r.length-1);let x=(W-tw)/2;
+    r.forEach(t=>{const [a,b]=dims(t);items.push({t,x,y:y+(rh-b)/2,a,b});x+=a+G});y+=rh+G*1.6});
+  const H=Math.max(1,y-G*1.6);
+  box.style.aspectRatio=`${W} / ${H}`;
+  box.innerHTML=items.map(({t,x,y,a,b})=>`<a class="m" href="tableau.html#${esc(t.id)}" style="left:${x/W*100}%;top:${y/H*100}%;width:${a/W*100}%" aria-label="${esc(t.titre)}, ${esc(fmt(t))}, ${sold(t)?'vendu':eur(t.prix)}"><span class="hang" style="aspect-ratio:${a}/${b}">${art(t)}</span>${sold(t)?'<span class="dot" aria-hidden="true"></span>':''}<span class="cap" aria-hidden="true">${esc(t.titre)} · ${sold(t)?'vendu':eur(t.prix)}</span></a>`).join('');
+  // Par taille : une toile de chaque format au-dessus d'un canapé de 2,10 m.
+  const F=[['15x15','Les petits formats'],['30x30','Les formats moyens'],['60x40','Les grands formats']];
+  const sc=300/210;
+  $('#tailles').innerHTML=F.filter(([f])=>all.some(t=>t.format===f)).map(([f])=>{
+    const l=all.filter(t=>t.format===f&&!sold(t)),ex1=l[0]||all.find(t=>t.format===f),[a,b]=f.split('x').map(Number),w=a*sc,h=b*sc;
+    return `<a class="taille" href="galerie.html#${f}"><svg viewBox="0 0 360 200" role="img" aria-label="Toile de ${a} × ${b} cm au-dessus d'un canapé de 2,10 m">
+<rect x="${180-w/2+1}" y="${94-h}" width="${w}" height="${h}" fill="#000" opacity=".15"/>
+<svg x="${180-w/2}" y="${92-h}" width="${w}" height="${h}" viewBox="0 0 ${a*10} ${b*10}" preserveAspectRatio="none">${artInner(ex1,a*10,b*10)}</svg>
+<rect x="30" y="110" width="300" height="26" rx="7" fill="#c9bba2"/><rect x="30" y="128" width="300" height="46" rx="7" fill="#b7a88f"/>
+<line x1="0" y1="180" x2="360" y2="180" stroke="#9c8f78" stroke-width="2"/></svg>
+<span class="tl"><b>${a} × ${b} cm</b><span class="mute">${l.length?'dès '+eur(Math.min(...l.map(t=>t.prix))):'tout est vendu'}</span></span>
+<span class="u">${l.length} toile${l.length>1?'s':''} disponible${l.length>1?'s':''}</span></a>`}).join('');
   $('#ex').innerHTML=ex();
-  if(S.artiste)document.querySelectorAll('[data-artiste]').forEach(e=>e.textContent=S.artiste);
  },
  galerie(all){
   let F=location.hash.slice(1)||'tous',sort='ordre',dispo=false;
@@ -135,7 +156,7 @@ ${t.paiement||S.paypal?`<p class="sec-pay">${[t.paiement&&'Carte bancaire, Apple
 ${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou WhatsApp.</p>`}</div>`}
 <dl class="spec"><dt>Livraison</dt><dd>${esc(S.livraison)}, ${esc(S.delaiEnvoi)}</dd><dt>Retour</dt><dd>${S.essaiJours} jours pour changer d'avis</dd><dt>Authenticité</dt><dd>Signée, avec certificat</dd><dt>Présentation</dt><dd>Sur châssis, prête à accrocher</dd><dt>Référence</dt><dd>${esc(t.id.toUpperCase())}</dd></dl>
 </div>`;
-   const st=$('#stage'),v=m=>{st.innerHTML=m===2?`<div style="width:100%;height:100%;padding:4%;color:var(--ink)">${scaleView(t)}</div>`:hang(t,a>=b?70:70*a/b);$('#v1').setAttribute('aria-pressed',m===1);$('#v2').setAttribute('aria-pressed',m===2)};
+   const st=$('#stage'),v=m=>{st.innerHTML=m===2?`<div style="width:100%;height:100%;padding:4%;color:inherit">${scaleView(t)}</div>`:hang(t,a>=b?70:70*a/b);$('#v1').setAttribute('aria-pressed',m===1);$('#v2').setAttribute('aria-pressed',m===2)};
    v(1);$('#v1').onclick=()=>v(1);$('#v2').onclick=()=>v(2);
    const ask=$('#ask');if(ask)ask.onclick=()=>{
     const m=`Bonjour${S.artiste?' '+S.artiste:''}, je suis intéressé·e par « ${t.titre} » (${fmt(t)}, ${eur(t.prix)}). Est-elle toujours disponible ?`;

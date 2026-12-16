@@ -134,6 +134,27 @@ content:
       - name: accueil_intro
         label: "Accueil : texte d'introduction"
         type: text
+      - name: salon_note
+        label: "Accueil : phrase sous le mur de tableaux"
+        type: text
+      - name: tailles_titre
+        label: "Accueil : titre de la partie « tailles »"
+        type: string
+      - name: tailles_texte
+        label: "Accueil : texte de la partie « tailles »"
+        type: text
+      - name: cadeau_titre
+        label: "Accueil : titre de la partie cadeau"
+        type: text
+      - name: cadeau_1
+        label: "Accueil, cadeau : étape 1"
+        type: text
+      - name: cadeau_2
+        label: "Accueil, cadeau : étape 2"
+        type: text
+      - name: cadeau_3
+        label: "Accueil, cadeau : étape 3"
+        type: text
       - name: atelier_1
         label: "L'atelier : premier paragraphe"
         type: text
