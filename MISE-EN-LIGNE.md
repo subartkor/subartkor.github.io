@@ -34,7 +34,6 @@ Dans le projet **galerie**, menu de gauche :
 - Nom de la galerie, nom d'artiste, ville, e-mail, WhatsApp, Instagram.
 - Nom PayPal.me : fait apparaître « Payer avec PayPal » sur tous les tableaux.
 - Livraison, délai d'envoi, nombre de jours pour changer d'avis (14 minimum).
-- Date limite pour Noël : vider le champ pour masquer le bandeau.
 - Décocher « mention œuvres d'exemple » quand les vrais tableaux sont en ligne.
 
 ### Textes du site
