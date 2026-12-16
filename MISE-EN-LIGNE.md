@@ -27,6 +27,7 @@ Dans le projet **galerie**, menu de gauche :
 - Supprimer les 12 tableaux d'exemple.
 - « Ajouter » pour chaque tableau : titre, photo (de face, à la lumière du jour, sans reflet), prix, format, statut. Puis **Enregistrer**.
 - « Position dans la galerie » : 1 = affiché en premier.
+- Le mur de l'accueil se compose tout seul avec les tableaux : une toile ajoutée y apparaît, une toile vendue y reste avec une pastille rouge.
 - Après une vente : ouvrir le tableau, statut → **Vendu**, enregistrer. À faire tout de suite, surtout avec PayPal.
 
 ### Réglages du site
@@ -37,7 +38,7 @@ Dans le projet **galerie**, menu de gauche :
 - Décocher « mention œuvres d'exemple » quand les vrais tableaux sont en ligne.
 
 ### Textes du site
-- Tous les textes de l'accueil, de la page Informations, des questions fréquentes et de la page après paiement.
+- Tous les textes de l'accueil (titre, phrase sous le mur, partie « tailles », bandeau cadeau, atelier), de la page Informations, des questions fréquentes et de la page après paiement.
 - Une ligne vide = nouveau paragraphe.
 - Mots remplacés automatiquement : `{jours}`, `{livraison}`, `{delai}`, `{artiste}`, `{nom}`.
 
