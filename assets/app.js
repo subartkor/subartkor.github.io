@@ -1,5 +1,5 @@
 {
-let S = {};
+let S = {}, T = {}, L = {};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
@@ -50,6 +50,9 @@ function scaleView(t){
 </g></svg>`;
 }
 
+const fill=v=>String(v??'').replace(/\{(\w+)\}/g,(m,k)=>({jours:S.essaiJours,livraison:S.livraison,delai:S.delaiEnvoi,artiste:S.artiste||"l'atelier",nom:S.nom}[k]??m));
+const paras=v=>fill(v).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('');
+const inline=v=>esc(fill(v)).replace(/\n/g,'<br>');
 function go(all){
 document.title=document.title.replace('Pièce Unique',S.nom||'');
 S.whatsapp=String(S.whatsapp||'').replace(/\D/g,'');S.paypal=String(S.paypal||'').replace(/^.*paypal\.me\//i,'').replace(/^@/,'').replace(/\/.*$/,'').trim();S.instagram=String(S.instagram||'').replace(/^@/,'').trim();
@@ -147,16 +150,37 @@ ${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou Whats
   };
   addEventListener('hashchange',show);show();
  },
+ legal(){
+  const b=v=>v?esc(v):'<span class="blank">à compléter</span>',mail=L.email||S.email;
+  const manque=[L.nom,L.statut,L.siret,L.adresse,mail,L.frais_retour,L.mediateur].some(v=>!v);
+  $('#legalbox').innerHTML=`<h1>Mentions légales</h1>
+${manque?'<p class="mute s">Les zones surlignées sont à compléter dans l\'admin, rubrique « Mentions légales ». Ce modèle n\'est pas un avis juridique.</p>':''}
+<h2>Éditeur du site</h2><p>${b(L.nom)}${S.nom?' · '+esc(S.nom):''}<br>Statut : ${b(L.statut)}<br>SIRET : ${b(L.siret)}<br>Adresse : ${b(L.adresse)}<br>E-mail : ${b(mail)}</p>
+<h2>Hébergement</h2><p>${b(L.hebergeur)}</p>
+<h2>Données personnelles</h2><p>Le site ne dépose pas de cookies publicitaires. Les paiements sont traités par Stripe ou PayPal ; le nom, l'adresse de livraison et l'e-mail servent uniquement à expédier la commande. Pour toute demande d'accès ou de suppression : ${b(mail)}.</p>
+<h1 id="cgv" style="margin-top:72px">Conditions générales de vente</h1>
+<h2>Objet</h2><p>Vente à distance de tableaux originaux, chacun en un seul exemplaire.</p>
+<h2>Prix</h2><p>Les prix sont indiqués en euros, toutes taxes comprises.${L.franchise_tva?' TVA non applicable, article 293 B du Code général des impôts.':''}</p>
+<h2>Commande et paiement</h2><p>La commande est ferme après paiement sur la page sécurisée de Stripe ou de PayPal. Une confirmation est envoyée par e-mail.</p>
+<h2>Livraison</h2><p>Zone de livraison : ${b(L.pays_livraison)}. Expédition ${esc(S.delaiEnvoi||'')}, en envoi suivi et assuré.</p>
+<h2>Droit de rétractation et retours</h2><p>L'acheteur dispose d'un délai de rétractation de 14 jours à compter de la réception (article L221-18 du Code de la consommation)${Number(S.essaiJours)>14?`, porté à ${esc(S.essaiJours)} jours par l'atelier`:''}. Frais de retour : ${b(L.frais_retour)}. Le remboursement intervient au plus tard 14 jours après réception de l'œuvre retournée.</p>
+<h2>Médiation</h2><p>Médiateur de la consommation : ${b(L.mediateur)}.</p>
+${L.complement?'<h2>Informations complémentaires</h2>'+paras(L.complement):''}`;
+  if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
+ },
  infos(){
+  $('#faqbox').innerHTML=(T.faq||[]).filter(q=>q&&q.question).map(q=>`<details><summary>${esc(q.question)}</summary>${paras(q.reponse)}</details>`).join('');
+  if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
   $('#contactbox').innerHTML=contacts.length?`<dl class="spec">${contacts.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:'<p class="mute">Les coordonnées de l\'atelier seront indiquées ici.</p>';
  }
 };
 document.querySelectorAll('[data-s]').forEach(e=>e.textContent=S[e.dataset.s]??'');
+document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(v!=null)e.innerHTML='inline' in e.dataset?inline(v):paras(v)});
 if(render[page])render[page](all);
 }
 const slug=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'oeuvre';
 function prep(list){const seen={};return (list||[]).filter(t=>t&&t.titre&&t.format).map(t=>{let id=t.id||slug(t.titre);if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;return{...t,id,prix:Number(t.prix)||0,image:(t.image||'').replace(/^\//,'')}})}
 const j=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-Promise.all([j('data/site.json'),j('data/tableaux.json')]).then(([s,t])=>{S=s||{};go(prep(t))})
+Promise.all([j('data/site.json'),j('data/tableaux.json'),j('data/textes.json').catch(()=>({})),page==='legal'?j('data/legal.json').catch(()=>({})):{}]).then(([s,t,tx,lg])=>{S=s||{};T=tx||{};L=lg||{};go(prep(t))})
  .catch(()=>{const m=document.querySelector('main');if(m)m.insertAdjacentHTML('afterbegin','<p class="pad sec mute">Le site n\'a pas pu être chargé. Rechargez la page.</p>')});
 }

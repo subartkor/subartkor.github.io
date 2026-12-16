@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const out = '_site';
-const skip = new Set(['.git', '.github', 'scripts', out, '.pages.yml', '.gitignore', 'MISE-EN-LIGNE.md']);
+const skip = new Set(['.git', '.github', 'scripts', 'node_modules', out, '.pages.yml', '.gitignore', 'MISE-EN-LIGNE.md']);
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 for (const f of fs.readdirSync('.')) if (!skip.has(f)) fs.cpSync(f, path.join(out, f), { recursive: true });
@@ -19,3 +19,23 @@ list.sort((a, b) => ord(a) - ord(b) || String(a.titre).localeCompare(String(b.ti
 fs.rmSync(path.join(out, dir), { recursive: true, force: true });
 fs.writeFileSync(path.join(out, 'data/tableaux.json'), JSON.stringify(list));
 console.log(`${list.length} tableaux publiés`);
+
+// Photos : réduites à 2000 px de large au plus, orientées correctement, compressées.
+let sharp = null;
+try { sharp = (await import('sharp')).default; } catch { console.warn('sharp absent : photos copiées sans réduction'); }
+if (sharp) {
+  const imgDir = path.join(out, 'images');
+  for (const f of fs.existsSync(imgDir) ? fs.readdirSync(imgDir) : []) {
+    const ext = path.extname(f).toLowerCase();
+    if (!['.jpg', '.jpeg', '.png', '.webp'].includes(ext)) continue;
+    const file = path.join(imgDir, f);
+    try {
+      const before = fs.statSync(file).size;
+      let img = sharp(fs.readFileSync(file)).rotate().resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true });
+      img = ext === '.png' ? img.png({ compressionLevel: 9, palette: true }) : ext === '.webp' ? img.webp({ quality: 82 }) : img.jpeg({ quality: 82, mozjpeg: true });
+      const buf = await img.toBuffer();
+      if (buf.length < before) fs.writeFileSync(file, buf);
+      console.log(`${f} : ${Math.round(before / 1024)} Ko -> ${Math.round(Math.min(buf.length, before) / 1024)} Ko`);
+    } catch (e) { console.warn(`Photo non réduite : ${f}`); }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "accueil_titre": "Peintures originales.\nUne seule de chaque.",
+  "accueil_intro": "Chaque toile est peinte à la main à l'atelier et n'existe qu'en un exemplaire. Elle est livrée signée, avec son certificat, et vous avez {jours} jours pour la garder ou la renvoyer.",
+  "atelier_1": "Les toiles de {artiste} sont peintes une à une, sans reproduction ni série. Quand une œuvre est vendue, elle quitte la galerie.",
+  "atelier_2": "Chaque tableau part avec un certificat d'authenticité signé et quelques mots sur son histoire. Pour toute question sur une œuvre, sa matière ou ses couleurs, l'atelier répond personnellement et peut envoyer une courte vidéo prise à la lumière du jour.",
+  "bloc_livraison": "{livraison}, {delai}. Emballage renforcé, envoi suivi et assuré.",
+  "bloc_retours": "{jours} jours pour changer d'avis, remboursement à réception.",
+  "bloc_paiement": "Carte bancaire ou PayPal, sur une page de paiement sécurisée.",
+  "bloc_offrir": "Emballage cadeau sur demande, avec une carte d'échange.",
+  "infos_livraison": "{livraison}. Chaque œuvre est expédiée {delai}, protégée par des coins, du papier bulle et un carton renforcé, en envoi suivi et assuré. Le numéro de suivi vous est envoyé par e-mail.\n\nL'œuvre arrive sur châssis, prête à accrocher, avec son certificat d'authenticité signé.",
+  "infos_retours": "Vous disposez de {jours} jours après réception pour changer d'avis, sans justification. Prévenez l'atelier, renvoyez l'œuvre dans son emballage d'origine : vous êtes remboursé dès sa réception.\n\nSi une œuvre arrive endommagée, photographiez le colis et le tableau et écrivez sous 48 heures : elle est remboursée intégralement.",
+  "infos_paiement": "Le paiement s'effectue sur une page sécurisée (Stripe ou PayPal), par carte bancaire, Apple Pay, Google Pay ou compte PayPal. Vos coordonnées bancaires ne transitent jamais par ce site.\n\nAvec PayPal, indiquez dans la note le titre de l'œuvre et votre adresse de livraison. L'atelier confirme la commande par message.",
+  "faq": [
+    {"question": "Les couleurs correspondent-elles aux photographies ?", "reponse": "Les œuvres sont photographiées à la lumière du jour, mais chaque écran diffère. Sur demande, l'atelier envoie une courte vidéo de l'œuvre."},
+    {"question": "Comment juger de la taille ?", "reponse": "Sur chaque fiche, la vue « À l'échelle » place l'œuvre à côté d'une silhouette de 1,70 m et d'un canapé de 2,10 m. Vous pouvez aussi envoyer une photo de votre mur pour recevoir un montage."},
+    {"question": "Puis-je offrir une œuvre ?", "reponse": "Oui. Précisez-le dans votre message : l'emballage cadeau est offert, avec une carte d'échange pour la personne qui la reçoit."},
+    {"question": "Les toiles sont-elles encadrées ?", "reponse": "Elles sont livrées sur châssis, sans cadre, bords peints, prêtes à accrocher."},
+    {"question": "Peut-on voir les œuvres en vrai ?", "reponse": "Écrivez à l'atelier pour convenir d'un rendez-vous."}
+  ],
+  "merci_titre": "Merci, il est à vous.",
+  "merci_texte": "Votre paiement est confirmé et un reçu vous a été envoyé par e-mail. L'atelier prépare votre tableau et vous écrit dès son envoi, avec le numéro de suivi."
+}

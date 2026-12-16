@@ -120,3 +120,105 @@ content:
       - name: exemples
         label: Afficher la mention « œuvres d'exemple »
         type: boolean
+
+  - name: textes
+    label: Textes du site
+    type: file
+    path: data/textes.json
+    format: json
+    fields:
+      - name: accueil_titre
+        label: "Accueil : grand titre"
+        description: "Retour à la ligne possible. Mots automatiques : {jours}, {livraison}, {delai}, {artiste}, {nom}."
+        type: text
+      - name: accueil_intro
+        label: "Accueil : texte d'introduction"
+        type: text
+      - name: atelier_1
+        label: "L'atelier : premier paragraphe"
+        type: text
+      - name: atelier_2
+        label: "L'atelier : second paragraphe"
+        type: text
+      - name: bloc_livraison
+        label: "Accueil, encadré Livraison"
+        type: text
+      - name: bloc_retours
+        label: "Accueil, encadré Retours"
+        type: text
+      - name: bloc_paiement
+        label: "Accueil, encadré Paiement"
+        type: text
+      - name: bloc_offrir
+        label: "Accueil, encadré Offrir"
+        type: text
+      - name: infos_livraison
+        label: "Page Informations : Livraison"
+        description: Laisser une ligne vide pour commencer un nouveau paragraphe.
+        type: text
+      - name: infos_retours
+        label: "Page Informations : Retours"
+        type: text
+      - name: infos_paiement
+        label: "Page Informations : Paiement"
+        type: text
+      - name: faq
+        label: Questions fréquentes
+        type: object
+        list: true
+        fields:
+          - name: question
+            label: Question
+            type: string
+          - name: reponse
+            label: Réponse
+            type: text
+      - name: merci_titre
+        label: "Page après paiement : titre"
+        type: string
+      - name: merci_texte
+        label: "Page après paiement : texte"
+        type: text
+
+  - name: legal
+    label: Mentions légales
+    type: file
+    path: data/legal.json
+    format: json
+    fields:
+      - name: nom
+        label: Nom et prénom du vendeur
+        type: string
+      - name: statut
+        label: Statut
+        description: "Ex. artiste-auteur, ou micro-entrepreneur. Ce n'est pas un conseil juridique : à vérifier selon sa situation."
+        type: string
+      - name: siret
+        label: Numéro SIRET
+        type: string
+      - name: adresse
+        label: Adresse postale
+        type: text
+      - name: email
+        label: E-mail pour les questions légales
+        description: Vide = l'e-mail de contact des Réglages.
+        type: string
+      - name: franchise_tva
+        label: Pas de TVA (franchise en base, article 293 B du CGI)
+        type: boolean
+      - name: hebergeur
+        label: Hébergeur du site
+        type: text
+      - name: pays_livraison
+        label: Zone de livraison
+        type: string
+      - name: frais_retour
+        label: Qui paie les frais de retour
+        description: "Ex. « à la charge de l'atelier » ou « à la charge de l'acheteur »."
+        type: string
+      - name: mediateur
+        label: Médiateur de la consommation (nom et site web)
+        type: text
+      - name: complement
+        label: Conditions supplémentaires (facultatif)
+        type: text
