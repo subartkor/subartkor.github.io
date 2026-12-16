@@ -39,3 +39,16 @@ if (sharp) {
     } catch (e) { console.warn(`Photo non réduite : ${f}`); }
   }
 }
+
+// Version des fichiers : le navigateur recharge le style et le script après chaque publication
+{
+  const { createHash } = await import('node:crypto');
+  const v = f => createHash('md5').update(fs.readFileSync(path.join(out, f))).digest('hex').slice(0, 8);
+  const css = v('assets/style.css'), js = v('assets/app.js');
+  for (const f of fs.readdirSync(out).filter(f => f.endsWith('.html'))) {
+    const p = path.join(out, f);
+    fs.writeFileSync(p, fs.readFileSync(p, 'utf8')
+      .replace('assets/style.css"', `assets/style.css?v=${css}"`)
+      .replace('assets/app.js"', `assets/app.js?v=${js}"`));
+  }
+}
