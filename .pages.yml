@@ -7,20 +7,29 @@ media:
 content:
   - name: tableaux
     label: Tableaux
-    type: file
-    path: data/tableaux.json
+    type: collection
+    path: data/tableaux
     format: json
-    list: true
+    filename: "{primary}.json"
+    view:
+      fields: [image, titre, prix, format, statut]
+      primary: titre
+      sort: [ordre, titre, prix]
+      search: [titre, texte]
+      default:
+        sort: ordre
+        order: asc
     fields:
       - name: titre
         label: Titre
         type: string
         required: true
       - name: image
-        label: Photo du tableau (de face, lumière du jour)
+        label: Photo du tableau
+        description: De face, à la lumière du jour, le tableau seul et bien droit.
         type: image
       - name: prix
-        label: Prix en euros
+        label: Prix (€)
         type: number
         required: true
       - name: format
@@ -39,6 +48,7 @@ content:
       - name: statut
         label: Statut
         type: select
+        required: true
         default: disponible
         options:
           values:
@@ -46,21 +56,25 @@ content:
               label: Disponible
             - name: vendu
               label: Vendu
+      - name: texte
+        label: Description
+        description: Une ou deux phrases sur le tableau (facultatif).
+        type: text
       - name: annee
         label: Année
         type: number
       - name: technique
-        label: Technique (vide = Acrylique sur toile)
+        label: Technique
+        description: Laisser vide pour « Acrylique sur toile ».
         type: string
-      - name: texte
-        label: Quelques mots sur le tableau
-        type: text
       - name: paiement
-        label: Lien de paiement Stripe (https://buy.stripe.com/...)
+        label: Lien de paiement Stripe
+        description: Facultatif. Format https://buy.stripe.com/…
         type: string
-      - name: id
-        label: Référence (laisser vide, créée à partir du titre)
-        type: string
+      - name: ordre
+        label: Position dans la galerie
+        description: 1 = affiché en premier.
+        type: number
 
   - name: reglages
     label: Réglages du site

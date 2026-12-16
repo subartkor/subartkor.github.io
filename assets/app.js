@@ -93,14 +93,14 @@ const render={
   if(S.artiste)document.querySelectorAll('[data-artiste]').forEach(e=>e.textContent=S.artiste);
  },
  galerie(all){
-  let F=location.hash.slice(1)||'tous',sort='recent',dispo=false;
+  let F=location.hash.slice(1)||'tous',sort='ordre',dispo=false;
   const fl=$('#fl');
   const draw=()=>{
    let l=all.filter(t=>(F==='tous'||t.format===F)&&(!dispo||!sold(t)));
-   l=[...l].sort(sort==='asc'?(a,b)=>a.prix-b.prix:sort==='desc'?(a,b)=>b.prix-a.prix:(a,b)=>(b.annee||0)-(a.annee||0));
+   l=[...l].sort(sort==='asc'?(a,b)=>a.prix-b.prix:sort==='desc'?(a,b)=>b.prix-a.prix:sort==='recent'?(a,b)=>(b.annee||0)-(a.annee||0):()=>0);
    fl.innerHTML=['tous','15x15','30x30','60x40'].map(f=>`<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f===F}">${f==='tous'?'Tout':f.replace('x',' × ')}</button>`).join('')+
     `<button type="button" id="dispo" aria-pressed="${dispo}">Disponibles</button>
-<label class="mute" for="sort" style="margin-left:auto">Trier</label><select id="sort"><option value="recent">Plus récentes</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>`;
+<label class="mute" for="sort" style="margin-left:auto">Trier</label><select id="sort"><option value="ordre">Sélection</option><option value="recent">Plus récentes</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>`;
    $('#sort').value=sort;
    $('#n').textContent=`${l.length} œuvre${l.length>1?'s':''}`;
    $('#all').innerHTML=l.map(work).join('')||'<p class="mute">Aucune œuvre dans cette sélection.</p>';
