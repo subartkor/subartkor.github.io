@@ -25,7 +25,8 @@ let sharp = null;
 try { sharp = (await import('sharp')).default; } catch { console.warn('sharp absent : photos copiées sans réduction'); }
 if (sharp) {
   const imgDir = path.join(out, 'images');
-  for (const f of fs.existsSync(imgDir) ? fs.readdirSync(imgDir) : []) {
+  const all = fs.existsSync(imgDir) ? fs.readdirSync(imgDir, { recursive: true }) : [];
+  for (const f of all) {
     const ext = path.extname(f).toLowerCase();
     if (!['.jpg', '.jpeg', '.png', '.webp'].includes(ext)) continue;
     const file = path.join(imgDir, f);
