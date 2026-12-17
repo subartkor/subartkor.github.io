@@ -172,10 +172,6 @@ content:
         label: Frais de livraison par commande (€)
         description: "Ajoutés une seule fois au total, même pour plusieurs toiles. 0 = livraison offerte. Ex. 5.99"
         type: number
-      - name: stats_cloudflare
-        label: Compteur de visites (jeton Cloudflare Web Analytics)
-        description: "Facultatif. Compte gratuit sur cloudflare.com → Web Analytics → ajouter le site → copier le « token » (32 caractères). Sans cookie. Vide = pas de compteur."
-        type: string
       - name: delaiEnvoi
         label: Délai d'envoi
         type: string
