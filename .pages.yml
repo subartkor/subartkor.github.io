@@ -26,7 +26,7 @@ content:
         required: true
       - name: image
         label: Photo du tableau
-        description: De face, à la lumière du jour, le tableau seul et bien droit.
+        description: De face, à la lumière du jour, le tableau seul et bien droit. Pour un ensemble, toutes les toiles accrochées ensemble.
         type: image
       - name: prix
         label: Prix (€)
@@ -47,6 +47,31 @@ content:
               label: 30 × 30 cm
             - name: 60x40
               label: 60 × 40 cm
+      - name: toiles
+        label: Nombre de toiles
+        description: "Pour un diptyque (2), un triptyque (3) ou un polyptyque (4), vendu en une seule fois. Vide = 1 toile. Le format ci-dessus est celui d'UNE toile."
+        type: number
+        options:
+          min: 1
+          max: 4
+      - name: disposition
+        label: Accrochage des toiles
+        description: Seulement s'il y a plusieurs toiles.
+        type: select
+        options:
+          values:
+            - { value: ligne, label: "Côte à côte" }
+            - { value: colonne, label: "L'une au-dessus de l'autre" }
+            - { value: carre, label: "En carré (4 toiles)" }
+      - name: espace
+        label: Espace entre les toiles (cm)
+        description: Seulement s'il y a plusieurs toiles. Vide = 5 cm.
+        type: number
+      - name: photos_toiles
+        label: Photo de chaque toile (facultatif)
+        description: Dans l'ordre, de gauche à droite (ou de haut en bas). Sans ces photos, la photo principale est découpée toute seule.
+        type: image
+        list: true
       - name: statut
         label: Statut
         type: select
@@ -73,6 +98,14 @@ content:
         label: Lien de paiement Stripe
         description: Facultatif. Format https://buy.stripe.com/…
         type: string
+      - name: va_avec
+        label: Va avec
+        description: Les toiles qui se répondent mais se vendent séparément. Le lien s'affiche sur les deux fiches.
+        type: reference
+        options:
+          collection: tableaux
+          multiple: true
+          label: "{titre}"
       - name: ordre
         label: Position dans la galerie
         description: 1 = affiché en premier.
@@ -238,6 +271,12 @@ content:
         type: text
       - name: cadeau_3
         label: "Accueil, cadeau : étape 3"
+        type: text
+      - name: va_titre
+        label: "Fiche d'une œuvre : titre du bloc « Va avec »"
+        type: string
+      - name: va_texte
+        label: "Fiche d'une œuvre : texte du bloc « Va avec »"
         type: text
       - name: atelier_1
         label: "L'atelier : premier paragraphe"

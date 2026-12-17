@@ -40,5 +40,7 @@
     }
   ],
   "merci_titre": "Merci, il est à vous.",
-  "merci_texte": "Votre paiement est confirmé et un reçu vous a été envoyé par e-mail. L'atelier prépare votre tableau et vous écrit dès son envoi, avec le numéro de suivi."
+  "merci_texte": "Votre paiement est confirmé et un reçu vous a été envoyé par e-mail. L'atelier prépare votre tableau et vous écrit dès son envoi, avec le numéro de suivi.",
+  "va_titre": "Va avec",
+  "va_texte": "Ces toiles se répondent. Accrochées côte à côte, elles forment un ensemble."
 }

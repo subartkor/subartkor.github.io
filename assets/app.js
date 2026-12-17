@@ -4,7 +4,18 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
 const dims = t => t.format.split('x').map(Number);
-const fmt = t => t.format.replace('x',' × ') + ' cm';
+const NOMS = {2:'Diptyque',3:'Triptyque',4:'Polyptyque'};
+const nT = t => Math.min(4,Math.max(1,Math.round(Number(t.toiles)||1)));
+// Disposition d'un ensemble en cm : position de chaque toile, taille totale accrochée.
+function lay(t){
+  const [a,b]=dims(t),n=nT(t),g=n>1?(t.espace===''||t.espace==null||isNaN(Number(t.espace))?5:Math.max(0,Number(t.espace))):0;
+  let c=n,r=1;if(t.disposition==='colonne'){c=1;r=n}else if(t.disposition==='carre'&&n===4){c=2;r=2}
+  const p=[];for(let i=0;i<n;i++)p.push({x:(i%c)*(a+g),y:Math.floor(i/c)*(b+g),w:a,h:b});
+  return {n,a,b,g,W:c*a+(c-1)*g,H:r*b+(r-1)*g,p};
+}
+const edims = t => {const l=lay(t);return [l.W,l.H]};
+const fmt = t => {const n=nT(t),f=t.format.replace('x',' × ')+' cm';return n>1?`${NOMS[n]}, ${n} toiles de ${f}`:f};
+const ftot = t => {const l=lay(t);return `${l.W} × ${l.H} cm`};
 const tech = t => t.technique || 'Acrylique sur toile';
 const sold = t => t.statut === 'vendu';
 const page = document.body.dataset.page;
@@ -28,25 +39,40 @@ function artInner(t,w,h){
   for(let i=0;i<70;i++){const y=r()*h,x=r()*w,l=w*(.08+r()*.3);s+=`<path d="M${x} ${y} l ${l} ${(r()-.5)*h*.03}" stroke="${r()>.5?'#fff':'#000'}" stroke-width="${1+r()*3}" opacity="${.03+r()*.05}" stroke-linecap="round"/>`}
   return s+`<rect width="${w}" height="${h}" filter="url(#g${u})" opacity=".14" style="mix-blend-mode:multiply"/>`;
 }
-const art = t => {const [a,b]=dims(t),w=400,h=Math.round(400*b/a);return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t.titre)}">${artInner(t,w,h)}</svg>`};
-const hang = (t,wPct) => {const [a,b]=dims(t);return `<div class="hang" style="width:${wPct}%;aspect-ratio:${a}/${b}">${art(t)}</div>`};
+// Un ensemble : chaque toile avec son ombre, le mur visible entre elles.
+function ensInner(t,l,w,h){
+  const k=w/l.W,u=++uid,ph=t.photos_toiles||[];
+  let s=`<defs><filter id="s${u}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(w*.012).toFixed(2)}"/></filter></defs>`;
+  l.p.forEach((q,i)=>{
+    const x=q.x*k,y=q.y*k,pw=q.w*k,hh=q.h*k;
+    s+=`<rect x="${x+pw*.02}" y="${y+hh*.05}" width="${pw}" height="${hh}" fill="#000" opacity=".3" filter="url(#s${u})"/>`;
+    const inner=ph[i]?`<svg x="${x}" y="${y}" width="${pw}" height="${hh}" viewBox="0 0 ${pw} ${hh}"><image href="${esc(ph[i])}" width="${pw}" height="${hh}" preserveAspectRatio="xMidYMid slice"/></svg>`
+      :t.image?`<svg x="${x}" y="${y}" width="${pw}" height="${hh}" viewBox="${x} ${y} ${pw} ${hh}"><image href="${esc(t.image)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></svg>`
+      :`<svg x="${x}" y="${y}" width="${pw}" height="${hh}" viewBox="0 0 ${pw} ${hh}">${artInner({...t,image:'',id:t.id+'-'+i},pw,hh)}</svg>`;
+    s+=inner;
+  });
+  return s;
+}
+const body = (t,w) => {const l=lay(t),h=Math.round(w*l.H/l.W);return {h,inner:l.n>1?ensInner(t,l,w,h):artInner(t,w,h)}};
+const art = t => {const w=400,{h,inner}=body(t,w);return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t.titre)}">${inner}</svg>`};
+const hang = (t,wPct) => {const [a,b]=edims(t);return `<div class="hang${nT(t)>1?' ens':''}" style="width:${wPct}%;aspect-ratio:${a}/${b}">${art(t)}</div>`};
 
 /* ---------- vue à l'échelle, façon plan (2 px = 1 cm) ---------- */
 function scaleView(t){
-  const [a,b]=dims(t),k=2,F=520,W=a*k,H=b*k,cx=560,cy=F-145*k,x=cx-W/2,y=cy-H/2,px=180,y0=F-340;
-  return `<svg viewBox="0 0 1000 560" role="img" aria-label="${esc(t.titre)}, ${esc(fmt(t))}, à l'échelle à côté d'une personne de 1,70 m et d'un canapé de 2,10 m" style="width:100%;height:100%">
+  const [a,b]=edims(t),k=2,F=520,W=a*k,H=b*k,cx=560,cy=F-145*k,x=cx-W/2,y=cy-H/2,px=180,y0=F-340;
+  return `<svg viewBox="0 0 1000 560" role="img" aria-label="${esc(t.titre)}, ${esc(nT(t)>1?ftot(t):fmt(t))}, à l'échelle à côté d'une personne de 1,70 m et d'un canapé de 2,10 m" style="width:100%;height:100%">
 <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55">
 <path d="M40 ${F}H960"/>
 <path d="M350 ${F}v-8M770 ${F}v-8"/><rect x="345" y="${F-170}" width="430" height="150" rx="6"/><path d="M345 ${F-90}H775M380 ${F-90}v-80M740 ${F-90}v-80"/>
 </g>
 <path fill="currentColor" opacity=".16" d="M${px-40} ${y0+60}Q${px-48} ${y0+64} ${px-50} ${y0+84}L${px-52} ${y0+182}L${px-42} ${y0+184}L${px-38} ${y0+96}L${px-32} ${y0+178}L${px-26} ${F}L${px-8} ${F}L${px-2} ${y0+204}L${px+2} ${y0+204}L${px+8} ${F}L${px+26} ${F}L${px+32} ${y0+178}L${px+38} ${y0+96}L${px+42} ${y0+184}L${px+52} ${y0+182}L${px+50} ${y0+84}Q${px+48} ${y0+64} ${px+40} ${y0+60}Z"/>
 <circle cx="${px}" cy="${y0+22}" r="20" fill="currentColor" opacity=".16"/>
-<rect x="${x+3}" y="${y+5}" width="${W}" height="${H}" fill="#000" opacity=".12"/>
-<svg x="${x}" y="${y}" width="${W}" height="${H}" viewBox="0 0 ${W*2} ${H*2}" preserveAspectRatio="none">${artInner(t,W*2,H*2)}</svg>
+${nT(t)>1?'':`<rect x="${x+3}" y="${y+5}" width="${W}" height="${H}" fill="#000" opacity=".12"/>`}
+<svg x="${x}" y="${y}" width="${W}" height="${H}" viewBox="0 0 400 ${body(t,400).h}" preserveAspectRatio="none">${body(t,400).inner}</svg>
 <g fill="currentColor" font-size="15" font-family="inherit" opacity=".75">
 <text x="${px}" y="${F+28}" text-anchor="middle">1,70 m</text>
 <text x="560" y="${F+28}" text-anchor="middle">canapé 2,10 m</text>
-<text x="${cx}" y="${y-14}" text-anchor="middle">${esc(fmt(t))}</text>
+<text x="${cx}" y="${y-14}" text-anchor="middle">${esc(nT(t)>1?ftot(t):fmt(t))}</text>
 </g></svg>`;
 }
 
@@ -79,7 +105,8 @@ $('#burger').addEventListener('click',e=>{const o=$('#nav').classList.toggle('op
 
 /* ---------- vignette d'œuvre ---------- */
 const SC={'15x15':22,'20x20':29,'30x30':42,'60x40':80};
-const work=t=>`<a class="work" href="tableau.html#${esc(t.id)}"><div class="wall">${hang(t,SC[t.format]||50)}</div>
+const cardW=t=>{const l=lay(t),base=SC[t.format]||50;let w=Math.min(88,base*l.W/l.a);if(l.H>l.W)w=Math.min(w,80*l.W/l.H);return w};
+const work=t=>`<a class="work" href="tableau.html#${esc(t.id)}"><div class="wall">${hang(t,cardW(t))}</div>
 <div class="lab"><b>${esc(t.titre)}</b>, ${esc(t.annee||'')}<br><span class="mute">${esc(tech(t))}, ${esc(fmt(t))}</span>
 <div class="p">${sold(t)?'<span class="dot" aria-hidden="true"></span>Vendu':eur(t.prix)}</div></div></a>`;
 const ex=()=>S.exemples?'<p class="ex">Œuvres d\'exemple, en attendant les photographies des tableaux.</p>':'';
@@ -92,37 +119,37 @@ const render={
   const g={};all.slice(0,24).forEach(t=>(g[t.format]=g[t.format]||[]).push(t));
   const keys=['30x30','60x40','15x15','20x20'].filter(k=>g[k]).concat(Object.keys(g).filter(k=>!['30x30','60x40','15x15','20x20'].includes(k)));
   const mix=[];while(keys.some(k=>g[k].length))keys.forEach(k=>{if(g[k].length)mix.push(g[k].shift())});
-  const small=innerWidth<720,W=small?130:320,G=small?8:11,rows=[];
+  const small=innerWidth<720,W=Math.max(small?130:320,...mix.map(t=>edims(t)[0])),G=small?8:11,rows=[];
   let row=[],rw=0;
-  mix.forEach(t=>{const [a]=dims(t);if(row.length&&rw+G+a>W){rows.push(row);row=[];rw=0}rw+=(row.length?G:0)+a;row.push(t)});
+  mix.forEach(t=>{const [a]=edims(t);if(row.length&&rw+G+a>W){rows.push(row);row=[];rw=0}rw+=(row.length?G:0)+a;row.push(t)});
   if(row.length)rows.push(row);
   const items=[];let y=0;
-  rows.forEach(r=>{const rh=Math.max(...r.map(t=>dims(t)[1])),tw=r.reduce((s,t)=>s+dims(t)[0],0)+G*(r.length-1);let x=(W-tw)/2;
-    r.forEach(t=>{const [a,b]=dims(t);items.push({t,x,y:y+(rh-b)/2,a,b});x+=a+G});y+=rh+G*1.6});
+  rows.forEach(r=>{const rh=Math.max(...r.map(t=>edims(t)[1])),tw=r.reduce((s,t)=>s+edims(t)[0],0)+G*(r.length-1);let x=(W-tw)/2;
+    r.forEach(t=>{const [a,b]=edims(t);items.push({t,x,y:y+(rh-b)/2,a,b});x+=a+G});y+=rh+G*1.6});
   const H=Math.max(1,y-G*1.6);
   box.style.aspectRatio=`${W} / ${H}`;
-  box.innerHTML=items.map(({t,x,y,a,b})=>`<a class="m" href="tableau.html#${esc(t.id)}" style="left:${x/W*100}%;top:${y/H*100}%;width:${a/W*100}%" aria-label="${esc(t.titre)}, ${esc(fmt(t))}, ${sold(t)?'vendu':eur(t.prix)}"><span class="hang" style="aspect-ratio:${a}/${b}">${art(t)}</span>${sold(t)?'<span class="dot" aria-hidden="true"></span>':''}<span class="cap" aria-hidden="true">${esc(t.titre)} · ${sold(t)?'vendu':eur(t.prix)}</span></a>`).join('');
+  box.innerHTML=items.map(({t,x,y,a,b})=>`<a class="m" href="tableau.html#${esc(t.id)}" style="left:${x/W*100}%;top:${y/H*100}%;width:${a/W*100}%" aria-label="${esc(t.titre)}, ${esc(fmt(t))}, ${sold(t)?'vendu':eur(t.prix)}"><span class="hang${nT(t)>1?' ens':''}" style="aspect-ratio:${a}/${b}">${art(t)}</span>${sold(t)?'<span class="dot" aria-hidden="true"></span>':''}<span class="cap" aria-hidden="true">${esc(t.titre)} · ${sold(t)?'vendu':eur(t.prix)}</span></a>`).join('');
   // Par taille : une toile de chaque format au-dessus d'un canapé de 2,10 m.
   const F=[['15x15','Les petits formats'],['20x20','Les petits formats'],['30x30','Les formats moyens'],['60x40','Les grands formats']];
   const sc=300/210;
   $('#tailles').innerHTML=F.filter(([f])=>all.some(t=>t.format===f)).map(([f])=>{
-    const l=all.filter(t=>t.format===f&&!sold(t)),ex1=l[0]||all.find(t=>t.format===f),[a,b]=f.split('x').map(Number),w=a*sc,h=b*sc;
+    const l=all.filter(t=>t.format===f&&!sold(t)),ex1=l.find(t=>nT(t)===1)||all.find(t=>t.format===f&&nT(t)===1)||{...(l[0]||all.find(t=>t.format===f)),image:'',toiles:1},[a,b]=f.split('x').map(Number),w=a*sc,h=b*sc;
     return `<a class="taille" href="galerie.html#${f}"><svg viewBox="0 0 360 200" role="img" aria-label="Toile de ${a} × ${b} cm au-dessus d'un canapé de 2,10 m">
 <rect x="${180-w/2+1}" y="${94-h}" width="${w}" height="${h}" fill="#000" opacity=".15"/>
 <svg x="${180-w/2}" y="${92-h}" width="${w}" height="${h}" viewBox="0 0 ${a*10} ${b*10}" preserveAspectRatio="none">${artInner(ex1,a*10,b*10)}</svg>
 <rect x="30" y="110" width="300" height="26" rx="7" fill="#c9bba2"/><rect x="30" y="128" width="300" height="46" rx="7" fill="#b7a88f"/>
 <line x1="0" y1="180" x2="360" y2="180" stroke="#9c8f78" stroke-width="2"/></svg>
 <span class="tl"><b>${a} × ${b} cm</b><span class="mute">${l.length?'dès '+eur(Math.min(...l.map(t=>t.prix))):'tout est vendu'}</span></span>
-<span class="u">${l.length} toile${l.length>1?'s':''} disponible${l.length>1?'s':''}</span></a>`}).join('');
+<span class="u">${l.length} œuvre${l.length>1?'s':''} disponible${l.length>1?'s':''}</span></a>`}).join('');
   $('#ex').innerHTML=ex();
  },
  galerie(all){
-  let F=location.hash.slice(1)||'tous',sort='ordre',dispo=false;
+  let F=location.hash.slice(1)||'tous',sort='ordre',dispo=false;const hasEns=all.some(t=>nT(t)>1);
   const fl=$('#fl');
   const draw=()=>{
-   let l=all.filter(t=>(F==='tous'||t.format===F)&&(!dispo||!sold(t)));
+   let l=all.filter(t=>(F==='tous'||(F==='ensembles'?nT(t)>1:t.format===F))&&(!dispo||!sold(t)));
    l=[...l].sort(sort==='asc'?(a,b)=>a.prix-b.prix:sort==='desc'?(a,b)=>b.prix-a.prix:sort==='recent'?(a,b)=>(b.annee||0)-(a.annee||0):()=>0);
-   fl.innerHTML=['tous','15x15','20x20','30x30','60x40'].map(f=>`<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f===F}">${f==='tous'?'Tout':f.replace('x',' × ')}</button>`).join('')+
+   fl.innerHTML=['tous','15x15','20x20','30x30','60x40',...(hasEns?['ensembles']:[])].map(f=>`<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f===F}">${f==='tous'?'Tout':f==='ensembles'?'Ensembles':f.replace('x',' × ')}</button>`).join('')+
     `<button type="button" id="dispo" aria-pressed="${dispo}">Disponibles</button>
 <label class="mute" for="sort" style="margin-left:auto">Trier</label><select id="sort"><option value="ordre">Sélection</option><option value="recent">Plus récentes</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>`;
    $('#sort').value=sort;
@@ -137,14 +164,17 @@ const render={
  tableau(all){
   const show=()=>{
    const t=all.find(x=>x.id===location.hash.slice(1))||all[0];if(!t)return;
-   const [a,b]=dims(t);
+   const [a,b]=edims(t),n=nT(t),ph=(t.photos_toiles||[]).filter(Boolean);
+   const ref=v=>String(v||'').split('/').pop().replace(/\.json$/,'');
+   const va=new Set((t.va_avec||[]).map(ref));all.forEach(x=>{if((x.va_avec||[]).map(ref).includes(t.id))va.add(x.id)});va.delete(t.id);
+   const vaL=all.filter(x=>va.has(x.id));
    document.title=`${t.titre}, ${S.nom}`;
    $('#p').innerHTML=`<div><div class="wall" id="stage"></div>
-<div class="views" role="group" aria-label="Affichage"><button type="button" id="v1" aria-pressed="true">Œuvre</button><button type="button" id="v2" aria-pressed="false">À l'échelle</button></div>${ex()}</div>
+<div class="views" role="group" aria-label="Affichage"><button type="button" id="v1" aria-pressed="true">${n>1?'Ensemble':'Œuvre'}</button>${ph.map((x,i)=>`<button type="button" class="vt" data-i="${i}" aria-pressed="false">Toile ${i+1}</button>`).join('')}<button type="button" id="v2" aria-pressed="false">À l'échelle</button></div>${ex()}</div>
 <div class="side">
 <a class="mute s" href="galerie.html">← Œuvres</a>
-<div><h1>${esc(t.titre)}</h1><p class="meta mute" style="margin-top:10px">${esc(t.annee||'')}<br>${esc(tech(t))}<br>${esc(fmt(t))}</p></div>
-${t.texte?`<p>${esc(t.texte)}</p>`:''}
+<div><h1>${esc(t.titre)}</h1><p class="meta mute" style="margin-top:10px">${esc(t.annee||'')}<br>${esc(tech(t))}<br>${esc(fmt(t))}${n>1?`<br>Ensemble accroché : ${esc(ftot(t))}${lay(t).g?`, ${lay(t).g} cm entre les toiles`:''}`:''}</p></div>
+${t.texte?`<p>${esc(t.texte)}</p>`:''}${n>1?`<p class="mute s">Les ${n} toiles sont vendues ensemble.</p>`:''}${vaL.length?`<p class="s"><a class="u" href="#va-sec">Va avec ${vaL.length>1?vaL.length+' autres toiles':'une autre toile'}</a></p>`:''}
 ${sold(t)?`<p class="price"><span class="dot" aria-hidden="true"></span>Vendu</p><p class="mute">Cette œuvre a rejoint une collection privée. <a class="u" href="infos.html#contact">Écrire à l'atelier</a></p>`:
 `<p class="price">${eur(t.prix)}</p>
 <div>${t.paiement?`<a class="btn" href="${esc(t.paiement)}" target="_blank" rel="noopener">Acheter par carte</a>`:''}
@@ -154,10 +184,10 @@ ${t.paiement||S.paypal?`<p class="sec-pay">${[t.paiement&&'Carte bancaire, Apple
 <div class="msg" id="box"><label for="msg" class="mute s">Votre message</label><textarea id="msg"></textarea>
 <div class="row2">${S.whatsapp?'<a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>':''}<button class="btn ghost" type="button" id="copy">Copier</button>${S.email?'<a class="btn ghost" id="mail">E-mail</a>':''}</div>
 ${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou WhatsApp.</p>`}</div>`}
-<dl class="spec"><dt>Livraison</dt><dd>${esc(S.livraison)}, ${esc(S.delaiEnvoi)}</dd><dt>Retour</dt><dd>${S.essaiJours} jours pour changer d'avis</dd><dt>Original</dt><dd>Pièce unique, peinte à la main</dd><dt>Présentation</dt><dd>Sur châssis, prête à accrocher</dd><dt>Référence</dt><dd>${esc(t.id.toUpperCase())}</dd></dl>
+<dl class="spec"><dt>Livraison</dt><dd>${esc(S.livraison)}, ${esc(S.delaiEnvoi)}</dd><dt>Retour</dt><dd>${S.essaiJours} jours pour changer d'avis</dd><dt>Original</dt><dd>Pièce unique, peinte à la main</dd><dt>Présentation</dt><dd>${n>1?`${n} toiles sur châssis, prêtes à accrocher`:'Sur châssis, prête à accrocher'}</dd><dt>Référence</dt><dd>${esc(t.id.toUpperCase())}</dd></dl>
 </div>`;
-   const st=$('#stage'),v=m=>{st.innerHTML=m===2?`<div style="width:100%;height:100%;padding:4%;color:inherit">${scaleView(t)}</div>`:hang(t,a>=b?70:70*a/b);$('#v1').setAttribute('aria-pressed',m===1);$('#v2').setAttribute('aria-pressed',m===2)};
-   v(1);$('#v1').onclick=()=>v(1);$('#v2').onclick=()=>v(2);
+   const st=$('#stage'),wp=n>1?86:70,v=(m,i)=>{st.innerHTML=m===2?`<div style="width:100%;height:100%;padding:4%;color:inherit">${scaleView(t)}</div>`:m===3?hang({...t,toiles:1,image:ph[i]},70):hang(t,a>=b?wp:wp*a/b);$('#v1').setAttribute('aria-pressed',m===1);$('#v2').setAttribute('aria-pressed',m===2);document.querySelectorAll('.vt').forEach(b=>b.setAttribute('aria-pressed',m===3&&+b.dataset.i===i))};
+   v(1);$('#v1').onclick=()=>v(1);$('#v2').onclick=()=>v(2);document.querySelectorAll('.vt').forEach(b=>b.onclick=()=>v(3,+b.dataset.i));
    const ask=$('#ask');if(ask)ask.onclick=()=>{
     const m=`Bonjour${S.artiste?' '+S.artiste:''}, je suis intéressé·e par « ${t.titre} » (${fmt(t)}, ${eur(t.prix)}). Est-elle toujours disponible ?`;
     $('#msg').value=m;$('#box').classList.add('open');
@@ -166,7 +196,8 @@ ${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou Whats
     $('#msg').focus();
    };
    const cp=$('#copy');if(cp)cp.onclick=()=>navigator.clipboard.writeText($('#msg').value).then(()=>cp.textContent='Copié',()=>{$('#msg').select();cp.textContent='Sélectionné'});
-   $('#more').innerHTML=all.filter(x=>x.id!==t.id&&!sold(x)).slice(0,3).map(work).join('');
+   const vs=$('#va-sec');if(vs){vs.hidden=!vaL.length;$('#va').innerHTML=vaL.map(work).join('');const vt=$('#va-t');if(vt)vt.innerHTML=inline(T.va_titre||'Va avec');const vx=$('#va-x');if(vx)vx.innerHTML=T.va_texte?paras(T.va_texte):''}
+   $('#more').innerHTML=all.filter(x=>x.id!==t.id&&!va.has(x.id)&&!sold(x)).slice(0,3).map(work).join('');
    scrollTo(0,0);
   };
   addEventListener('hashchange',show);show();
@@ -200,7 +231,7 @@ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(v!=n
 if(render[page])render[page](all);
 }
 const slug=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'oeuvre';
-function prep(list){const seen={};return (list||[]).filter(t=>t&&t.titre&&t.format).map(t=>{let id=t.id||slug(t.titre);if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;return{...t,id,prix:Number(t.prix)||0,image:(t.image||'').replace(/^\//,'')}})}
+function prep(list){const seen={};return (list||[]).filter(t=>t&&t.titre&&t.format).map(t=>{let id=t.id||slug(t.titre);if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;return{...t,id,prix:Number(t.prix)||0,image:(t.image||'').replace(/^\//,''),photos_toiles:(Array.isArray(t.photos_toiles)?t.photos_toiles:[]).filter(Boolean).map(x=>String(x).replace(/^\//,'')),va_avec:Array.isArray(t.va_avec)?t.va_avec:(t.va_avec?[t.va_avec]:[])}})}
 const j=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 Promise.all([j('data/site.json'),j('data/tableaux.json'),j('data/textes.json').catch(()=>({})),page==='legal'?j('data/legal.json').catch(()=>({})):{}]).then(([s,t,tx,lg])=>{S=s||{};T=tx||{};L=lg||{};go(prep(t))})
  .catch(()=>{const m=document.querySelector('main');if(m)m.insertAdjacentHTML('afterbegin','<p class="pad sec mute">Le site n\'a pas pu être chargé. Rechargez la page.</p>')});

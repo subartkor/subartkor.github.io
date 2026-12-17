@@ -49,7 +49,10 @@ if (sharp) {
   const tj = path.join(out, 'data/tableaux.json');
   const tabs = JSON.parse(fs.readFileSync(tj, 'utf8')).map(t => {
     const rel = (t.image || '').replace(/^\//, '');
-    return rel && fs.existsSync(path.join(out, rel)) ? { ...t, image: `${rel}?v=${v(rel)}` } : t;
+    const ver = x => { const r = String(x || '').replace(/^\//, ''); return r && fs.existsSync(path.join(out, r)) ? `${r}?v=${v(r)}` : x; };
+    const o = { ...t, image: rel ? ver(rel) : t.image };
+    if (Array.isArray(t.photos_toiles)) o.photos_toiles = t.photos_toiles.map(ver);
+    return o;
   });
   fs.writeFileSync(tj, JSON.stringify(tabs));
   const { styleHead } = await import('./style.mjs');

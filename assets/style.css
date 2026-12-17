@@ -133,3 +133,5 @@ details p{padding-bottom:16px;color:var(--mute)}
 @media(max-width:760px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}}
 
 h1,h2,h3,.logo,.price,.cadeau b,.taille .tl b{font-family:var(--ft)}
+.hang.ens{box-shadow:none}
+#va-x{margin:-8px 0 24px;max-width:40em}
