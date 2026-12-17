@@ -3,6 +3,9 @@ let S = {}, T = {}, L = {};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const eur2 = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(+n)?0:2,maximumFractionDigits:2}).format(n);
+const port = () => Math.max(0,Number(S.port)||0);
+const portTxt = () => port()?eur2(port())+' par commande':'offerte';
 const dims = t => t.format.split('x').map(Number);
 const NOMS = {2:'Diptyque',3:'Triptyque',4:'Polyptyque'};
 const nT = t => Math.min(4,Math.max(1,Math.round(Number(t.toiles)||1)));
@@ -93,7 +96,7 @@ const grpW = list => {const W=list.reduce((s,t)=>s+edims(t)[0],0)+8*(list.length
 const series = all => [...new Set(all.map(t=>String(t.serie||'').trim()).filter(Boolean))];
 const grpBox = (list,cur,cap) => `<figure class="grp"><div class="wall">${groupView(list,cur)}</div><figcaption class="mute s">${esc(cap)}</figcaption></figure>`;
 
-const fill=v=>String(v??'').replace(/\{(\w+)\}/g,(m,k)=>({ville:S.ville||'',jours:S.essaiJours,livraison:S.livraison,delai:S.delaiEnvoi,artiste:S.artiste||"l'atelier",nom:S.nom}[k]??m));
+const fill=v=>String(v??'').replace(/\{(\w+)\}/g,(m,k)=>({ville:S.ville||'',jours:S.essaiJours,livraison:S.livraison,port:portTxt(),delai:S.delaiEnvoi,artiste:S.artiste||"l'atelier",nom:S.nom}[k]??m));
 const paras=v=>fill(v).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('');
 const inline=v=>esc(fill(v)).replace(/\n/g,'<br>');
 function go(all){
@@ -204,7 +207,7 @@ ${vaD.length?`<fieldset class="opt"><legend>Ajouter les toiles qui vont avec</le
 <div class="msg" id="box"><label for="msg" class="mute s">Votre message</label><textarea id="msg"></textarea>
 <div class="row2">${S.whatsapp?'<a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>':''}<button class="btn ghost" type="button" id="copy">Copier</button>${S.email?'<a class="btn ghost" id="mail">E-mail</a>':''}</div>
 ${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou WhatsApp.</p>`}</div>`}
-<dl class="spec"><dt>Livraison</dt><dd>${esc(S.livraison)}, ${esc(S.delaiEnvoi)}</dd><dt>Retour</dt><dd>${S.essaiJours} jours pour changer d'avis</dd><dt>Original</dt><dd>Pièce unique, impossible à reproduire</dd><dt>Présentation</dt><dd>${n>1?`${n} toiles sur châssis, prêtes à accrocher`:'Sur châssis, prête à accrocher'}</dd><dt>Référence</dt><dd>${esc(t.id.toUpperCase())}</dd></dl>
+<dl class="spec"><dt>Livraison</dt><dd>${esc(S.livraison)}, ${esc(portTxt())}, ${esc(S.delaiEnvoi)}</dd><dt>Retour</dt><dd>${S.essaiJours} jours pour changer d'avis</dd><dt>Original</dt><dd>Pièce unique, impossible à reproduire</dd><dt>Présentation</dt><dd>${n>1?`${n} toiles sur châssis, prêtes à accrocher`:'Sur châssis, prête à accrocher'}</dd><dt>Référence</dt><dd>${esc(t.id.toUpperCase())}</dd></dl>
 ${T.fiche_technique?`<div class="tech"><b>La technique</b>${paras(T.fiche_technique)}</div>`:''}
 <button type="button" class="btn ghost" id="share">Partager cette œuvre</button>
 </div>`;
@@ -216,14 +219,14 @@ ${T.fiche_technique?`<div class="tech"><b>La technique</b>${paras(T.fiche_techni
     const md=(document.querySelector('[name=mode]:checked')||{}).value||'tout',pc=$('#piece')?$('#piece').value:'';
     const items=[md==='piece'&&pp?{lab:`${t.titre}, toile ${pc} (${t.format.replace('x',' × ')} cm)`,prix:pp}:{lab:`${t.titre} (${fmt(t)})`,prix:t.prix}];
     document.querySelectorAll('[data-x]:checked').forEach(c=>{const x=vaD.find(y=>y.id===c.dataset.x);if(x)items.push({lab:`${x.titre} (${fmt(x)})`,prix:x.prix})});
-    const tot=items.reduce((s,i)=>s+i.prix,0),multi=items.length>1||(md==='piece'&&pp),card=t.paiement&&!multi,pay=card||S.paypal;
+    const sub=items.reduce((s,i)=>s+i.prix,0),fp=port(),tot=Math.round((sub+fp)*100)/100,multi=items.length>1||(md==='piece'&&pp),card=t.paiement&&!multi,pay=card||S.paypal;
     const plu=items.length>1;
-    buy.innerHTML=`<p class="price">${eur(tot)}</p>${plu?`<p class="mute s" style="margin:-6px 0 14px">${items.length} toiles : ${items.map(i=>esc(i.lab)).join(', ')}</p>`:''}
+    buy.innerHTML=`<p class="price">${eur(sub)}</p><p class="mute s" style="margin:-6px 0 14px">${plu?`${items.length} toiles : ${items.map(i=>esc(i.lab)).join(', ')}<br>`:''}${fp?`+ ${eur2(fp)} de livraison${plu?' (une seule fois pour toute la commande)':''}, soit <b style="color:var(--ink)">${eur2(tot)}</b> au total`:'Livraison offerte'}</p>
 <div>${card?`<a class="btn" href="${esc(t.paiement)}" target="_blank" rel="noopener">Acheter par carte</a>`:''}
-${S.paypal?`<a class="btn${card?' ghost':''}" style="${card?'margin-top:10px':''}" href="https://www.paypal.me/${encodeURIComponent(S.paypal)}/${tot}EUR" target="_blank" rel="noopener">Payer avec PayPal</a>`:''}
+${S.paypal?`<a class="btn${card?' ghost':''}" style="${card?'margin-top:10px':''}" href="https://www.paypal.me/${encodeURIComponent(S.paypal)}/${tot.toFixed(Number.isInteger(tot)?0:2)}EUR" target="_blank" rel="noopener">Payer avec PayPal</a>`:''}
 ${pay?`<p class="sec-pay">${[card&&'Carte bancaire, Apple Pay ou Google Pay via Stripe',S.paypal&&`PayPal : indiquez ${plu?'les titres':'le titre de l\'œuvre'+(md==='piece'&&pp?' et le numéro de la toile':'')} et votre adresse de livraison dans la note`,multi&&t.paiement&&'Pour payer cette sélection par carte, réservez-la : l\'atelier vous envoie un lien de paiement'].filter(Boolean).join('<br>')}</p>
 <p style="margin-top:14px;text-align:center"><button type="button" id="ask" class="u" style="background:none;border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px">${multi?'Réserver cette sélection':'Poser une question'}</button></p>`:`<button class="btn" type="button" id="ask">${plu?'Réserver ces toiles':'Réserver cette œuvre'}</button>`}</div>`;
-    const m=`Bonjour${S.artiste?' '+S.artiste:''}, je suis intéressé·e par ${plu?'ces toiles : '+items.map(i=>`« ${i.lab} »`).join(', ')+`, soit ${eur(tot)} en tout. Sont-elles`:`« ${items[0].lab} », ${eur(tot)}. Est-elle`} toujours disponible${plu?'s':''} ?`;
+    const m=`Bonjour${S.artiste?' '+S.artiste:''}, je suis intéressé·e par ${plu?'ces toiles : '+items.map(i=>`« ${i.lab} »`).join(', ')+`, soit ${eur2(tot)} avec la livraison. Sont-elles`:`« ${items[0].lab} », ${eur2(tot)} avec la livraison. Est-elle`} toujours disponible${plu?'s':''} ?`;
     const fillMsg=()=>{$('#msg').value=m;
      if($('#wa'))$('#wa').href=`https://wa.me/${encodeURIComponent(S.whatsapp)}?text=${encodeURIComponent(m)}`;
      if($('#mail'))$('#mail').href=`mailto:${S.email}?subject=${encodeURIComponent(plu?'Plusieurs toiles':t.titre)}&body=${encodeURIComponent(m)}`};
@@ -254,9 +257,9 @@ ${manque?'<p class="mute s">Les zones surlignées sont à compléter dans l\'adm
 <h2>Données personnelles</h2><p>Le site ne dépose pas de cookies publicitaires. Les paiements sont traités par Stripe ou PayPal ; le nom, l'adresse de livraison et l'e-mail servent uniquement à expédier la commande. Pour toute demande d'accès ou de suppression : ${b(mail)}.</p>
 <h1 id="cgv" style="margin-top:72px">Conditions générales de vente</h1>
 <h2>Objet</h2><p>Vente à distance de tableaux originaux, chacun en un seul exemplaire.</p>
-<h2>Prix</h2><p>Les prix sont indiqués en euros, toutes taxes comprises.${L.franchise_tva?' TVA non applicable, article 293 B du Code général des impôts.':''}</p>
+<h2>Prix</h2><p>Les prix sont indiqués en euros, toutes taxes comprises.${port()?` Les frais de livraison (${esc(eur2(port()))} par commande) s'ajoutent au prix des œuvres et sont indiqués avant le paiement.`:' La livraison est offerte.'}${L.franchise_tva?' TVA non applicable, article 293 B du Code général des impôts.':''}</p>
 <h2>Commande et paiement</h2><p>La commande est ferme après paiement sur la page sécurisée de Stripe ou de PayPal. Une confirmation est envoyée par e-mail.</p>
-<h2>Livraison</h2><p>Zone de livraison : ${b(L.pays_livraison)}. Expédition ${esc(S.delaiEnvoi||'')}, en envoi suivi et assuré.</p>
+<h2>Livraison</h2><p>Zone de livraison : ${b(L.pays_livraison)}. Frais de livraison : ${esc(portTxt())}. Expédition ${esc(S.delaiEnvoi||'')}, en envoi suivi et assuré.</p>
 <h2>Droit de rétractation et retours</h2><p>L'acheteur dispose d'un délai de rétractation de 14 jours à compter de la réception (article L221-18 du Code de la consommation)${Number(S.essaiJours)>14?`, porté à ${esc(S.essaiJours)} jours par l'atelier`:''}. Frais de retour : ${b(L.frais_retour)}. Le remboursement intervient au plus tard 14 jours après réception de l'œuvre retournée.</p>
 <h2>Médiation</h2><p>Médiateur de la consommation : ${b(L.mediateur)}.</p>
 ${L.complement?'<h2>Informations complémentaires</h2>'+paras(L.complement):''}`;

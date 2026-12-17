@@ -10,11 +10,11 @@
   "cadeau_3": "Elle arrive bien emballée, prête à accrocher. Emballage cadeau sur demande.",
   "atelier_1": "{artiste} part toujours d'un fond franc : un noir profond ou un blanc net. Puis vient la couleur, versée sur la toile, et un seul geste qui l'étire d'un bord à l'autre. À partir de là, la peinture prend la main : elle s'ouvre en cellules, se frange en dentelles, file là où la toile penche. Le travail du peintre, c'est de préparer ce moment, puis de savoir s'arrêter.",
   "atelier_2": "Sur fond noir, les couleurs éclosent comme des fleurs ou des coquillages, avec des reflets nacrés et dorés qui changent avec la lumière. Sur fond blanc, les Wave déroulent un voile sombre sur un dégradé, et la couleur déborde en vagues fines. Deux humeurs, la nuit et le jour, et une seule règle : chaque toile n'arrive qu'une fois.\n\nSur demande, l'atelier envoie une courte vidéo de la toile et répond personnellement à toute question.",
-  "bloc_livraison": "{livraison}, {delai}. Emballage renforcé, envoi suivi et assuré.",
+  "bloc_livraison": "{livraison}, {port}, {delai}. Emballage renforcé, envoi suivi et assuré.",
   "bloc_retours": "{jours} jours pour changer d'avis, remboursement à réception.",
   "bloc_paiement": "Carte bancaire ou PayPal, sur une page de paiement sécurisée.",
   "bloc_offrir": "Emballage cadeau sur demande : précisez-le dans votre message.",
-  "infos_livraison": "{livraison}. Chaque œuvre est expédiée {delai}, protégée par des coins, du papier bulle et un carton renforcé, en envoi suivi et assuré. Le numéro de suivi vous est envoyé par e-mail.\n\nL'œuvre arrive sur châssis, prête à accrocher.",
+  "infos_livraison": "{livraison} : {port}, une seule fois même pour plusieurs toiles. Chaque œuvre est expédiée {delai}, protégée par des coins, du papier bulle et un carton renforcé, en envoi suivi et assuré. Le numéro de suivi vous est envoyé par e-mail.\n\nL'œuvre arrive sur châssis, prête à accrocher.",
   "infos_retours": "Vous disposez de {jours} jours après réception pour changer d'avis, sans justification. Prévenez l'atelier, renvoyez l'œuvre dans son emballage d'origine : vous êtes remboursé dès sa réception.\n\nSi une œuvre arrive endommagée, photographiez le colis et le tableau et écrivez sous 48 heures : elle est remboursée intégralement.",
   "infos_paiement": "Le paiement s'effectue sur une page sécurisée (Stripe ou PayPal), par carte bancaire, Apple Pay, Google Pay ou compte PayPal. Vos coordonnées bancaires ne transitent jamais par ce site.\n\nAvec PayPal, indiquez dans la note le titre de l'œuvre et votre adresse de livraison. L'atelier confirme la commande par message.",
   "faq": [

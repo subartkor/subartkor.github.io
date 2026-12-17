@@ -38,6 +38,7 @@ Dans le projet **galerie**, menu de gauche :
 - « Phrase de présentation » : le texte affiché sous le lien partagé et dans Google.
 - Nom PayPal.me : fait apparaître « Payer avec PayPal » sur tous les tableaux.
 - Livraison, délai d'envoi, nombre de jours pour changer d'avis (14 minimum).
+- **Frais de livraison par commande** (5,99 € aujourd'hui, tarif point relais) : ajoutés une seule fois au total, même pour plusieurs toiles. 0 = livraison offerte.
 
 ### Couleurs et polices
 - **Thème de couleurs** : change toutes les couleurs d'un coup (rouge musée, vert galerie, bleu nuit, prune, ocre, noir, blanc galerie).
@@ -67,6 +68,7 @@ Dans le projet **galerie**, menu de gauche :
 2. Pour chaque tableau : Liens de paiement → Créer.
    - Limiter le nombre de paiements à 1.
    - Collecter l'adresse de livraison.
+   - Ajouter les frais de livraison (option « frais de port » du lien), du même montant que sur le site.
    - Après paiement, rediriger vers `https://sanaeb.github.io/galerie/merci.html`.
 3. Coller le lien dans le champ « Lien de paiement Stripe » du tableau.
 
@@ -75,7 +77,8 @@ PayPal et Stripe prennent une commission sur chaque vente, sans abonnement.
 Faire un achat test de quelques euros, puis se rembourser, avant d'annoncer le site.
 
 ## Avant d'annoncer le site
-- Vérifier chaque promesse affichée : livraison offerte, délai d'envoi, jours pour changer d'avis, emballage cadeau. Modifier ce qui ne peut pas être tenu.
+- Vérifier chaque promesse affichée : frais et délai d'envoi, jours pour changer d'avis, emballage cadeau. Modifier ce qui ne peut pas être tenu.
+- Envoyer en point relais (le tarif des frais de livraison) : à domicile, l'envoi coûte plus cher que ce que paie l'acheteur.
 - Prévoir cartons, coins de protection et envoi suivi (surtout pour le 60 × 40).
 - Envoyer le lien aux proches par WhatsApp avec 2 ou 3 photos, et le mettre dans la bio Instagram.
 - Chaque fiche a un bouton « Partager cette œuvre » : il envoie la toile avec un message déjà écrit. Le proposer aux proches pour faire circuler une toile.

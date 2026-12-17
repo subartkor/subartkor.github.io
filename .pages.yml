@@ -168,6 +168,10 @@ content:
       - name: livraison
         label: Livraison
         type: string
+      - name: port
+        label: Frais de livraison par commande (€)
+        description: "Ajoutés une seule fois au total, même pour plusieurs toiles. 0 = livraison offerte. Ex. 5.99"
+        type: number
       - name: delaiEnvoi
         label: Délai d'envoi
         type: string
@@ -273,7 +277,7 @@ content:
     fields:
       - name: accueil_titre
         label: "Accueil : grand titre"
-        description: "Retour à la ligne possible. Mots automatiques : {jours}, {livraison}, {delai}, {artiste}, {nom}, {ville}."
+        description: "Retour à la ligne possible. Mots automatiques : {jours}, {livraison}, {port}, {delai}, {artiste}, {nom}, {ville}."
         type: text
       - name: accueil_intro
         label: "Accueil : texte d'introduction"
