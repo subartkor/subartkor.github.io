@@ -24,7 +24,6 @@
 Dans le projet **galerie**, menu de gauche :
 
 ### Tableaux
-- Supprimer les 12 tableaux d'exemple.
 - « Ajouter » pour chaque tableau : titre, photo (de face, à la lumière du jour, sans reflet), prix, format, statut. Puis **Enregistrer**.
 - « Position dans la galerie » : 1 = affiché en premier.
 - Le mur de l'accueil se compose tout seul avec les tableaux : une toile ajoutée y apparaît, une toile vendue y reste avec une pastille rouge.
@@ -36,7 +35,6 @@ Dans le projet **galerie**, menu de gauche :
 - Nom de la galerie, nom d'artiste, ville, e-mail, WhatsApp, Instagram.
 - Nom PayPal.me : fait apparaître « Payer avec PayPal » sur tous les tableaux.
 - Livraison, délai d'envoi, nombre de jours pour changer d'avis (14 minimum).
-- Décocher « mention œuvres d'exemple » quand les vrais tableaux sont en ligne.
 
 ### Couleurs et polices
 - **Thème de couleurs** : change toutes les couleurs d'un coup (rouge musée, vert galerie, bleu nuit, prune, ocre, noir, blanc galerie).
