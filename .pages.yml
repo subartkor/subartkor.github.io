@@ -276,6 +276,19 @@ content:
       - name: cadeau_3
         label: "Accueil, cadeau : étape 3"
         type: text
+      - name: galerie_intro
+        label: "Page Œuvres : texte d'introduction"
+        type: text
+      - name: fiche_technique
+        label: "Fiche d'une œuvre : texte « La technique » (identique sur toutes les fiches)"
+        type: text
+      - name: partage_message
+        label: "Fiche d'une œuvre : message du bouton Partager"
+        description: "{titre} est remplacé par le titre de la toile."
+        type: text
+      - name: signature
+        label: "Pied de page : phrase sous le nom de la galerie"
+        type: string
       - name: va_titre
         label: "Fiche d'une œuvre : titre du bloc « Va avec »"
         type: string

@@ -50,5 +50,9 @@
   "merci_titre": "Merci, il est à vous.",
   "merci_texte": "Votre paiement est confirmé et un reçu vous a été envoyé par e-mail. L'atelier prépare votre tableau et vous écrit dès son envoi, avec le numéro de suivi.",
   "va_titre": "Va avec",
-  "va_texte": "Ces toiles se répondent. Accrochées côte à côte, elles forment un ensemble."
+  "va_texte": "Ces toiles se répondent. Accrochées côte à côte, elles forment un ensemble.",
+  "galerie_intro": "Deux humeurs : la nuit, sur fond noir, où les couleurs éclosent en cellules nacrées ; le jour, avec les Wave sur fond blanc. Chaque toile est unique : une fois partie, elle ne revient pas.",
+  "fiche_technique": "Peinture fluide : l'acrylique est versée sur la toile puis étirée d'un seul geste. Les cellules et les dentelles se forment d'elles-mêmes, et ne peuvent pas être reproduites. Les couleurs nacrées ou métallisées changent avec la lumière : demandez une vidéo pour les voir bouger.",
+  "signature": "Peinture fluide, pièces uniques.",
+  "partage_message": "Regarde cette toile de {artiste} : « {titre} ». C'est une pièce unique."
 }

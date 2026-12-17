@@ -16,7 +16,7 @@ function lay(t){
 const edims = t => {const l=lay(t);return [l.W,l.H]};
 const fmt = t => {const n=nT(t),f=t.format.replace('x',' × ')+' cm';return n>1?`${NOMS[n]}, ${n} toiles de ${f}`:f};
 const ftot = t => {const l=lay(t);return `${l.W} × ${l.H} cm`};
-const tech = t => t.technique || 'Acrylique sur toile';
+const tech = t => t.technique || 'Acrylique fluide sur toile';
 const sold = t => t.statut === 'vendu';
 const page = document.body.dataset.page;
 
@@ -96,7 +96,7 @@ $('#top').outerHTML=`${bar()}<header class="top"><div class="in">
 <nav class="nav" id="nav" aria-label="Navigation principale">${nav.map(([h,l,k])=>`<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('')}</nav>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`;
 $('#foot').outerHTML=`<footer class="foot pad">
-<div><b>${esc(S.nom)}</b><p>Peintures originales${S.artiste?' de '+esc(S.artiste):''}${S.ville?', '+esc(S.ville):''}.<br>© ${new Date().getFullYear()}</p></div>
+<div><b>${esc(S.nom)}</b><p>${T.signature?inline(T.signature)+'<br>':''}${S.artiste?esc(S.artiste):''}${S.artiste&&S.ville?', ':''}${S.ville?esc(S.ville):''}<br>© ${new Date().getFullYear()}</p></div>
 <div><b>Œuvres</b><ul><li><a href="galerie.html">Toutes</a></li><li><a href="galerie.html#15x15">15 × 15 cm</a></li><li><a href="galerie.html#20x20">20 × 20 cm</a></li><li><a href="galerie.html#30x30">30 × 30 cm</a></li><li><a href="galerie.html#60x40">60 × 40 cm</a></li></ul></div>
 <div><b>Informations</b><ul><li><a href="infos.html#livraison">Livraison</a></li><li><a href="infos.html#retours">Retours</a></li><li><a href="infos.html#paiement">Paiement</a></li><li><a href="legal.html">Mentions légales</a></li><li><a href="legal.html#cgv">CGV</a></li></ul></div>
 <div><b>Contact</b><ul>${contacts.length?contacts.map(([k,v])=>`<li>${v}</li>`).join(''):'<li><a href="infos.html#contact">Écrire à l\'atelier</a></li>'}</ul></div>
@@ -184,7 +184,9 @@ ${t.paiement||S.paypal?`<p class="sec-pay">${[t.paiement&&'Carte bancaire, Apple
 <div class="msg" id="box"><label for="msg" class="mute s">Votre message</label><textarea id="msg"></textarea>
 <div class="row2">${S.whatsapp?'<a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>':''}<button class="btn ghost" type="button" id="copy">Copier</button>${S.email?'<a class="btn ghost" id="mail">E-mail</a>':''}</div>
 ${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou WhatsApp.</p>`}</div>`}
-<dl class="spec"><dt>Livraison</dt><dd>${esc(S.livraison)}, ${esc(S.delaiEnvoi)}</dd><dt>Retour</dt><dd>${S.essaiJours} jours pour changer d'avis</dd><dt>Original</dt><dd>Pièce unique, peinte à la main</dd><dt>Présentation</dt><dd>${n>1?`${n} toiles sur châssis, prêtes à accrocher`:'Sur châssis, prête à accrocher'}</dd><dt>Référence</dt><dd>${esc(t.id.toUpperCase())}</dd></dl>
+<dl class="spec"><dt>Livraison</dt><dd>${esc(S.livraison)}, ${esc(S.delaiEnvoi)}</dd><dt>Retour</dt><dd>${S.essaiJours} jours pour changer d'avis</dd><dt>Original</dt><dd>Pièce unique, impossible à reproduire</dd><dt>Présentation</dt><dd>${n>1?`${n} toiles sur châssis, prêtes à accrocher`:'Sur châssis, prête à accrocher'}</dd><dt>Référence</dt><dd>${esc(t.id.toUpperCase())}</dd></dl>
+${T.fiche_technique?`<div class="tech"><b>La technique</b>${paras(T.fiche_technique)}</div>`:''}
+<button type="button" class="btn ghost" id="share">Partager cette œuvre</button>
 </div>`;
    const st=$('#stage'),wp=n>1?86:70,v=(m,i)=>{st.innerHTML=m===2?`<div style="width:100%;height:100%;padding:4%;color:inherit">${scaleView(t)}</div>`:m===3?hang({...t,toiles:1,image:ph[i]},70):hang(t,a>=b?wp:wp*a/b);$('#v1').setAttribute('aria-pressed',m===1);$('#v2').setAttribute('aria-pressed',m===2);document.querySelectorAll('.vt').forEach(b=>b.setAttribute('aria-pressed',m===3&&+b.dataset.i===i))};
    v(1);$('#v1').onclick=()=>v(1);$('#v2').onclick=()=>v(2);document.querySelectorAll('.vt').forEach(b=>b.onclick=()=>v(3,+b.dataset.i));
@@ -194,6 +196,12 @@ ${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou Whats
     if($('#wa'))$('#wa').href=`https://wa.me/${encodeURIComponent(S.whatsapp)}?text=${encodeURIComponent(m)}`;
     if($('#mail'))$('#mail').href=`mailto:${S.email}?subject=${encodeURIComponent(t.titre)}&body=${encodeURIComponent(m)}`;
     $('#msg').focus();
+   };
+   const sh=$('#share');if(sh)sh.onclick=async()=>{
+    const url=location.href,txt=fill(T.partage_message||'Regarde cette toile : « {titre} ».').replace(/\{titre\}/g,t.titre);
+    if(navigator.share){try{await navigator.share({title:t.titre,text:txt,url})}catch(e){}return}
+    if(/Android|iPhone|iPad/i.test(navigator.userAgent)){location.href=`https://wa.me/?text=${encodeURIComponent(txt+' '+url)}`;return}
+    navigator.clipboard.writeText(txt+' '+url).then(()=>sh.textContent='Lien copié',()=>prompt('Copiez ce lien :',url));
    };
    const cp=$('#copy');if(cp)cp.onclick=()=>navigator.clipboard.writeText($('#msg').value).then(()=>cp.textContent='Copié',()=>{$('#msg').select();cp.textContent='Sélectionné'});
    const vs=$('#va-sec');if(vs){vs.hidden=!vaL.length;$('#va').innerHTML=vaL.map(work).join('');const vt=$('#va-t');if(vt)vt.innerHTML=inline(T.va_titre||'Va avec');const vx=$('#va-x');if(vx)vx.innerHTML=T.va_texte?paras(T.va_texte):''}
