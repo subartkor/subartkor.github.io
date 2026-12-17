@@ -49,7 +49,7 @@ Dans le projet **galerie**, menu de gauche :
 ### Textes du site
 - Tous les textes de l'accueil (titre, phrase sous le mur, partie « tailles », bandeau cadeau, atelier), de la page Œuvres, des fiches (bloc « La technique », message du bouton Partager, bloc « Va avec »), du pied de page, de la page Informations, des questions fréquentes et de la page après paiement.
 - Une ligne vide = nouveau paragraphe.
-- Mots remplacés automatiquement : `{jours}`, `{livraison}`, `{delai}`, `{artiste}`, `{nom}`, `{ville}` (et `{titre}` dans le message de partage).
+- Mots remplacés automatiquement : `{jours}`, `{livraison}`, `{port}`, `{delai}`, `{artiste}`, `{nom}`, `{ville}` (et `{titre}` dans le message de partage).
 
 ### Mentions légales
 - Nom, statut, SIRET, adresse, e-mail, TVA, zone de livraison, frais de retour, médiateur.
