@@ -28,6 +28,8 @@ Dans le projet **galerie**, menu de gauche :
 - « Ajouter » pour chaque tableau : titre, photo (de face, à la lumière du jour, sans reflet), prix, format, statut. Puis **Enregistrer**.
 - « Position dans la galerie » : 1 = affiché en premier.
 - Le mur de l'accueil se compose tout seul avec les tableaux : une toile ajoutée y apparaît, une toile vendue y reste avec une pastille rouge.
+- **Diptyque, triptyque, polyptyque** (2 à 4 toiles vendues ensemble) : un seul tableau dans l'admin, avec le format d'UNE toile, puis « Nombre de toiles », « Accrochage » (côte à côte, l'une au-dessus de l'autre, en carré) et « Espace entre les toiles ». Photo principale = toutes les toiles ensemble. Les photos de chaque toile sont facultatives.
+- **Va avec** : pour des toiles qui se répondent mais se vendent séparément. Choisir les autres tableaux dans la liste : le lien apparaît sur les deux fiches.
 - Après une vente : ouvrir le tableau, statut → **Vendu**, enregistrer. À faire tout de suite, surtout avec PayPal.
 
 ### Réglages du site
