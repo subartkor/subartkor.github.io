@@ -59,11 +59,24 @@ if (sharp) {
   let st = {};
   try { st = JSON.parse(fs.readFileSync(path.join(out, 'data/style.json'), 'utf8')); } catch {}
   const head = styleHead(st);
+  // Titre, description et aperçu de partage (WhatsApp, Facebook…) tirés des réglages.
+  let site = {};
+  try { site = JSON.parse(fs.readFileSync(path.join(out, 'data/site.json'), 'utf8')); } catch {}
+  const at = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const nom = site.nom || 'Galerie';
+  const desc = site.description || `Peintures originales${site.artiste ? ' de ' + site.artiste : ''}, chacune unique.`;
+  const [owner, repo] = (process.env.GITHUB_REPOSITORY || '').split('/');
+  const base = owner && repo ? `https://${owner.toLowerCase()}.github.io/${repo}/` : '';
+  const first = JSON.parse(fs.readFileSync(path.join(out, 'data/tableaux.json'), 'utf8')).find(t => t.image && t.statut !== 'vendu');
+  const og = `<meta property="og:type" content="website"><meta property="og:title" content="${at(nom + (site.artiste ? ' · ' + site.artiste : ''))}"><meta property="og:description" content="${at(desc)}">` +
+    (base ? `<meta property="og:url" content="${base}">` : '') + (base && first ? `<meta property="og:image" content="${at(base + first.image)}">` : '');
   for (const f of fs.readdirSync(out).filter(f => f.endsWith('.html'))) {
     const p = path.join(out, f);
     fs.writeFileSync(p, fs.readFileSync(p, 'utf8')
       .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^>]*>/, head.font)
-      .replace('</head>', head.css + '\n</head>')
+      .replace(/<title>([^<]*)Pièce Unique<\/title>/, (m, x) => `<title>${at(x + nom)}</title>`)
+      .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${at(desc)}">`)
+      .replace('</head>', head.css + '\n' + og + '\n</head>')
       .replace('assets/style.css"', `assets/style.css?v=${css}"`)
       .replace('assets/app.js"', `assets/app.js?v=${js}"`));
   }

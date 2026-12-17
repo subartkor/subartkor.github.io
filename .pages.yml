@@ -138,6 +138,10 @@ content:
       - name: paypal
         label: Nom PayPal.me (ex. pour paypal.me/MonAtelier, écrire MonAtelier)
         type: string
+      - name: description
+        label: Phrase de présentation (Google, aperçu WhatsApp)
+        description: Une phrase courte qui dit ce que vend la galerie. Elle s'affiche sous le lien quand on partage le site.
+        type: text
       - name: livraison
         label: Livraison
         type: string
@@ -246,7 +250,7 @@ content:
     fields:
       - name: accueil_titre
         label: "Accueil : grand titre"
-        description: "Retour à la ligne possible. Mots automatiques : {jours}, {livraison}, {delai}, {artiste}, {nom}."
+        description: "Retour à la ligne possible. Mots automatiques : {jours}, {livraison}, {delai}, {artiste}, {nom}, {ville}."
         type: text
       - name: accueil_intro
         label: "Accueil : texte d'introduction"

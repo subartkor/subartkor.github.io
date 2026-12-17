@@ -76,7 +76,7 @@ ${nT(t)>1?'':`<rect x="${x+3}" y="${y+5}" width="${W}" height="${H}" fill="#000"
 </g></svg>`;
 }
 
-const fill=v=>String(v??'').replace(/\{(\w+)\}/g,(m,k)=>({jours:S.essaiJours,livraison:S.livraison,delai:S.delaiEnvoi,artiste:S.artiste||"l'atelier",nom:S.nom}[k]??m));
+const fill=v=>String(v??'').replace(/\{(\w+)\}/g,(m,k)=>({ville:S.ville||'',jours:S.essaiJours,livraison:S.livraison,delai:S.delaiEnvoi,artiste:S.artiste||"l'atelier",nom:S.nom}[k]??m));
 const paras=v=>fill(v).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('');
 const inline=v=>esc(fill(v)).replace(/\n/g,'<br>');
 function go(all){
