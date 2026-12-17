@@ -14,6 +14,14 @@ const list = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => {
   try { return { ...JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), id: f.replace(/\.json$/, '') }; }
   catch (e) { console.warn(`Fiche ignorée (illisible) : ${f}`); return null; }
 }).filter(Boolean);
+// Technique choisie dans la liste « Techniques » : le CMS enregistre le chemin du fichier, on le remplace par son nom.
+for (const t of list) {
+  const r = typeof t.technique === 'string' && t.technique.replace(/^\//, '');
+  if (r && r.startsWith('data/techniques/') && r.endsWith('.json')) {
+    try { t.technique = JSON.parse(fs.readFileSync(r, 'utf8')).nom || ''; } catch { t.technique = ''; }
+  }
+}
+fs.rmSync(path.join(out, 'data/techniques'), { recursive: true, force: true });
 const ord = t => (t.ordre === '' || t.ordre == null) ? 9999 : Number(t.ordre);
 list.sort((a, b) => ord(a) - ord(b) || String(a.titre).localeCompare(String(b.titre), 'fr'));
 fs.rmSync(path.join(out, dir), { recursive: true, force: true });

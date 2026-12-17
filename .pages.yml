@@ -92,8 +92,20 @@ content:
         type: number
       - name: technique
         label: Technique
-        description: Laisser vide pour « Acrylique sur toile ».
-        type: string
+        description: "Choisir dans la liste. Si la technique n'y est pas, l'ajouter d'abord dans « Techniques » (menu), puis revenir ici. Vide = « Acrylique fluide sur toile »."
+        type: reference
+        options:
+          collection: techniques
+          label: "{nom}"
+      - name: fond
+        label: Fond
+        description: Facultatif. S'affiche sur la fiche de l'œuvre, après la technique.
+        type: select
+        options:
+          values:
+            - { value: noir, label: Noir }
+            - { value: blanc, label: Blanc }
+            - { value: colore, label: Coloré }
       - name: prix_piece
         label: "Ensemble : prix d'une toile seule (€)"
         description: "Facultatif, seulement si « Nombre de toiles » est 2 ou plus. Vide = l'ensemble se vend seulement entier."
@@ -133,6 +145,23 @@ content:
         label: Position dans la galerie
         description: 1 = affiché en premier.
         type: number
+
+  - name: techniques
+    label: Techniques
+    description: "La liste proposée dans le champ « Technique » des tableaux. Ajouter ici une nouvelle technique, écrite comme elle doit s'afficher sur le site."
+    type: collection
+    path: data/techniques
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [nom]
+      primary: nom
+    fields:
+      - name: nom
+        label: Nom de la technique
+        description: "Ex. : Acrylique fluide, swipe"
+        type: string
+        required: true
 
   - name: reglages
     label: Réglages du site

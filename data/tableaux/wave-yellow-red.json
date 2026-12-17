@@ -6,7 +6,8 @@
   "statut": "disponible",
   "texte": "Le rouge carmin rencontre un jaune soleil au milieu de la toile, sur une texture de cellules fines. Aux coins, la peinture se replie en lacets clairs.",
   "annee": 2025,
-  "technique": "Acrylique fluide, swipe",
+  "technique": "data/techniques/acrylique-fluide-swipe.json",
+  "fond": "blanc",
   "serie": "Wave",
   "va_avec": [
     "data/tableaux/wave-blue-purple.json",

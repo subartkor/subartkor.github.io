@@ -6,7 +6,7 @@
   "statut": "disponible",
   "texte": "Un dégradé de bleu profond et de violet, parcouru de fines craquelures, traverse la toile en diagonale. Aux deux coins, la peinture se replie en lacets clairs, comme l'écume d'une vague.",
   "annee": 2025,
-  "technique": "Acrylique fluide, swipe",
+  "technique": "data/techniques/acrylique-fluide-swipe.json",
   "serie": "Wave",
   "va_avec": [
     "data/tableaux/wave-gold-pink.json",

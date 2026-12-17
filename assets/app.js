@@ -19,7 +19,8 @@ function lay(t){
 const edims = t => {const l=lay(t);return [l.W,l.H]};
 const fmt = t => {const n=nT(t),f=t.format.replace('x',' × ')+' cm';return n>1?`${NOMS[n]}, ${n} toiles de ${f}`:f};
 const ftot = t => {const l=lay(t);return `${l.W} × ${l.H} cm`};
-const tech = t => t.technique || 'Acrylique fluide sur toile';
+const tech = t => (t.technique && !/\.json$/.test(t.technique) ? t.technique : '') || 'Acrylique fluide sur toile';
+const FOND = { noir: 'fond noir', blanc: 'fond blanc', colore: 'fond coloré' };
 const sold = t => t.statut === 'vendu';
 const page = document.body.dataset.page;
 
@@ -201,7 +202,7 @@ const render={
 <div class="views" role="group" aria-label="Affichage"><button type="button" id="v1" aria-pressed="true">${n>1?'Ensemble':'Œuvre'}</button>${ph.map((x,i)=>`<button type="button" class="vt" data-i="${i}" aria-pressed="false">Toile ${i+1}</button>`).join('')}<button type="button" id="v2" aria-pressed="false">À l'échelle</button></div>${ex()}</div>
 <div class="side">
 <a class="mute s" href="galerie.html">← Œuvres</a>
-<div><h1>${esc(t.titre)}</h1><p class="meta mute" style="margin-top:10px">${esc(t.annee||'')}<br>${esc(tech(t))}<br>${esc(fmt(t))}${n>1?`<br>Ensemble accroché : ${esc(ftot(t))}${lay(t).g?`, ${lay(t).g} cm entre les toiles`:''}`:''}</p></div>
+<div><h1>${esc(t.titre)}</h1><p class="meta mute" style="margin-top:10px">${esc(t.annee||'')}<br>${esc(tech(t))}${FOND[t.fond]?`, ${FOND[t.fond]}`:''}<br>${esc(fmt(t))}${n>1?`<br>Ensemble accroché : ${esc(ftot(t))}${lay(t).g?`, ${lay(t).g} cm entre les toiles`:''}`:''}</p></div>
 ${t.texte?`<p>${esc(t.texte)}</p>`:''}${n>1?`<p class="mute s">${pp?`Les ${n} toiles se vendent ensemble ou à la pièce.`:`Les ${n} toiles sont vendues ensemble.`}</p>`:''}${vaL.length?`<p class="s"><a class="u" href="#va-sec">Va avec ${vaL.length>1?vaL.length+' autres toiles':'une autre toile'}</a></p>`:''}
 ${sold(t)?`<p class="price"><span class="dot" aria-hidden="true"></span>Vendu</p><p class="mute">Cette œuvre a rejoint une collection privée. <a class="u" href="infos.html#contact">Écrire à l'atelier</a></p>`:
 `${pp&&libres.length?`<fieldset class="opt"><legend>Comment l'acheter ?</legend>

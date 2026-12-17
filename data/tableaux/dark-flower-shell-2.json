@@ -6,7 +6,8 @@
   "statut": "disponible",
   "texte": "Un réseau de cellules noires, cerné de fils jaune d'or, pousse comme une fleur sur un fond de nuit. Le silicone, étiré pendant la coulée, a ouvert chaque bulle.",
   "annee": 2025,
-  "technique": "Acrylique fluide et silicone",
+  "technique": "data/techniques/acrylique-fluide-et-silicone.json",
+  "fond": "noir",
   "serie": "Nuit",
   "va_avec": [
     "data/tableaux/dark-flower-shell.json",

@@ -6,7 +6,8 @@
   "statut": "disponible",
   "texte": "Le violet bascule dans un vert d'eau profond, piqué de cellules sombres. Le bord de la vague se déroule en lacets blancs sur le fond clair.",
   "annee": 2025,
-  "technique": "Acrylique fluide, swipe",
+  "technique": "data/techniques/acrylique-fluide-swipe.json",
+  "fond": "blanc",
   "serie": "Wave",
   "va_avec": [
     "data/tableaux/wave-blue-purple.json",
