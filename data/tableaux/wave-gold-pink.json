@@ -6,7 +6,7 @@
   "statut": "disponible",
   "texte": "Du rose framboise au fuchsia, la vague traverse la toile, veinée d'or. Sur le fond blanc, ses bords s'enroulent en lacets mauves.",
   "annee": 2025,
-  "technique": "data/techniques/acrylique-fluide-swipe.json",
+  "technique": "Acrylique fluide, swipe",
   "fond": "blanc",
   "serie": "Wave",
   "va_avec": [

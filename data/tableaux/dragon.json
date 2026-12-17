@@ -6,7 +6,7 @@
   "statut": "disponible",
   "texte": "Une créature nacrée et dorée se déploie sur fond blanc, entre violet, vert et bleu. Un petit format, à poser sur une étagère ou à glisser dans un ensemble.",
   "annee": 2025,
-  "technique": "data/techniques/acrylique-fluide-swipe.json",
+  "technique": "Acrylique fluide, swipe",
   "fond": "blanc",
   "serie": "Nuit",
   "va_avec": [

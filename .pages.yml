@@ -34,19 +34,14 @@ content:
         required: true
       - name: format
         label: Format
-        type: select
+        description: "Largeur × hauteur d'une toile. Si la taille n'est pas dans la liste, l'ajouter d'abord dans « Formats » (menu), puis revenir ici."
+        type: reference
         required: true
-        default: 30x30
         options:
-          values:
-            - name: 15x15
-              label: 15 × 15 cm
-            - name: 20x20
-              label: 20 × 20 cm
-            - name: 30x30
-              label: 30 × 30 cm
-            - name: 60x40
-              label: 60 × 40 cm
+          collection: formats
+          value: "{fields.largeur}x{fields.hauteur}"
+          label: "{fields.largeur} × {fields.hauteur} cm"
+          search: largeur,hauteur
       - name: toiles
         label: Nombre de toiles
         description: "Pour un diptyque (2), un triptyque (3) ou un polyptyque (4), vendu en une seule fois. Vide = 1 toile. Le format ci-dessus est celui d'UNE toile."
@@ -96,7 +91,8 @@ content:
         type: reference
         options:
           collection: techniques
-          label: "{nom}"
+          value: "{fields.nom}"
+          label: "{fields.nom}"
       - name: fond
         label: Fond
         description: Facultatif. S'affiche sur la fiche de l'œuvre, après la technique.
@@ -162,6 +158,33 @@ content:
         description: "Ex. : Acrylique fluide, swipe"
         type: string
         required: true
+
+  - name: formats
+    label: Formats
+    description: "Les tailles proposées dans le champ « Format » des tableaux. Mesurer la toile au centimètre près, sans le cadre."
+    type: collection
+    path: data/formats
+    format: json
+    filename: "{largeur}x{hauteur}.json"
+    view:
+      fields: [largeur, hauteur]
+      primary: largeur
+      sort: [largeur]
+    fields:
+      - name: largeur
+        label: Largeur (cm)
+        type: number
+        required: true
+        options:
+          min: 5
+          max: 200
+      - name: hauteur
+        label: Hauteur (cm)
+        type: number
+        required: true
+        options:
+          min: 5
+          max: 200
 
   - name: reglages
     label: Réglages du site

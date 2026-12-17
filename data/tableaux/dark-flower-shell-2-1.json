@@ -6,7 +6,7 @@
   "statut": "disponible",
   "texte": "Sur un fond noir, des voiles cuivrés et des éclats turquoise s'ouvrent comme des pétales. Le silicone y a laissé de petites cellules qui accrochent la lumière.",
   "annee": 2025,
-  "technique": "data/techniques/acrylique-fluide-et-silicone.json",
+  "technique": "Acrylique fluide et silicone",
   "fond": "noir",
   "serie": "Nuit",
   "va_avec": [

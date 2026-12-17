@@ -6,7 +6,7 @@
   "statut": "disponible",
   "texte": "Une coulée orange et jaune moutarde, ridée comme une écorce, s'avance en diagonale. Sur le fond clair, son bord s'enroule en lacets.",
   "annee": 2025,
-  "technique": "data/techniques/acrylique-fluide-swipe.json",
+  "technique": "Acrylique fluide, swipe",
   "fond": "blanc",
   "serie": "Wave",
   "va_avec": [

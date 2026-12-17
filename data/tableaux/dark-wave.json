@@ -6,7 +6,7 @@
   "statut": "disponible",
   "texte": "Des bandes jaunes, vertes et orange ondulent sur fond noir, sous un voile blanc tiré d'un seul geste. Là où il s'amincit, il devient une dentelle fine.",
   "annee": 2025,
-  "technique": "data/techniques/acrylique-fluide-swipe.json",
+  "technique": "Acrylique fluide, swipe",
   "fond": "noir",
   "serie": "Nuit",
   "va_avec": [

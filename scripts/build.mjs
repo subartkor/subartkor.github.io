@@ -21,7 +21,8 @@ for (const t of list) {
     try { t.technique = JSON.parse(fs.readFileSync(r, 'utf8')).nom || ''; } catch { t.technique = ''; }
   }
 }
-fs.rmSync(path.join(out, 'data/techniques'), { recursive: true, force: true });
+for (const t of list) if (typeof t.format === 'string') t.format = t.format.replace(/\s|cm/gi, '').replace(/[×X*]/g, 'x');
+for (const d of ['data/techniques', 'data/formats']) fs.rmSync(path.join(out, d), { recursive: true, force: true });
 const ord = t => (t.ordre === '' || t.ordre == null) ? 9999 : Number(t.ordre);
 list.sort((a, b) => ord(a) - ord(b) || String(a.titre).localeCompare(String(b.titre), 'fr'));
 fs.rmSync(path.join(out, dir), { recursive: true, force: true });

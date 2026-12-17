@@ -107,7 +107,8 @@ S.whatsapp=String(S.whatsapp||'').replace(/\D/g,'');S.paypal=String(S.paypal||''
 const payOn=!!(S.paypal||all.some(t=>t.paiement));
 if(!payOn){const r=T.paiement_reservation||"Réservez l'œuvre en un message : l'atelier vous répond en personne pour le paiement et l'envoi.";T.cadeau_2=r;T.bloc_paiement=r;T.infos_paiement=T.infos_paiement_reservation||r}
 // Formats : seulement ceux qui ont au moins une toile.
-const FMT=['15x15','20x20','30x30','60x40'].concat([...new Set(all.map(t=>t.format))]).filter((f,i,a)=>a.indexOf(f)===i&&all.some(t=>t.format===f));
+const surf=f=>f.split('x').reduce((a,b)=>a*(Number(b)||0),1);
+const FMT=[...new Set(all.map(t=>t.format))].filter(f=>/^\d+(\.\d+)?x\d+(\.\d+)?$/.test(f)).sort((a,b)=>surf(a)-surf(b));
 /* ---------- en-tête, pied ---------- */
 const nav=[['galerie.html','Œuvres','galerie'],['index.html#atelier',"L'atelier",'atelier'],['infos.html','Informations','infos'],['infos.html#contact','Contact','contact']];
 const contacts=[S.email&&['E-mail',`<a class="u" href="mailto:${esc(S.email)}">${esc(S.email)}</a>`],S.whatsapp&&['WhatsApp',`<a class="u" href="https://wa.me/${esc(S.whatsapp)}" target="_blank" rel="noopener">+${esc(S.whatsapp)}</a>`],S.instagram&&['Instagram',`<a class="u" href="https://instagram.com/${esc(S.instagram)}" target="_blank" rel="noopener">@${esc(S.instagram)}</a>`]].filter(Boolean);
@@ -156,11 +157,10 @@ const render={
   box.style.aspectRatio=`${W} / ${H}`;
   box.innerHTML=items.map(({t,x,y,a,b})=>`<a class="m" href="tableau.html#${esc(t.id)}" style="left:${x/W*100}%;top:${y/H*100}%;width:${a/W*100}%" aria-label="${esc(t.titre)}, ${esc(fmt(t))}, ${sold(t)?'vendu':eur(t.prix)}"><span class="hang${nT(t)>1?' ens':''}" style="aspect-ratio:${a}/${b}">${art(t)}</span>${sold(t)?'<span class="dot" aria-hidden="true"></span>':''}<span class="cap" aria-hidden="true">${esc(t.titre)} · ${sold(t)?'vendu':eur(t.prix)}</span></a>`).join('');
   // Par taille : une toile de chaque format au-dessus d'un canapé de 2,10 m.
-  const F=[['15x15','Les petits formats'],['20x20','Les petits formats'],['30x30','Les formats moyens'],['60x40','Les grands formats']];
   const sc=300/210;
-  $('#tailles').innerHTML=F.filter(([f])=>all.some(t=>t.format===f)).map(([f])=>{
-    const l=all.filter(t=>t.format===f&&!sold(t)),ex1=l.find(t=>nT(t)===1)||all.find(t=>t.format===f&&nT(t)===1)||{...(l[0]||all.find(t=>t.format===f)),image:'',toiles:1},[a,b]=f.split('x').map(Number),w=a*sc,h=b*sc;
-    return `<a class="taille" href="galerie.html#${f}"><svg viewBox="0 0 360 200" role="img" aria-label="Toile de ${a} × ${b} cm au-dessus d'un canapé de 2,10 m">
+  $('#tailles').innerHTML=FMT.map(f=>{
+    const l=all.filter(t=>t.format===f&&!sold(t)),ex1=l.find(t=>nT(t)===1)||all.find(t=>t.format===f&&nT(t)===1)||{...(l[0]||all.find(t=>t.format===f)),image:'',toiles:1},[a,b]=f.split('x').map(Number),w=a*sc,h=b*sc,up=Math.max(0,h-88),vx=Math.max(0,w-350)/2;
+    return `<a class="taille" href="galerie.html#${f}"><svg viewBox="${-vx} ${-up} ${360+2*vx} ${200+up}" role="img" aria-label="Toile de ${a} × ${b} cm au-dessus d'un canapé de 2,10 m">
 <rect x="${180-w/2+1}" y="${94-h}" width="${w}" height="${h}" fill="#000" opacity=".15"/>
 <svg x="${180-w/2}" y="${92-h}" width="${w}" height="${h}" viewBox="0 0 ${a*10} ${b*10}" preserveAspectRatio="none">${artInner(ex1,a*10,b*10)}</svg>
 <rect x="30" y="110" width="300" height="26" rx="7" fill="#c9bba2"/><rect x="30" y="128" width="300" height="46" rx="7" fill="#b7a88f"/>
