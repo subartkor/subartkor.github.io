@@ -41,6 +41,8 @@ content:
           values:
             - name: 15x15
               label: 15 × 15 cm
+            - name: 20x20
+              label: 20 × 20 cm
             - name: 30x30
               label: 30 × 30 cm
             - name: 60x40

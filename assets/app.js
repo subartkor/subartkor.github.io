@@ -71,14 +71,14 @@ $('#top').outerHTML=`${bar()}<header class="top"><div class="in">
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`;
 $('#foot').outerHTML=`<footer class="foot pad">
 <div><b>${esc(S.nom)}</b><p>Peintures originales${S.artiste?' de '+esc(S.artiste):''}${S.ville?', '+esc(S.ville):''}.<br>© ${new Date().getFullYear()}</p></div>
-<div><b>Œuvres</b><ul><li><a href="galerie.html">Toutes</a></li><li><a href="galerie.html#15x15">15 × 15 cm</a></li><li><a href="galerie.html#30x30">30 × 30 cm</a></li><li><a href="galerie.html#60x40">60 × 40 cm</a></li></ul></div>
+<div><b>Œuvres</b><ul><li><a href="galerie.html">Toutes</a></li><li><a href="galerie.html#15x15">15 × 15 cm</a></li><li><a href="galerie.html#20x20">20 × 20 cm</a></li><li><a href="galerie.html#30x30">30 × 30 cm</a></li><li><a href="galerie.html#60x40">60 × 40 cm</a></li></ul></div>
 <div><b>Informations</b><ul><li><a href="infos.html#livraison">Livraison</a></li><li><a href="infos.html#retours">Retours</a></li><li><a href="infos.html#paiement">Paiement</a></li><li><a href="legal.html">Mentions légales</a></li><li><a href="legal.html#cgv">CGV</a></li></ul></div>
 <div><b>Contact</b><ul>${contacts.length?contacts.map(([k,v])=>`<li>${v}</li>`).join(''):'<li><a href="infos.html#contact">Écrire à l\'atelier</a></li>'}</ul></div>
 </footer>`;
 $('#burger').addEventListener('click',e=>{const o=$('#nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Fermer':'Menu'});
 
 /* ---------- vignette d'œuvre ---------- */
-const SC={'15x15':22,'30x30':42,'60x40':80};
+const SC={'15x15':22,'20x20':29,'30x30':42,'60x40':80};
 const work=t=>`<a class="work" href="tableau.html#${esc(t.id)}"><div class="wall">${hang(t,SC[t.format]||50)}</div>
 <div class="lab"><b>${esc(t.titre)}</b>, ${esc(t.annee||'')}<br><span class="mute">${esc(tech(t))}, ${esc(fmt(t))}</span>
 <div class="p">${sold(t)?'<span class="dot" aria-hidden="true"></span>Vendu':eur(t.prix)}</div></div></a>`;
@@ -90,7 +90,7 @@ const render={
   // Le mur : toutes les toiles, à l'échelle, rangées en lignes centrées (accrochage salon).
   const box=$('#mur');
   const g={};all.slice(0,24).forEach(t=>(g[t.format]=g[t.format]||[]).push(t));
-  const keys=['30x30','60x40','15x15'].filter(k=>g[k]).concat(Object.keys(g).filter(k=>!['30x30','60x40','15x15'].includes(k)));
+  const keys=['30x30','60x40','15x15','20x20'].filter(k=>g[k]).concat(Object.keys(g).filter(k=>!['30x30','60x40','15x15','20x20'].includes(k)));
   const mix=[];while(keys.some(k=>g[k].length))keys.forEach(k=>{if(g[k].length)mix.push(g[k].shift())});
   const small=innerWidth<720,W=small?130:320,G=small?8:11,rows=[];
   let row=[],rw=0;
@@ -103,7 +103,7 @@ const render={
   box.style.aspectRatio=`${W} / ${H}`;
   box.innerHTML=items.map(({t,x,y,a,b})=>`<a class="m" href="tableau.html#${esc(t.id)}" style="left:${x/W*100}%;top:${y/H*100}%;width:${a/W*100}%" aria-label="${esc(t.titre)}, ${esc(fmt(t))}, ${sold(t)?'vendu':eur(t.prix)}"><span class="hang" style="aspect-ratio:${a}/${b}">${art(t)}</span>${sold(t)?'<span class="dot" aria-hidden="true"></span>':''}<span class="cap" aria-hidden="true">${esc(t.titre)} · ${sold(t)?'vendu':eur(t.prix)}</span></a>`).join('');
   // Par taille : une toile de chaque format au-dessus d'un canapé de 2,10 m.
-  const F=[['15x15','Les petits formats'],['30x30','Les formats moyens'],['60x40','Les grands formats']];
+  const F=[['15x15','Les petits formats'],['20x20','Les petits formats'],['30x30','Les formats moyens'],['60x40','Les grands formats']];
   const sc=300/210;
   $('#tailles').innerHTML=F.filter(([f])=>all.some(t=>t.format===f)).map(([f])=>{
     const l=all.filter(t=>t.format===f&&!sold(t)),ex1=l[0]||all.find(t=>t.format===f),[a,b]=f.split('x').map(Number),w=a*sc,h=b*sc;
@@ -122,7 +122,7 @@ const render={
   const draw=()=>{
    let l=all.filter(t=>(F==='tous'||t.format===F)&&(!dispo||!sold(t)));
    l=[...l].sort(sort==='asc'?(a,b)=>a.prix-b.prix:sort==='desc'?(a,b)=>b.prix-a.prix:sort==='recent'?(a,b)=>(b.annee||0)-(a.annee||0):()=>0);
-   fl.innerHTML=['tous','15x15','30x30','60x40'].map(f=>`<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f===F}">${f==='tous'?'Tout':f.replace('x',' × ')}</button>`).join('')+
+   fl.innerHTML=['tous','15x15','20x20','30x30','60x40'].map(f=>`<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f===F}">${f==='tous'?'Tout':f.replace('x',' × ')}</button>`).join('')+
     `<button type="button" id="dispo" aria-pressed="${dispo}">Disponibles</button>
 <label class="mute" for="sort" style="margin-left:auto">Trier</label><select id="sort"><option value="ordre">Sélection</option><option value="recent">Plus récentes</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>`;
    $('#sort').value=sort;
