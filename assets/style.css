@@ -139,3 +139,8 @@ h1,h2,h3,.logo,.price,.cadeau b,.taille .tl b{font-family:var(--ft)}
 #share{margin-top:4px}
 .grp{margin:0 0 32px}.grp .wall{display:block;padding:clamp(8px,2vw,24px);color:var(--ink)}.grp svg a:hover svg,.grp svg a:focus svg{opacity:.85}.grp figcaption{margin-top:10px}
 #serie-mur{margin-bottom:8px}
+.opt{border:0;margin:0 0 18px;padding:0}.opt legend{font-size:14px;color:var(--mute);margin-bottom:6px;padding:0}
+.opt label{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.opt label span{flex:1}.opt i{font-style:normal;font-size:13px}.opt b{white-space:nowrap}
+.opt input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0}.opt select{font:inherit;padding:4px 6px;margin-left:6px;background:transparent;color:inherit;border:1px solid var(--line)}
+.opt input:disabled+span{color:var(--mute);text-decoration:line-through}

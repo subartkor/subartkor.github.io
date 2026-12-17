@@ -186,20 +186,21 @@ const render={
    const [a,b]=edims(t),n=nT(t),ph=(t.photos_toiles||[]).filter(Boolean);
    const ref=v=>String(v||'').split('/').pop().replace(/\.json$/,'');
    const va=new Set((t.va_avec||[]).map(ref));all.forEach(x=>{if((x.va_avec||[]).map(ref).includes(t.id))va.add(x.id)});va.delete(t.id);
-   const vaL=all.filter(x=>va.has(x.id));
+   const vaL=all.filter(x=>va.has(x.id)),vaD=vaL.filter(x=>!sold(x));
+   const pp=n>1&&Number(t.prix_piece)>0?Number(t.prix_piece):0,pv=new Set((t.pieces_vendues||[]).map(Number)),libres=[...Array(n)].map((_,i)=>i+1).filter(i=>!pv.has(i)),whole=!pv.size;
    document.title=`${t.titre}, ${S.nom}`;
    $('#p').innerHTML=`<div><div class="wall" id="stage"></div>
 <div class="views" role="group" aria-label="Affichage"><button type="button" id="v1" aria-pressed="true">${n>1?'Ensemble':'Œuvre'}</button>${ph.map((x,i)=>`<button type="button" class="vt" data-i="${i}" aria-pressed="false">Toile ${i+1}</button>`).join('')}<button type="button" id="v2" aria-pressed="false">À l'échelle</button></div>${ex()}</div>
 <div class="side">
 <a class="mute s" href="galerie.html">← Œuvres</a>
 <div><h1>${esc(t.titre)}</h1><p class="meta mute" style="margin-top:10px">${esc(t.annee||'')}<br>${esc(tech(t))}<br>${esc(fmt(t))}${n>1?`<br>Ensemble accroché : ${esc(ftot(t))}${lay(t).g?`, ${lay(t).g} cm entre les toiles`:''}`:''}</p></div>
-${t.texte?`<p>${esc(t.texte)}</p>`:''}${n>1?`<p class="mute s">Les ${n} toiles sont vendues ensemble.</p>`:''}${vaL.length?`<p class="s"><a class="u" href="#va-sec">Va avec ${vaL.length>1?vaL.length+' autres toiles':'une autre toile'}</a></p>`:''}
+${t.texte?`<p>${esc(t.texte)}</p>`:''}${n>1?`<p class="mute s">${pp?`Les ${n} toiles se vendent ensemble ou à la pièce.`:`Les ${n} toiles sont vendues ensemble.`}</p>`:''}${vaL.length?`<p class="s"><a class="u" href="#va-sec">Va avec ${vaL.length>1?vaL.length+' autres toiles':'une autre toile'}</a></p>`:''}
 ${sold(t)?`<p class="price"><span class="dot" aria-hidden="true"></span>Vendu</p><p class="mute">Cette œuvre a rejoint une collection privée. <a class="u" href="infos.html#contact">Écrire à l'atelier</a></p>`:
-`<p class="price">${eur(t.prix)}</p>
-<div>${t.paiement?`<a class="btn" href="${esc(t.paiement)}" target="_blank" rel="noopener">Acheter par carte</a>`:''}
-${S.paypal?`<a class="btn${t.paiement?' ghost':''}" style="${t.paiement?'margin-top:10px':''}" href="https://www.paypal.me/${encodeURIComponent(S.paypal)}/${t.prix}EUR" target="_blank" rel="noopener">Payer avec PayPal</a>`:''}
-${t.paiement||S.paypal?`<p class="sec-pay">${[t.paiement&&'Carte bancaire, Apple Pay ou Google Pay via Stripe',S.paypal&&'PayPal : indiquez le titre de l\'œuvre et votre adresse de livraison dans la note'].filter(Boolean).join('<br>')}</p>
-<p style="margin-top:14px;text-align:center"><button type="button" id="ask" class="u" style="background:none;border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px">Poser une question</button></p>`:`<button class="btn" type="button" id="ask">Réserver cette œuvre</button>`}</div>
+`${pp&&libres.length?`<fieldset class="opt"><legend>Comment l'acheter ?</legend>
+<label><input type="radio" name="mode" value="tout" ${whole?'checked':'disabled'}><span>Les ${n} toiles ensemble${whole?'':' (plus complet)'}</span><b>${eur(t.prix)}</b></label>
+<label><input type="radio" name="mode" value="piece" ${whole?'':'checked'}><span>Une seule toile <select id="piece" aria-label="Quelle toile">${libres.map(i=>`<option value="${i}">Toile ${i}</option>`).join('')}</select></span><b>${eur(pp)}</b></label></fieldset>`:''}
+${vaD.length?`<fieldset class="opt"><legend>Ajouter les toiles qui vont avec</legend>${vaD.map(x=>`<label><input type="checkbox" data-x="${esc(x.id)}"><span>${esc(x.titre)} <i class="mute">${esc(fmt(x))}</i></span><b>+ ${eur(x.prix)}</b></label>`).join('')}</fieldset>`:''}
+<div id="buy"></div>
 <div class="msg" id="box"><label for="msg" class="mute s">Votre message</label><textarea id="msg"></textarea>
 <div class="row2">${S.whatsapp?'<a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>':''}<button class="btn ghost" type="button" id="copy">Copier</button>${S.email?'<a class="btn ghost" id="mail">E-mail</a>':''}</div>
 ${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou WhatsApp.</p>`}</div>`}
@@ -209,13 +210,27 @@ ${T.fiche_technique?`<div class="tech"><b>La technique</b>${paras(T.fiche_techni
 </div>`;
    const st=$('#stage'),wp=n>1?86:70,v=(m,i)=>{st.innerHTML=m===2?`<div style="width:100%;height:100%;padding:4%;color:inherit">${scaleView(t)}</div>`:m===3?hang({...t,toiles:1,image:ph[i]},70):hang(t,a>=b?wp:wp*a/b);$('#v1').setAttribute('aria-pressed',m===1);$('#v2').setAttribute('aria-pressed',m===2);document.querySelectorAll('.vt').forEach(b=>b.setAttribute('aria-pressed',m===3&&+b.dataset.i===i))};
    v(1);$('#v1').onclick=()=>v(1);$('#v2').onclick=()=>v(2);document.querySelectorAll('.vt').forEach(b=>b.onclick=()=>v(3,+b.dataset.i));
-   const ask=$('#ask');if(ask)ask.onclick=()=>{
-    const m=`Bonjour${S.artiste?' '+S.artiste:''}, je suis intéressé·e par « ${t.titre} » (${fmt(t)}, ${eur(t.prix)}). Est-elle toujours disponible ?`;
-    $('#msg').value=m;$('#box').classList.add('open');
-    if($('#wa'))$('#wa').href=`https://wa.me/${encodeURIComponent(S.whatsapp)}?text=${encodeURIComponent(m)}`;
-    if($('#mail'))$('#mail').href=`mailto:${S.email}?subject=${encodeURIComponent(t.titre)}&body=${encodeURIComponent(m)}`;
-    $('#msg').focus();
+   // Achat : l'œuvre seule, une toile d'un ensemble, et/ou les toiles qui vont avec.
+   const buy=$('#buy');
+   const render=()=>{if(!buy)return;
+    const md=(document.querySelector('[name=mode]:checked')||{}).value||'tout',pc=$('#piece')?$('#piece').value:'';
+    const items=[md==='piece'&&pp?{lab:`${t.titre}, toile ${pc} (${t.format.replace('x',' × ')} cm)`,prix:pp}:{lab:`${t.titre} (${fmt(t)})`,prix:t.prix}];
+    document.querySelectorAll('[data-x]:checked').forEach(c=>{const x=vaD.find(y=>y.id===c.dataset.x);if(x)items.push({lab:`${x.titre} (${fmt(x)})`,prix:x.prix})});
+    const tot=items.reduce((s,i)=>s+i.prix,0),multi=items.length>1||(md==='piece'&&pp),card=t.paiement&&!multi,pay=card||S.paypal;
+    const plu=items.length>1;
+    buy.innerHTML=`<p class="price">${eur(tot)}</p>${plu?`<p class="mute s" style="margin:-6px 0 14px">${items.length} toiles : ${items.map(i=>esc(i.lab)).join(', ')}</p>`:''}
+<div>${card?`<a class="btn" href="${esc(t.paiement)}" target="_blank" rel="noopener">Acheter par carte</a>`:''}
+${S.paypal?`<a class="btn${card?' ghost':''}" style="${card?'margin-top:10px':''}" href="https://www.paypal.me/${encodeURIComponent(S.paypal)}/${tot}EUR" target="_blank" rel="noopener">Payer avec PayPal</a>`:''}
+${pay?`<p class="sec-pay">${[card&&'Carte bancaire, Apple Pay ou Google Pay via Stripe',S.paypal&&`PayPal : indiquez ${plu?'les titres':'le titre de l\'œuvre'+(md==='piece'&&pp?' et le numéro de la toile':'')} et votre adresse de livraison dans la note`,multi&&t.paiement&&'Pour payer cette sélection par carte, réservez-la : l\'atelier vous envoie un lien de paiement'].filter(Boolean).join('<br>')}</p>
+<p style="margin-top:14px;text-align:center"><button type="button" id="ask" class="u" style="background:none;border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px">${multi?'Réserver cette sélection':'Poser une question'}</button></p>`:`<button class="btn" type="button" id="ask">${plu?'Réserver ces toiles':'Réserver cette œuvre'}</button>`}</div>`;
+    const m=`Bonjour${S.artiste?' '+S.artiste:''}, je suis intéressé·e par ${plu?'ces toiles : '+items.map(i=>`« ${i.lab} »`).join(', ')+`, soit ${eur(tot)} en tout. Sont-elles`:`« ${items[0].lab} », ${eur(tot)}. Est-elle`} toujours disponible${plu?'s':''} ?`;
+    const fillMsg=()=>{$('#msg').value=m;
+     if($('#wa'))$('#wa').href=`https://wa.me/${encodeURIComponent(S.whatsapp)}?text=${encodeURIComponent(m)}`;
+     if($('#mail'))$('#mail').href=`mailto:${S.email}?subject=${encodeURIComponent(plu?'Plusieurs toiles':t.titre)}&body=${encodeURIComponent(m)}`};
+    if($('#box').classList.contains('open'))fillMsg();
+    $('#ask').onclick=()=>{fillMsg();$('#box').classList.add('open');$('#msg').focus()};
    };
+   document.querySelectorAll('[name=mode],#piece,[data-x]').forEach(e=>e.onchange=render);render();
    const sh=$('#share');if(sh)sh.onclick=async()=>{
     const url=location.href,txt=fill(T.partage_message||'Regarde cette toile : « {titre} ».').replace(/\{titre\}/g,t.titre);
     if(navigator.share){try{await navigator.share({title:t.titre,text:txt,url})}catch(e){}return}
@@ -258,7 +273,7 @@ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(v!=n
 if(render[page])render[page](all);
 }
 const slug=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'oeuvre';
-function prep(list){const seen={};return (list||[]).filter(t=>t&&t.titre&&t.format).map(t=>{let id=t.id||slug(t.titre);if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;return{...t,id,prix:Number(t.prix)||0,image:(t.image||'').replace(/^\//,''),photos_toiles:(Array.isArray(t.photos_toiles)?t.photos_toiles:[]).filter(Boolean).map(x=>String(x).replace(/^\//,'')),va_avec:Array.isArray(t.va_avec)?t.va_avec:(t.va_avec?[t.va_avec]:[])}})}
+function prep(list){const seen={};return (list||[]).filter(t=>t&&t.titre&&t.format).map(t=>{let id=t.id||slug(t.titre);if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;return{...t,id,prix:Number(t.prix)||0,image:(t.image||'').replace(/^\//,''),photos_toiles:(Array.isArray(t.photos_toiles)?t.photos_toiles:[]).filter(Boolean).map(x=>String(x).replace(/^\//,'')),va_avec:Array.isArray(t.va_avec)?t.va_avec:(t.va_avec?[t.va_avec]:[]),pieces_vendues:Array.isArray(t.pieces_vendues)?t.pieces_vendues:(t.pieces_vendues?[t.pieces_vendues]:[])}})}
 const j=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 Promise.all([j('data/site.json'),j('data/tableaux.json'),j('data/textes.json').catch(()=>({})),page==='legal'?j('data/legal.json').catch(()=>({})):{}]).then(([s,t,tx,lg])=>{S=s||{};T=tx||{};L=lg||{};go(prep(t))})
  .catch(()=>{const m=document.querySelector('main');if(m)m.insertAdjacentHTML('afterbegin','<p class="pad sec mute">Le site n\'a pas pu être chargé. Rechargez la page.</p>')});

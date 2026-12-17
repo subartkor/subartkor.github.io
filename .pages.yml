@@ -94,6 +94,25 @@ content:
         label: Technique
         description: Laisser vide pour « Acrylique sur toile ».
         type: string
+      - name: prix_piece
+        label: "Ensemble : prix d'une toile seule (€)"
+        description: "Facultatif, seulement si « Nombre de toiles » est 2 ou plus. Vide = l'ensemble se vend seulement entier."
+        type: number
+      - name: pieces_vendues
+        label: "Ensemble : toiles déjà vendues à la pièce"
+        description: "Cocher les toiles parties seules. L'ensemble complet n'est alors plus proposé."
+        type: select
+        options:
+          multiple: true
+          values:
+            - name: "1"
+              label: Toile 1
+            - name: "2"
+              label: Toile 2
+            - name: "3"
+              label: Toile 3
+            - name: "4"
+              label: Toile 4
       - name: paiement
         label: Lien de paiement Stripe
         description: Facultatif. Format https://buy.stripe.com/…
