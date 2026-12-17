@@ -350,6 +350,12 @@ content:
       - name: infos_paiement
         label: "Page Informations : Paiement"
         type: text
+      - name: paiement_reservation
+        label: "Paiement, tant qu'aucun lien PayPal ou Stripe n'est réglé (remplace l'étape 2 et l'encadré Paiement de l'accueil)"
+        type: text
+      - name: infos_paiement_reservation
+        label: "Page Informations : Paiement, tant qu'aucun lien PayPal ou Stripe n'est réglé"
+        type: text
       - name: faq
         label: Questions fréquentes
         type: object

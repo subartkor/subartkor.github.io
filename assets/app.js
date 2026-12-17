@@ -28,7 +28,7 @@ const PAL=[["#e7dfd0","#c9b79a","#8c6f52","#2f2a26","#b4532f"],["#d9d4c7","#9aa8
 function rnd(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 let uid=0;
 function artInner(t,w,h){
-  if(t.image) return `<image href="${esc(t.image)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
+  if(t.image) return `<image href="${esc(t.mini||t.image)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
   const r=rnd(t.id+t.titre),p=PAL[Math.floor(r()*PAL.length)],k=Math.floor(r()*4),u=++uid,sd=Math.floor(r()*99);
   const pick=()=>p[1+Math.floor(r()*4)];
   let s=`<defs><filter id="d${u}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="${(.9/w).toFixed(4)} ${(2.2/h).toFixed(4)}" numOctaves="4" seed="${sd}"/><feDisplacementMap in="SourceGraphic" scale="${w*.05}"/></filter>
@@ -102,6 +102,11 @@ const inline=v=>esc(fill(v)).replace(/\n/g,'<br>');
 function go(all){
 document.title=document.title.replace('Pièce Unique',S.nom||'');
 S.whatsapp=String(S.whatsapp||'').replace(/\D/g,'');S.paypal=String(S.paypal||'').replace(/^.*paypal\.me\//i,'').replace(/^@/,'').replace(/\/.*$/,'').trim();S.instagram=String(S.instagram||'').replace(/^@/,'').trim();
+// Tant qu'aucun lien PayPal ni Stripe n'est réglé, on ne promet pas de paiement en ligne.
+const payOn=!!(S.paypal||all.some(t=>t.paiement));
+if(!payOn){const r=T.paiement_reservation||"Réservez l'œuvre en un message : l'atelier vous répond en personne pour le paiement et l'envoi.";T.cadeau_2=r;T.bloc_paiement=r;T.infos_paiement=T.infos_paiement_reservation||r}
+// Formats : seulement ceux qui ont au moins une toile.
+const FMT=['15x15','20x20','30x30','60x40'].concat([...new Set(all.map(t=>t.format))]).filter((f,i,a)=>a.indexOf(f)===i&&all.some(t=>t.format===f));
 /* ---------- en-tête, pied ---------- */
 const nav=[['galerie.html','Œuvres','galerie'],['index.html#atelier',"L'atelier",'atelier'],['infos.html','Informations','infos'],['infos.html#contact','Contact','contact']];
 const contacts=[S.email&&['E-mail',`<a class="u" href="mailto:${esc(S.email)}">${esc(S.email)}</a>`],S.whatsapp&&['WhatsApp',`<a class="u" href="https://wa.me/${esc(S.whatsapp)}" target="_blank" rel="noopener">+${esc(S.whatsapp)}</a>`],S.instagram&&['Instagram',`<a class="u" href="https://instagram.com/${esc(S.instagram)}" target="_blank" rel="noopener">@${esc(S.instagram)}</a>`]].filter(Boolean);
@@ -117,7 +122,7 @@ $('#top').outerHTML=`${bar()}<header class="top"><div class="in">
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`;
 $('#foot').outerHTML=`<footer class="foot pad">
 <div><b>${esc(S.nom)}</b><p>${T.signature?inline(T.signature)+'<br>':''}${S.artiste?esc(S.artiste):''}${S.artiste&&S.ville?', ':''}${S.ville?esc(S.ville):''}<br>© ${new Date().getFullYear()}</p></div>
-<div><b>Œuvres</b><ul><li><a href="galerie.html">Toutes</a></li><li><a href="galerie.html#15x15">15 × 15 cm</a></li><li><a href="galerie.html#20x20">20 × 20 cm</a></li><li><a href="galerie.html#30x30">30 × 30 cm</a></li><li><a href="galerie.html#60x40">60 × 40 cm</a></li></ul></div>
+<div><b>Œuvres</b><ul><li><a href="galerie.html">Toutes</a></li>${FMT.map(f=>`<li><a href="galerie.html#${esc(f)}">${esc(f.replace('x',' × '))} cm</a></li>`).join('')}</ul></div>
 <div><b>Informations</b><ul><li><a href="infos.html#livraison">Livraison</a></li><li><a href="infos.html#retours">Retours</a></li><li><a href="infos.html#paiement">Paiement</a></li><li><a href="legal.html">Mentions légales</a></li><li><a href="legal.html#cgv">CGV</a></li></ul></div>
 <div><b>Contact</b><ul>${contacts.length?contacts.map(([k,v])=>`<li>${v}</li>`).join(''):'<li><a href="infos.html#contact">Écrire à l\'atelier</a></li>'}</ul></div>
 </footer>`;
@@ -170,7 +175,7 @@ const render={
    const isS=F.startsWith('serie-'),sn=isS?F.slice(6):'';
    let l=all.filter(t=>(F==='tous'||(isS?String(t.serie||'').trim()===sn:F==='ensembles'?nT(t)>1:t.format===F))&&(!dispo||!sold(t)));
    l=[...l].sort(sort==='asc'?(a,b)=>a.prix-b.prix:sort==='desc'?(a,b)=>b.prix-a.prix:sort==='recent'?(a,b)=>(b.annee||0)-(a.annee||0):()=>0);
-   fl.innerHTML=['tous','15x15','20x20','30x30','60x40',...(hasEns?['ensembles']:[]),...SR.map(x=>'serie-'+x)].map(f=>`<button type="button" data-f="${esc(f)}" aria-pressed="${f===F}">${f==='tous'?'Tout':f==='ensembles'?'Ensembles':f.startsWith('serie-')?'Série '+esc(f.slice(6)):f.replace('x',' × ')}</button>`).join('')+
+   fl.innerHTML=['tous',...(FMT.length>1?FMT:[]),...(hasEns?['ensembles']:[]),...SR.map(x=>'serie-'+x)].map(f=>`<button type="button" data-f="${esc(f)}" aria-pressed="${f===F}">${f==='tous'?'Tout':f==='ensembles'?'Ensembles':f.startsWith('serie-')?'Série '+esc(f.slice(6)):f.replace('x',' × ')}</button>`).join('')+
     `<button type="button" id="dispo" aria-pressed="${dispo}">Disponibles</button>
 <label class="mute" for="sort" style="margin-left:auto">Trier</label><select id="sort"><option value="ordre">Sélection</option><option value="recent">Plus récentes</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>`;
    $('#sort').value=sort;
@@ -211,7 +216,7 @@ ${contacts.length?'':`<p class="mute s">Envoyez-le à l'atelier par SMS ou Whats
 ${T.fiche_technique?`<div class="tech"><b>La technique</b>${paras(T.fiche_technique)}</div>`:''}
 <button type="button" class="btn ghost" id="share">Partager cette œuvre</button>
 </div>`;
-   const st=$('#stage'),wp=n>1?86:70,v=(m,i)=>{st.innerHTML=m===2?`<div style="width:100%;height:100%;padding:4%;color:inherit">${scaleView(t)}</div>`:m===3?hang({...t,toiles:1,image:ph[i]},70):hang(t,a>=b?wp:wp*a/b);$('#v1').setAttribute('aria-pressed',m===1);$('#v2').setAttribute('aria-pressed',m===2);document.querySelectorAll('.vt').forEach(b=>b.setAttribute('aria-pressed',m===3&&+b.dataset.i===i))};
+   const st=$('#stage'),wp=n>1?86:70,v=(m,i)=>{st.innerHTML=m===2?`<div style="width:100%;height:100%;padding:4%;color:inherit">${scaleView(t)}</div>`:m===3?hang({...t,toiles:1,image:ph[i],mini:''},70):hang({...t,mini:''},a>=b?wp:wp*a/b);$('#v1').setAttribute('aria-pressed',m===1);$('#v2').setAttribute('aria-pressed',m===2);document.querySelectorAll('.vt').forEach(b=>b.setAttribute('aria-pressed',m===3&&+b.dataset.i===i))};
    v(1);$('#v1').onclick=()=>v(1);$('#v2').onclick=()=>v(2);document.querySelectorAll('.vt').forEach(b=>b.onclick=()=>v(3,+b.dataset.i));
    // Achat : l'œuvre seule, une toile d'un ensemble, et/ou les toiles qui vont avec.
    const buy=$('#buy');
@@ -258,7 +263,7 @@ ${manque?'<p class="mute s">Les zones surlignées sont à compléter dans l\'adm
 <h1 id="cgv" style="margin-top:72px">Conditions générales de vente</h1>
 <h2>Objet</h2><p>Vente à distance de tableaux originaux, chacun en un seul exemplaire.</p>
 <h2>Prix</h2><p>Les prix sont indiqués en euros, toutes taxes comprises.${port()?` Les frais de livraison (${esc(eur2(port()))} par commande) s'ajoutent au prix des œuvres et sont indiqués avant le paiement.`:' La livraison est offerte.'}${L.franchise_tva?' TVA non applicable, article 293 B du Code général des impôts.':''}</p>
-<h2>Commande et paiement</h2><p>La commande est ferme après paiement sur la page sécurisée de Stripe ou de PayPal. Une confirmation est envoyée par e-mail.</p>
+<h2>Commande et paiement</h2><p>${payOn?'La commande est ferme après paiement sur la page sécurisée de Stripe ou de PayPal. Une confirmation est envoyée par e-mail.':"L'œuvre se réserve par message. L'atelier confirme sa disponibilité et le moyen de paiement ; la commande est ferme après réception du paiement, et l'œuvre n'est expédiée qu'ensuite."}</p>
 <h2>Livraison</h2><p>Zone de livraison : ${b(L.pays_livraison)}. Frais de livraison : ${esc(portTxt())}. Expédition ${esc(S.delaiEnvoi||'')}, en envoi suivi et assuré.</p>
 <h2>Droit de rétractation et retours</h2><p>L'acheteur dispose d'un délai de rétractation de 14 jours à compter de la réception (article L221-18 du Code de la consommation)${Number(S.essaiJours)>14?`, porté à ${esc(S.essaiJours)} jours par l'atelier`:''}. Frais de retour : ${b(L.frais_retour)}. Le remboursement intervient au plus tard 14 jours après réception de l'œuvre retournée.</p>
 <h2>Médiation</h2><p>Médiateur de la consommation : ${b(L.mediateur)}.</p>
@@ -276,7 +281,7 @@ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(v!=n
 if(render[page])render[page](all);
 }
 const slug=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'oeuvre';
-function prep(list){const seen={};return (list||[]).filter(t=>t&&t.titre&&t.format).map(t=>{let id=t.id||slug(t.titre);if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;return{...t,id,prix:Number(t.prix)||0,image:(t.image||'').replace(/^\//,''),photos_toiles:(Array.isArray(t.photos_toiles)?t.photos_toiles:[]).filter(Boolean).map(x=>String(x).replace(/^\//,'')),va_avec:Array.isArray(t.va_avec)?t.va_avec:(t.va_avec?[t.va_avec]:[]),pieces_vendues:Array.isArray(t.pieces_vendues)?t.pieces_vendues:(t.pieces_vendues?[t.pieces_vendues]:[])}})}
+function prep(list){const seen={};return (list||[]).filter(t=>t&&t.titre&&t.format).map(t=>{let id=t.id||slug(t.titre);if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;return{...t,id,prix:Number(t.prix)||0,image:(t.image||'').replace(/^\//,''),mini:(t.mini||'').replace(/^\//,''),photos_toiles:(Array.isArray(t.photos_toiles)?t.photos_toiles:[]).filter(Boolean).map(x=>String(x).replace(/^\//,'')),va_avec:Array.isArray(t.va_avec)?t.va_avec:(t.va_avec?[t.va_avec]:[]),pieces_vendues:Array.isArray(t.pieces_vendues)?t.pieces_vendues:(t.pieces_vendues?[t.pieces_vendues]:[])}})}
 const j=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 Promise.all([j('data/site.json'),j('data/tableaux.json'),j('data/textes.json').catch(()=>({})),page==='legal'?j('data/legal.json').catch(()=>({})):{}]).then(([s,t,tx,lg])=>{S=s||{};T=tx||{};L=lg||{};go(prep(t))})
  .catch(()=>{const m=document.querySelector('main');if(m)m.insertAdjacentHTML('afterbegin','<p class="pad sec mute">Le site n\'a pas pu être chargé. Rechargez la page.</p>')});

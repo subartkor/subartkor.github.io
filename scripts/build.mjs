@@ -36,7 +36,13 @@ if (sharp) {
       img = ext === '.png' ? img.png({ compressionLevel: 9, palette: true }) : ext === '.webp' ? img.webp({ quality: 82 }) : img.jpeg({ quality: 82, mozjpeg: true });
       const buf = await img.toBuffer();
       if (buf.length < before) fs.writeFileSync(file, buf);
-      console.log(`${f} : ${Math.round(before / 1024)} Ko -> ${Math.round(Math.min(buf.length, before) / 1024)} Ko`);
+      // Miniature pour les murs et les vignettes (la grande photo reste pour la fiche de l'œuvre).
+      const mini = path.join(out, 'mini', 'images', f);
+      fs.mkdirSync(path.dirname(mini), { recursive: true });
+      let m = sharp(fs.readFileSync(file)).resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true });
+      m = ext === '.png' ? m.png({ compressionLevel: 9, palette: true }) : ext === '.webp' ? m.webp({ quality: 78 }) : m.jpeg({ quality: 78, mozjpeg: true });
+      fs.writeFileSync(mini, await m.toBuffer());
+      console.log(`${f} : ${Math.round(before / 1024)} Ko -> ${Math.round(Math.min(buf.length, before) / 1024)} Ko, miniature ${Math.round(fs.statSync(mini).size / 1024)} Ko`);
     } catch (e) { console.warn(`Photo non réduite : ${f}`); }
   }
 }
@@ -51,6 +57,7 @@ if (sharp) {
     const rel = (t.image || '').replace(/^\//, '');
     const ver = x => { const r = String(x || '').replace(/^\//, ''); return r && fs.existsSync(path.join(out, r)) ? `${r}?v=${v(r)}` : x; };
     const o = { ...t, image: rel ? ver(rel) : t.image };
+    if (rel && fs.existsSync(path.join(out, 'mini', rel))) o.mini = ver('mini/' + rel);
     if (Array.isArray(t.photos_toiles)) o.photos_toiles = t.photos_toiles.map(ver);
     return o;
   });

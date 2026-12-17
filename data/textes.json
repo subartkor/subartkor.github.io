@@ -54,5 +54,7 @@
   "galerie_intro": "Deux humeurs : la nuit, sur fond noir, où les couleurs éclosent en cellules nacrées ; le jour, avec les Wave sur fond blanc. Chaque toile est unique : une fois partie, elle ne revient pas.",
   "fiche_technique": "Peinture fluide : l'acrylique est versée sur la toile puis étirée d'un seul geste. Les cellules et les dentelles se forment d'elles-mêmes, et ne peuvent pas être reproduites. Les couleurs nacrées ou métallisées changent avec la lumière : demandez une vidéo pour les voir bouger.",
   "signature": "Peinture fluide, pièces uniques.",
-  "partage_message": "Regarde cette toile de {artiste} : « {titre} ». C'est une pièce unique."
+  "partage_message": "Regarde cette toile de {artiste} : « {titre} ». C'est une pièce unique.",
+  "paiement_reservation": "Réservez l'œuvre en un message : l'atelier vous répond en personne pour le paiement et l'envoi.",
+  "infos_paiement_reservation": "Pour l'instant, chaque œuvre se réserve par message, avec le bouton « Réserver cette œuvre ». L'atelier vous répond en personne, confirme que la toile est toujours disponible et vous indique comment régler.\n\nL'œuvre est expédiée dès réception du paiement, avec un numéro de suivi."
 }
