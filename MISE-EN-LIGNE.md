@@ -9,7 +9,7 @@
 - Le site est en ligne, hébergé gratuitement par GitHub Pages sur le compte de Sanae.
 - L'admin Pages CMS est installé sur le dépôt `galerie`.
 - Julien est invité comme collaborateur.
-- Chaque enregistrement dans l'admin republie le site automatiquement en 1 à 2 minutes. Les photos sont réduites et compressées au passage.
+- Chaque enregistrement dans l'admin republie le site automatiquement en 1 à 2 minutes. Les photos sont réduites et compressées au passage. Une version légère est aussi créée pour les murs et les vignettes : le site reste rapide sur téléphone.
 
 ## Julien : première connexion (téléphone)
 
@@ -25,6 +25,9 @@ Dans le projet **galerie**, menu de gauche :
 
 ### Tableaux
 - « Ajouter » pour chaque tableau : titre, photo (de face, à la lumière du jour, sans reflet), prix, format, statut. Puis **Enregistrer**.
+- **Technique** : garder les deux formulations du site, « Acrylique fluide, swipe » ou « Acrylique fluide et silicone », pour des fiches cohérentes.
+- **Description** : 1 ou 2 phrases pour l'acheteur. D'abord ce qu'on voit (couleurs, forme), puis le geste. Celles en place sont écrites d'après les photos : corriger une couleur si elle est fausse.
+- Les filtres de taille et le pied de page ne montrent que les formats qui ont au moins une toile : un nouveau format apparaît tout seul.
 - « Position dans la galerie » : 1 = affiché en premier. Sa photo sert aussi d'aperçu quand on partage le lien sur WhatsApp : mettre 1 sur une toile claire et lumineuse.
 - Le mur de l'accueil se compose tout seul avec les tableaux : une toile ajoutée y apparaît, une toile vendue y reste avec une pastille rouge.
 - **Diptyque, triptyque, polyptyque** (2 à 4 toiles vendues ensemble) : un seul tableau dans l'admin, avec le format d'UNE toile, puis « Nombre de toiles », « Accrochage » (côte à côte, l'une au-dessus de l'autre, en carré) et « Espace entre les toiles ». Photo principale = toutes les toiles ensemble. Les photos de chaque toile sont facultatives.
@@ -58,6 +61,8 @@ Dans le projet **galerie**, menu de gauche :
 
 ## Paiement
 
+Tant qu'aucun nom PayPal.me ni lien Stripe n'est réglé, le site propose de **réserver par message** et ne promet pas de paiement en ligne (textes « Paiement, tant qu'aucun lien… » dans Textes du site). Dès qu'un lien est réglé, les textes « carte ou PayPal » reviennent tout seuls.
+
 ### PayPal (le plus simple)
 1. Activer son lien sur paypal.me (ex. `paypal.me/MonAtelier`).
 2. Réglages du site → « Nom PayPal.me » : écrire `MonAtelier`.
@@ -79,7 +84,7 @@ Faire un achat test de quelques euros, puis se rembourser, avant d'annoncer le s
 ## Avant d'annoncer le site
 - Vérifier chaque promesse affichée : frais et délai d'envoi, jours pour changer d'avis, emballage cadeau. Modifier ce qui ne peut pas être tenu.
 - Envoyer en point relais (le tarif des frais de livraison) : à domicile, l'envoi coûte plus cher que ce que paie l'acheteur.
-- Prévoir cartons, coins de protection et envoi suivi (surtout pour le 60 × 40).
+- Pour une 30 × 30, prendre un carton de 35 × 35 ou 40 × 40 cm (un 30 × 30 est trop juste), avec coins de protection. Peser un colis de 2 ou 3 toiles : au-delà de 1 kg, le point relais coûte plus que les 5,99 € payés.
 - Envoyer le lien aux proches par WhatsApp avec 2 ou 3 photos, et le mettre dans la bio Instagram.
 - Chaque fiche a un bouton « Partager cette œuvre » : il envoie la toile avec un message déjà écrit. Le proposer aux proches pour faire circuler une toile.
 
