@@ -42,6 +42,7 @@ Dans le projet **galerie**, menu de gauche :
 - Nom PayPal.me : fait apparaître « Payer avec PayPal » sur tous les tableaux.
 - Livraison, délai d'envoi, nombre de jours pour changer d'avis (14 minimum).
 - **Frais de livraison par commande** (5,99 € aujourd'hui, tarif point relais) : ajoutés une seule fois au total, même pour plusieurs toiles. 0 = livraison offerte.
+- **Compteur de visites** (facultatif) : créer un compte gratuit sur cloudflare.com → Web Analytics → ajouter le site, puis coller le « token » ici. Sans cookie. Il montre combien de personnes ont ouvert le site et quelles toiles ont été regardées.
 
 ### Couleurs et polices
 - **Thème de couleurs** : change toutes les couleurs d'un coup (rouge musée, vert galerie, bleu nuit, prune, ocre, noir, blanc galerie).

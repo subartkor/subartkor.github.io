@@ -75,6 +75,10 @@ if (sharp) {
   const [owner, repo] = (process.env.GITHUB_REPOSITORY || '').split('/');
   const base = owner && repo ? `https://${owner.toLowerCase()}.github.io/${repo}/` : '';
   const first = JSON.parse(fs.readFileSync(path.join(out, 'data/tableaux.json'), 'utf8')).find(t => t.image && t.statut !== 'vendu');
+  // Compteur de visites Cloudflare (sans cookie), seulement si un jeton valide est réglé.
+  const cf = String(site.stats_cloudflare || '').trim().toLowerCase();
+  const stats = /^[0-9a-f]{32}$/.test(cf) ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${cf}"}'></script>` : '';
+  if (site.stats_cloudflare && !stats) console.warn('Jeton Cloudflare ignoré (32 caractères attendus)');
   const og = `<meta property="og:type" content="website"><meta property="og:title" content="${at(nom + (site.artiste ? ' · ' + site.artiste : ''))}"><meta property="og:description" content="${at(desc)}">` +
     (base ? `<meta property="og:url" content="${base}">` : '') + (base && first ? `<meta property="og:image" content="${at(base + first.image)}">` : '');
   for (const f of fs.readdirSync(out).filter(f => f.endsWith('.html'))) {
@@ -83,7 +87,7 @@ if (sharp) {
       .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^>]*>/, head.font)
       .replace(/<title>([^<]*)Pièce Unique<\/title>/, (m, x) => `<title>${at(x + nom)}</title>`)
       .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${at(desc)}">`)
-      .replace('</head>', head.css + '\n' + og + '\n</head>')
+      .replace('</head>', head.css + '\n' + og + '\n' + stats + '\n</head>')
       .replace('assets/style.css"', `assets/style.css?v=${css}"`)
       .replace('assets/app.js"', `assets/app.js?v=${js}"`));
   }

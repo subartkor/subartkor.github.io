@@ -129,8 +129,8 @@ $('#foot').outerHTML=`<footer class="foot pad">
 $('#burger').addEventListener('click',e=>{const o=$('#nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Fermer':'Menu'});
 
 /* ---------- vignette d'œuvre ---------- */
-const SC={'15x15':22,'20x20':29,'30x30':42,'60x40':80};
-const cardW=t=>{const l=lay(t),base=SC[t.format]||50;let w=Math.min(88,base*l.W/l.a);if(l.H>l.W)w=Math.min(w,80*l.W/l.H);return w};
+// Sur la grille, l'œuvre remplit la carte (l'échelle se voit sur le mur de l'accueil et la vue « À l'échelle »).
+const cardW=t=>{const l=lay(t);return l.H>l.W?82*l.W/l.H:82};
 const work=t=>`<a class="work" href="tableau.html#${esc(t.id)}"><div class="wall">${hang(t,cardW(t))}</div>
 <div class="lab"><b>${esc(t.titre)}</b>, ${esc(t.annee||'')}<br><span class="mute">${esc(tech(t))}, ${esc(fmt(t))}</span>
 <div class="p">${sold(t)?'<span class="dot" aria-hidden="true"></span>Vendu':eur(t.prix)}</div></div></a>`;
@@ -259,7 +259,7 @@ ${pay?`<p class="sec-pay">${[card&&'Carte bancaire, Apple Pay ou Google Pay via 
 ${manque?'<p class="mute s">Les zones surlignées sont à compléter dans l\'admin, rubrique « Mentions légales ». Ce modèle n\'est pas un avis juridique.</p>':''}
 <h2>Éditeur du site</h2><p>${b(L.nom)}${S.nom?' · '+esc(S.nom):''}<br>Statut : ${b(L.statut)}<br>SIRET : ${b(L.siret)}<br>Adresse : ${b(L.adresse)}<br>E-mail : ${b(mail)}</p>
 <h2>Hébergement</h2><p>${b(L.hebergeur)}</p>
-<h2>Données personnelles</h2><p>Le site ne dépose pas de cookies publicitaires. Les paiements sont traités par Stripe ou PayPal ; le nom, l'adresse de livraison et l'e-mail servent uniquement à expédier la commande. Pour toute demande d'accès ou de suppression : ${b(mail)}.</p>
+<h2>Données personnelles</h2><p>Le site ne dépose pas de cookies publicitaires.${/^[0-9a-f]{32}$/i.test(String(S.stats_cloudflare||'').trim())?" Un compteur de visites anonyme (Cloudflare Web Analytics, sans cookie) mesure la fréquentation des pages.":''} Les paiements sont traités par Stripe ou PayPal ; le nom, l'adresse de livraison et l'e-mail servent uniquement à expédier la commande. Pour toute demande d'accès ou de suppression : ${b(mail)}.</p>
 <h1 id="cgv" style="margin-top:72px">Conditions générales de vente</h1>
 <h2>Objet</h2><p>Vente à distance de tableaux originaux, chacun en un seul exemplaire.</p>
 <h2>Prix</h2><p>Les prix sont indiqués en euros, toutes taxes comprises.${port()?` Les frais de livraison (${esc(eur2(port()))} par commande) s'ajoutent au prix des œuvres et sont indiqués avant le paiement.`:' La livraison est offerte.'}${L.franchise_tva?' TVA non applicable, article 293 B du Code général des impôts.':''}</p>
