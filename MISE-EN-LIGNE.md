@@ -25,14 +25,15 @@ Dans le projet **galerie**, menu de gauche :
 
 ### Tableaux
 - « Ajouter » pour chaque tableau : titre, photo (de face, à la lumière du jour, sans reflet), prix, format, statut. Puis **Enregistrer**.
-- « Position dans la galerie » : 1 = affiché en premier.
+- « Position dans la galerie » : 1 = affiché en premier. Sa photo sert aussi d'aperçu quand on partage le lien sur WhatsApp : mettre 1 sur une toile claire et lumineuse.
 - Le mur de l'accueil se compose tout seul avec les tableaux : une toile ajoutée y apparaît, une toile vendue y reste avec une pastille rouge.
 - **Diptyque, triptyque, polyptyque** (2 à 4 toiles vendues ensemble) : un seul tableau dans l'admin, avec le format d'UNE toile, puis « Nombre de toiles », « Accrochage » (côte à côte, l'une au-dessus de l'autre, en carré) et « Espace entre les toiles ». Photo principale = toutes les toiles ensemble. Les photos de chaque toile sont facultatives.
 - **Va avec** : pour des toiles qui se répondent mais se vendent séparément. Choisir les autres tableaux dans la liste : le lien apparaît sur les deux fiches.
 - Après une vente : ouvrir le tableau, statut → **Vendu**, enregistrer. À faire tout de suite, surtout avec PayPal.
 
 ### Réglages du site
-- Nom de la galerie, nom d'artiste, ville, e-mail, WhatsApp, Instagram.
+- Nom de la galerie, nom d'artiste, ville, e-mail, **WhatsApp** (à remplir : c'est le moyen le plus simple pour la famille de réserver), Instagram.
+- « Phrase de présentation » : le texte affiché sous le lien partagé et dans Google.
 - Nom PayPal.me : fait apparaître « Payer avec PayPal » sur tous les tableaux.
 - Livraison, délai d'envoi, nombre de jours pour changer d'avis (14 minimum).
 
@@ -43,9 +44,9 @@ Dans le projet **galerie**, menu de gauche :
 - **Police des titres** et **police du texte** : au choix dans la liste.
 
 ### Textes du site
-- Tous les textes de l'accueil (titre, phrase sous le mur, partie « tailles », bandeau cadeau, atelier), de la page Informations, des questions fréquentes et de la page après paiement.
+- Tous les textes de l'accueil (titre, phrase sous le mur, partie « tailles », bandeau cadeau, atelier), de la page Œuvres, des fiches (bloc « La technique », message du bouton Partager, bloc « Va avec »), du pied de page, de la page Informations, des questions fréquentes et de la page après paiement.
 - Une ligne vide = nouveau paragraphe.
-- Mots remplacés automatiquement : `{jours}`, `{livraison}`, `{delai}`, `{artiste}`, `{nom}`.
+- Mots remplacés automatiquement : `{jours}`, `{livraison}`, `{delai}`, `{artiste}`, `{nom}`, `{ville}` (et `{titre}` dans le message de partage).
 
 ### Mentions légales
 - Nom, statut, SIRET, adresse, e-mail, TVA, zone de livraison, frais de retour, médiateur.
@@ -75,6 +76,7 @@ Faire un achat test de quelques euros, puis se rembourser, avant d'annoncer le s
 - Vérifier chaque promesse affichée : livraison offerte, délai d'envoi, jours pour changer d'avis, emballage cadeau. Modifier ce qui ne peut pas être tenu.
 - Prévoir cartons, coins de protection et envoi suivi (surtout pour le 60 × 40).
 - Envoyer le lien aux proches par WhatsApp avec 2 ou 3 photos, et le mettre dans la bio Instagram.
+- Chaque fiche a un bouton « Partager cette œuvre » : il envoie la toile avec un message déjà écrit. Le proposer aux proches pour faire circuler une toile.
 
 ## Pour Sanae (technique)
 - Si une modification n'apparaît pas après 5 minutes : dépôt GitHub → onglet **Actions** → relancer la dernière publication.
