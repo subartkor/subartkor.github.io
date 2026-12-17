@@ -1,0 +1,10 @@
+{
+  "titre": "Blue Marble",
+  "image": "/images/tableaux/blue-marble.jpg",
+  "prix": 25,
+  "format": "30x30",
+  "statut": "disponible",
+  "texte": "Un marbre bleu électrique veiné de rose, de blanc et de bordeaux.",
+  "technique": "Acrylique fluide et silicone",
+  "fond": "colore"
+}
