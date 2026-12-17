@@ -2,7 +2,7 @@
   "titre": "Wave Blue/Purple",
   "image": "/images/tableaux/wave-blue-purple.jpg",
   "prix": 15,
-  "format": "30x30",
+  "format": "20x20",
   "statut": "disponible",
   "texte": "Un dégradé de bleu profond et de violet, parcouru de fines craquelures, traverse la toile en diagonale. Aux deux coins, la peinture se replie en lacets clairs, comme l'écume d'une vague.",
   "annee": 2025,
@@ -13,5 +13,6 @@
     "data/tableaux/wave-green-purple.json",
     "data/tableaux/wave-yellow-orange.json",
     "data/tableaux/wave-yellow-red.json"
-  ]
+  ],
+  "accueil": true
 }

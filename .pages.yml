@@ -137,6 +137,10 @@ content:
           collection: tableaux
           multiple: true
           label: "{titre}"
+      - name: accueil
+        label: Sur le mur de l'accueil
+        description: "Cocher 8 toiles au plus (disponibles). Sans case cochée, l'accueil montre les 8 premières de la galerie."
+        type: boolean
       - name: ordre
         label: Position dans la galerie
         description: 1 = affiché en premier.

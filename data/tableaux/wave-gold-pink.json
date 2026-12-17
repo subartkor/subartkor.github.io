@@ -2,7 +2,7 @@
   "titre": "Wave Gold/Pink",
   "image": "/images/tableaux/wave-gold-pink.jpg",
   "prix": 15,
-  "format": "30x30",
+  "format": "20x20",
   "statut": "disponible",
   "texte": "Du rose framboise au fuchsia, la vague traverse la toile, veinée d'or. Sur le fond blanc, ses bords s'enroulent en lacets mauves.",
   "annee": 2025,
@@ -14,5 +14,6 @@
     "data/tableaux/wave-green-purple.json",
     "data/tableaux/wave-yellow-orange.json",
     "data/tableaux/wave-yellow-red.json"
-  ]
+  ],
+  "accueil": true
 }

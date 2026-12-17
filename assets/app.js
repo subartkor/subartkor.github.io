@@ -141,12 +141,15 @@ const ex=()=>S.exemples?'<p class="ex">Œuvres d\'exemple, en attendant les phot
 /* ---------- pages ---------- */
 const render={
  accueil(all){
-  // Le mur : toutes les toiles, à l'échelle, rangées en lignes centrées (accrochage salon).
-  const box=$('#mur');
-  const g={};all.slice(0,24).forEach(t=>(g[t.format]=g[t.format]||[]).push(t));
+  // Le mur : une sélection de 8 toiles disponibles, à l'échelle, rangées en lignes centrées (accrochage salon).
+  // Julien coche « Sur le mur de l'accueil » ; sans case cochée, les 8 premières disponibles.
+  const box=$('#mur'),MAX=8,dispo=all.filter(t=>!sold(t));
+  const choix=[...dispo.filter(t=>t.accueil),...dispo.filter(t=>!t.accueil)].slice(0,MAX);
+  const g={};choix.forEach(t=>(g[t.format]=g[t.format]||[]).push(t));
   const keys=['30x30','60x40','15x15','20x20'].filter(k=>g[k]).concat(Object.keys(g).filter(k=>!['30x30','60x40','15x15','20x20'].includes(k)));
   const mix=[];while(keys.some(k=>g[k].length))keys.forEach(k=>{if(g[k].length)mix.push(g[k].shift())});
-  const small=innerWidth<720,W=Math.max(small?130:320,...mix.map(t=>edims(t)[0])),G=small?8:11,rows=[];
+  // Largeur du mur : environ 4 toiles par ligne (largeur médiane), toujours à l'échelle entre elles.
+  const small=innerWidth<720,G=small?8:11,ws=mix.map(t=>edims(t)[0]).sort((a,b)=>a-b),med=ws[ws.length>>1]||30,W=Math.max(ws[ws.length-1]||0,4*med+3*G+1),rows=[];
   let row=[],rw=0;
   mix.forEach(t=>{const [a]=edims(t);if(row.length&&rw+G+a>W){rows.push(row);row=[];rw=0}rw+=(row.length?G:0)+a;row.push(t)});
   if(row.length)rows.push(row);
@@ -167,6 +170,7 @@ const render={
 <line x1="0" y1="180" x2="360" y2="180" stroke="#9c8f78" stroke-width="2"/></svg>
 <span class="tl"><b>${a} × ${b} cm</b><span class="mute">${l.length?'dès '+eur(Math.min(...l.map(t=>t.prix))):'tout est vendu'}</span></span>
 <span class="u">${l.length} œuvre${l.length>1?'s':''} disponible${l.length>1?'s':''}</span></a>`}).join('');
+  const plus=$('#mur-plus');if(plus)plus.innerHTML=all.length>choix.length?`<a class="u" href="galerie.html">Voir les ${all.length} œuvres</a>`:'';
   $('#ex').innerHTML=ex();
  },
  galerie(all){

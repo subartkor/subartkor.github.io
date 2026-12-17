@@ -2,7 +2,7 @@
   "titre": "Dragon",
   "image": "/images/tableaux/dragon.jpg",
   "prix": 15,
-  "format": "15x15",
+  "format": "20x20",
   "statut": "disponible",
   "texte": "Une créature nacrée et dorée se déploie sur fond blanc, entre violet, vert et bleu. Un petit format, à poser sur une étagère ou à glisser dans un ensemble.",
   "annee": 2025,
@@ -14,5 +14,6 @@
     "data/tableaux/dark-flower-shell-2.json",
     "data/tableaux/dark-flower-shell-2-1.json",
     "data/tableaux/dark-wave.json"
-  ]
+  ],
+  "accueil": true
 }

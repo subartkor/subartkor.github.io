@@ -6,5 +6,6 @@
   "statut": "disponible",
   "texte": "Une vague turquoise rencontre une coulée d'or et de jaune, sous un voile de cellules blanches.",
   "technique": "Acrylique fluide, swipe",
-  "fond": "colore"
+  "fond": "colore",
+  "accueil": true
 }
