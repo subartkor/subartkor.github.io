@@ -4,8 +4,9 @@
   "prix": 14,
   "format": "30x30",
   "statut": "disponible",
-  "texte": "fond noir + silicone",
+  "texte": "Sur un fond noir, des voiles cuivrés et des éclats turquoise s'ouvrent comme des pétales. Le silicone y a laissé de petites cellules qui accrochent la lumière.",
   "annee": 2025,
+  "technique": "Acrylique fluide et silicone",
   "serie": "Nuit",
   "va_avec": [
     "data/tableaux/dark-flower-shell.json",

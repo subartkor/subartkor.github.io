@@ -4,9 +4,9 @@
   "prix": 15,
   "format": "15x15",
   "statut": "disponible",
-  "texte": "Dragon nacré et dorer",
+  "texte": "Une créature nacrée et dorée se déploie sur fond blanc, entre violet, vert et bleu. Un petit format, à poser sur une étagère ou à glisser dans un ensemble.",
   "annee": 2025,
-  "technique": "swipe acrylique",
+  "technique": "Acrylique fluide, swipe",
   "serie": "Nuit",
   "va_avec": [
     "data/tableaux/dark-flower-shell.json",

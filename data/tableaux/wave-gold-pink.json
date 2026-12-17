@@ -4,9 +4,9 @@
   "prix": 15,
   "format": "30x30",
   "statut": "disponible",
-  "texte": "fond blanc swipe noir sur dégradé + lacets",
+  "texte": "Du rose framboise au fuchsia, la vague traverse la toile, veinée d'or. Sur le fond blanc, ses bords s'enroulent en lacets mauves.",
   "annee": 2025,
-  "technique": "Acrylique Swipe",
+  "technique": "Acrylique fluide, swipe",
   "serie": "Wave",
   "va_avec": [
     "data/tableaux/wave-blue-purple.json",

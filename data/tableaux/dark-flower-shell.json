@@ -4,9 +4,9 @@
   "prix": 15,
   "format": "30x30",
   "statut": "disponible",
-  "texte": "fond noir + bulle de silicone étiré",
+  "texte": "Des formes de coquillage, bronze et bleu argenté, remontent d'un fond noir. Les bulles de silicone étirées dessinent leurs nervures.",
   "annee": 2023,
-  "technique": "Acrylique + silicone",
+  "technique": "Acrylique fluide et silicone",
   "serie": "Nuit",
   "va_avec": [
     "data/tableaux/dark-flower-shell-2.json",

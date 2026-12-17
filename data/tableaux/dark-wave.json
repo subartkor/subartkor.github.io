@@ -4,9 +4,9 @@
   "prix": 15,
   "format": "30x30",
   "statut": "disponible",
-  "texte": "fond noir swipe blanc sur couleurs",
+  "texte": "Des bandes jaunes, vertes et orange ondulent sur fond noir, sous un voile blanc tiré d'un seul geste. Là où il s'amincit, il devient une dentelle fine.",
   "annee": 2025,
-  "technique": "Swipe Acrylique",
+  "technique": "Acrylique fluide, swipe",
   "serie": "Nuit",
   "va_avec": [
     "data/tableaux/dark-flower-shell.json",

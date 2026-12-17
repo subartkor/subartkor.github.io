@@ -4,9 +4,9 @@
   "prix": 15,
   "format": "30x30",
   "statut": "disponible",
-  "texte": "fond blanc swipe noir sur dégradé + lacets",
+  "texte": "Le violet bascule dans un vert d'eau profond, piqué de cellules sombres. Le bord de la vague se déroule en lacets blancs sur le fond clair.",
   "annee": 2025,
-  "technique": "Acrylique Swipe",
+  "technique": "Acrylique fluide, swipe",
   "serie": "Wave",
   "va_avec": [
     "data/tableaux/wave-blue-purple.json",
