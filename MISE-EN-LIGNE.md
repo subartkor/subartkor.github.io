@@ -36,6 +36,12 @@ Dans le projet **galerie**, menu de gauche :
 - Livraison, délai d'envoi, nombre de jours pour changer d'avis (14 minimum).
 - Décocher « mention œuvres d'exemple » quand les vrais tableaux sont en ligne.
 
+### Couleurs et polices
+- **Thème de couleurs** : change toutes les couleurs d'un coup (rouge musée, vert galerie, bleu nuit, prune, ocre, noir, blanc galerie).
+- Pour ajuster une seule couleur (murs, fond, texte, bandeaux) : écrire un code comme `#5c1a1f` (codes sur htmlcolorcodes.com). Vide = couleur du thème.
+- Le texte sur les murs et les bandeaux passe tout seul en clair ou en foncé pour rester lisible.
+- **Police des titres** et **police du texte** : au choix dans la liste.
+
 ### Textes du site
 - Tous les textes de l'accueil (titre, phrase sous le mur, partie « tailles », bandeau cadeau, atelier), de la page Informations, des questions fréquentes et de la page après paiement.
 - Une ligne vide = nouveau paragraphe.
