@@ -6,5 +6,12 @@
   "statut": "disponible",
   "texte": "fond blanc swipe noir sur dégradé + lacets",
   "annee": 2025,
-  "technique": "Acrylique Swipe"
+  "technique": "Acrylique Swipe",
+  "serie": "Wave",
+  "va_avec": [
+    "data/tableaux/wave-gold-pink.json",
+    "data/tableaux/wave-green-purple.json",
+    "data/tableaux/wave-yellow-orange.json",
+    "data/tableaux/wave-yellow-red.json"
+  ]
 }

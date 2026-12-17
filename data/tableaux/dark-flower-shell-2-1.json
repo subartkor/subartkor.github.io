@@ -5,5 +5,12 @@
   "format": "30x30",
   "statut": "disponible",
   "texte": "fond noir + silicone",
-  "annee": 2025
+  "annee": 2025,
+  "serie": "Nuit",
+  "va_avec": [
+    "data/tableaux/dark-flower-shell.json",
+    "data/tableaux/dark-flower-shell-2.json",
+    "data/tableaux/dark-wave.json",
+    "data/tableaux/dragon.json"
+  ]
 }

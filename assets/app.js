@@ -76,6 +76,23 @@ ${nT(t)>1?'':`<rect x="${x+3}" y="${y+5}" width="${W}" height="${H}" fill="#000"
 </g></svg>`;
 }
 
+/* ---------- plusieurs toiles accrochées ensemble au-dessus du canapé, à l'échelle ---------- */
+function groupView(list,cur){
+  // Montage serré : les toiles à l'échelle les unes des autres, 8 cm d'écart, sur une ou plusieurs rangées.
+  const k=4,G=8,MAX=innerWidth<720?100:240,rows=[];let row=[],rw=0;
+  list.forEach(t=>{const [a]=edims(t);if(row.length&&rw+G+a>MAX){rows.push(row);row=[];rw=0}rw+=(row.length?G:0)+a;row.push(t)});if(row.length)rows.push(row);
+  const rw2=rows.map(r=>r.reduce((s,t)=>s+edims(t)[0],0)+G*(r.length-1)),rh=rows.map(r=>Math.max(...r.map(t=>edims(t)[1])));
+  const VW=Math.max(...rw2)*k+2*G*k,VH=(rh.reduce((s,h)=>s+h,0)+G*(rows.length+1))*k,out=[];let y=G*k;
+  rows.forEach((r,i)=>{let x=(VW-rw2[i]*k)/2;
+    r.forEach(t=>{const [a,b]=edims(t),W=a*k,H=b*k,yy=y+(rh[i]*k-H)/2;
+      out.push(`<a href="tableau.html#${esc(t.id)}"><title>${esc(t.titre)}, ${esc(nT(t)>1?ftot(t):fmt(t))}</title>${nT(t)>1?'':`<rect x="${x+4}" y="${yy+7}" width="${W}" height="${H}" fill="#000" opacity=".16"/>`}<svg x="${x}" y="${yy}" width="${W}" height="${H}" viewBox="0 0 400 ${body(t,400).h}" preserveAspectRatio="none">${body(t,400).inner}</svg>${t.id===cur?`<rect x="${x-6}" y="${yy-6}" width="${W+12}" height="${H+12}" fill="none" stroke="currentColor" stroke-width="2" opacity=".7"/>`:''}</a>`);
+      x+=W+G*k});y+=rh[i]*k+G*k});
+  return `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${esc(list.map(t=>t.titre).join(', '))}, accrochées ensemble à l'échelle" style="width:100%;height:auto;display:block;max-height:70vh">${out.join('')}</svg>`;
+}
+const grpW = list => {const W=list.reduce((s,t)=>s+edims(t)[0],0)+8*(list.length-1);return W>=100?(W/100).toFixed(2).replace('.',',')+' m':W+' cm'};
+const series = all => [...new Set(all.map(t=>String(t.serie||'').trim()).filter(Boolean))];
+const grpBox = (list,cur,cap) => `<figure class="grp"><div class="wall">${groupView(list,cur)}</div><figcaption class="mute s">${esc(cap)}</figcaption></figure>`;
+
 const fill=v=>String(v??'').replace(/\{(\w+)\}/g,(m,k)=>({ville:S.ville||'',jours:S.essaiJours,livraison:S.livraison,delai:S.delaiEnvoi,artiste:S.artiste||"l'atelier",nom:S.nom}[k]??m));
 const paras=v=>fill(v).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('');
 const inline=v=>esc(fill(v)).replace(/\n/g,'<br>');
@@ -144,21 +161,23 @@ const render={
   $('#ex').innerHTML=ex();
  },
  galerie(all){
-  let F=location.hash.slice(1)||'tous',sort='ordre',dispo=false;const hasEns=all.some(t=>nT(t)>1);
+  let F=decodeURIComponent(location.hash.slice(1))||'tous',sort='ordre',dispo=false;const hasEns=all.some(t=>nT(t)>1),SR=series(all);
   const fl=$('#fl');
   const draw=()=>{
-   let l=all.filter(t=>(F==='tous'||(F==='ensembles'?nT(t)>1:t.format===F))&&(!dispo||!sold(t)));
+   const isS=F.startsWith('serie-'),sn=isS?F.slice(6):'';
+   let l=all.filter(t=>(F==='tous'||(isS?String(t.serie||'').trim()===sn:F==='ensembles'?nT(t)>1:t.format===F))&&(!dispo||!sold(t)));
    l=[...l].sort(sort==='asc'?(a,b)=>a.prix-b.prix:sort==='desc'?(a,b)=>b.prix-a.prix:sort==='recent'?(a,b)=>(b.annee||0)-(a.annee||0):()=>0);
-   fl.innerHTML=['tous','15x15','20x20','30x30','60x40',...(hasEns?['ensembles']:[])].map(f=>`<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f===F}">${f==='tous'?'Tout':f==='ensembles'?'Ensembles':f.replace('x',' × ')}</button>`).join('')+
+   fl.innerHTML=['tous','15x15','20x20','30x30','60x40',...(hasEns?['ensembles']:[]),...SR.map(x=>'serie-'+x)].map(f=>`<button type="button" data-f="${esc(f)}" aria-pressed="${f===F}">${f==='tous'?'Tout':f==='ensembles'?'Ensembles':f.startsWith('serie-')?'Série '+esc(f.slice(6)):f.replace('x',' × ')}</button>`).join('')+
     `<button type="button" id="dispo" aria-pressed="${dispo}">Disponibles</button>
 <label class="mute" for="sort" style="margin-left:auto">Trier</label><select id="sort"><option value="ordre">Sélection</option><option value="recent">Plus récentes</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>`;
    $('#sort').value=sort;
    $('#n').textContent=`${l.length} œuvre${l.length>1?'s':''}`;
+   const sm=$('#serie-mur');if(sm){const ok=isS&&l.length>1;sm.hidden=!ok;sm.innerHTML=ok?grpBox(l,'',`La série ${sn} sur un même mur, à l'échelle : ${grpW(l)} de large en une rangée. Touchez une toile pour la voir.`):''}
    $('#all').innerHTML=l.map(work).join('')||'<p class="mute">Aucune œuvre dans cette sélection.</p>';
   };
-  fl.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){F=f.dataset.f;history.replaceState(null,'',F==='tous'?location.pathname:'#'+F);draw()}if(e.target.id==='dispo'){dispo=!dispo;draw()}});
+  fl.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){F=f.dataset.f;history.replaceState(null,'',F==='tous'?location.pathname:'#'+encodeURIComponent(F));draw()}if(e.target.id==='dispo'){dispo=!dispo;draw()}});
   fl.addEventListener('change',e=>{if(e.target.id==='sort'){sort=e.target.value;draw()}});
-  addEventListener('hashchange',()=>{F=location.hash.slice(1)||'tous';draw()});
+  addEventListener('hashchange',()=>{F=decodeURIComponent(location.hash.slice(1))||'tous';draw()});
   draw();$('#ex').innerHTML=ex();
  },
  tableau(all){
@@ -204,7 +223,7 @@ ${T.fiche_technique?`<div class="tech"><b>La technique</b>${paras(T.fiche_techni
     navigator.clipboard.writeText(txt+' '+url).then(()=>sh.textContent='Lien copié',()=>prompt('Copiez ce lien :',url));
    };
    const cp=$('#copy');if(cp)cp.onclick=()=>navigator.clipboard.writeText($('#msg').value).then(()=>cp.textContent='Copié',()=>{$('#msg').select();cp.textContent='Sélectionné'});
-   const vs=$('#va-sec');if(vs){vs.hidden=!vaL.length;$('#va').innerHTML=vaL.map(work).join('');const vt=$('#va-t');if(vt)vt.innerHTML=inline(T.va_titre||'Va avec');const vx=$('#va-x');if(vx)vx.innerHTML=T.va_texte?paras(T.va_texte):''}
+   const vs=$('#va-sec');if(vs){vs.hidden=!vaL.length;const vm=$('#va-mur');if(vm)vm.innerHTML=vaL.length?grpBox([t,...vaL],t.id,`« ${t.titre} » (encadrée) avec les toiles qui vont avec, à l'échelle : ${grpW([t,...vaL])} de large en une rangée.`):'';$('#va').innerHTML=vaL.map(work).join('');const vt=$('#va-t');if(vt)vt.innerHTML=inline(T.va_titre||'Va avec');const vx=$('#va-x');if(vx)vx.innerHTML=T.va_texte?paras(T.va_texte):''}
    $('#more').innerHTML=all.filter(x=>x.id!==t.id&&!va.has(x.id)&&!sold(x)).slice(0,3).map(work).join('');
    scrollTo(0,0);
   };

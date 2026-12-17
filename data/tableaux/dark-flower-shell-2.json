@@ -6,5 +6,12 @@
   "statut": "disponible",
   "texte": "fond noir + bulle de silicone étiré",
   "annee": 2025,
-  "technique": "Acrylique + silicone"
+  "technique": "Acrylique + silicone",
+  "serie": "Nuit",
+  "va_avec": [
+    "data/tableaux/dark-flower-shell.json",
+    "data/tableaux/dark-flower-shell-2-1.json",
+    "data/tableaux/dark-wave.json",
+    "data/tableaux/dragon.json"
+  ]
 }

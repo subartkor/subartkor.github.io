@@ -137,3 +137,5 @@ h1,h2,h3,.logo,.price,.cadeau b,.taille .tl b{font-family:var(--ft)}
 #va-x{margin:-8px 0 24px;max-width:40em}
 .tech{margin-top:8px;font-size:15px;color:var(--mute)}.tech b{display:block;color:var(--ink);margin-bottom:6px;font-size:15px}.tech p+p{margin-top:8px}
 #share{margin-top:4px}
+.grp{margin:0 0 32px}.grp .wall{display:block;padding:clamp(8px,2vw,24px);color:var(--ink)}.grp svg a:hover svg,.grp svg a:focus svg{opacity:.85}.grp figcaption{margin-top:10px}
+#serie-mur{margin-bottom:8px}

@@ -28,7 +28,8 @@ Dans le projet **galerie**, menu de gauche :
 - « Position dans la galerie » : 1 = affiché en premier. Sa photo sert aussi d'aperçu quand on partage le lien sur WhatsApp : mettre 1 sur une toile claire et lumineuse.
 - Le mur de l'accueil se compose tout seul avec les tableaux : une toile ajoutée y apparaît, une toile vendue y reste avec une pastille rouge.
 - **Diptyque, triptyque, polyptyque** (2 à 4 toiles vendues ensemble) : un seul tableau dans l'admin, avec le format d'UNE toile, puis « Nombre de toiles », « Accrochage » (côte à côte, l'une au-dessus de l'autre, en carré) et « Espace entre les toiles ». Photo principale = toutes les toiles ensemble. Les photos de chaque toile sont facultatives.
-- **Va avec** : pour des toiles qui se répondent mais se vendent séparément. Choisir les autres tableaux dans la liste : le lien apparaît sur les deux fiches.
+- **Série** (ex. Wave, Nuit) : même nom exact sur chaque toile de la série. La page Œuvres propose alors un filtre « Série Wave » avec toute la série sur un mur.
+- **Va avec** : pour des toiles qui se répondent mais se vendent séparément. Choisir les autres tableaux dans la liste : le lien apparaît sur les deux fiches, avec un montage des toiles ensemble sur un mur, à l'échelle.
 - Après une vente : ouvrir le tableau, statut → **Vendu**, enregistrer. À faire tout de suite, surtout avec PayPal.
 
 ### Réglages du site

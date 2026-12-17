@@ -98,6 +98,10 @@ content:
         label: Lien de paiement Stripe
         description: Facultatif. Format https://buy.stripe.com/…
         type: string
+      - name: serie
+        label: Série
+        description: "Nom de la série (ex. Wave, Nuit). Les toiles d'une même série se filtrent ensemble sur la page Œuvres, avec un aperçu de la série sur un mur. Écrire le nom exactement pareil sur chaque toile."
+        type: string
       - name: va_avec
         label: Va avec
         description: Les toiles qui se répondent mais se vendent séparément. Le lien s'affiche sur les deux fiches.
