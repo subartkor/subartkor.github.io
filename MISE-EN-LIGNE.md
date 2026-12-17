@@ -25,7 +25,8 @@ Dans le projet **galerie**, menu de gauche :
 
 ### Tableaux
 - « Ajouter » pour chaque tableau : titre, photo (de face, à la lumière du jour, sans reflet), prix, format, statut. Puis **Enregistrer**.
-- **Technique** : garder les deux formulations du site, « Acrylique fluide, swipe » ou « Acrylique fluide et silicone », pour des fiches cohérentes.
+- **Technique** : à choisir dans la liste. Pour une nouvelle technique, l'ajouter d'abord dans la rubrique « Techniques » du menu, écrite comme elle doit s'afficher, puis la choisir sur le tableau.
+- **Fond** : noir, blanc ou coloré (facultatif). Il s'affiche sur la fiche, après la technique.
 - **Description** : 1 ou 2 phrases pour l'acheteur. D'abord ce qu'on voit (couleurs, forme), puis le geste. Celles en place sont écrites d'après les photos : corriger une couleur si elle est fausse.
 - Les filtres de taille et le pied de page ne montrent que les formats qui ont au moins une toile : un nouveau format apparaît tout seul.
 - « Position dans la galerie » : 1 = affiché en premier. Sa photo sert aussi d'aperçu quand on partage le lien sur WhatsApp : mettre 1 sur une toile claire et lumineuse.
