@@ -28,7 +28,7 @@ Dans le projet **galerie**, menu de gauche :
 - **Technique** : à choisir dans la liste. Pour une nouvelle technique, l'ajouter d'abord dans la rubrique « Techniques » du menu, écrite comme elle doit s'afficher, puis la choisir sur le tableau.
 - **Fond** : noir, blanc ou coloré (facultatif). Il s'affiche sur la fiche, après la technique.
 - **Description** : 1 ou 2 phrases pour l'acheteur. D'abord ce qu'on voit (couleurs, forme), puis le geste. Celles en place sont écrites d'après les photos : corriger une couleur si elle est fausse.
-- Les filtres de taille et le pied de page ne montrent que les formats qui ont au moins une toile : un nouveau format apparaît tout seul.
+- **Format** : à choisir dans la liste. Pour une nouvelle taille, l'ajouter d'abord dans la rubrique « Formats » du menu (largeur et hauteur en cm, mesurées au centimètre près), puis la choisir sur le tableau. Les filtres de taille, la partie « tailles » de l'accueil et le pied de page ne montrent que les formats qui ont au moins une toile.
 - « Position dans la galerie » : 1 = affiché en premier. Sa photo sert aussi d'aperçu quand on partage le lien sur WhatsApp : mettre 1 sur une toile claire et lumineuse.
 - Le mur de l'accueil se compose tout seul avec les tableaux : une toile ajoutée y apparaît, une toile vendue y reste avec une pastille rouge.
 - **Diptyque, triptyque, polyptyque** (2 à 4 toiles vendues ensemble) : un seul tableau dans l'admin, avec le format d'UNE toile, puis « Nombre de toiles », « Accrochage » (côte à côte, l'une au-dessus de l'autre, en carré) et « Espace entre les toiles ». Photo principale = toutes les toiles ensemble. Les photos de chaque toile sont facultatives.
