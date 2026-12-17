@@ -1,13 +1,13 @@
 # Galerie de Julien : guide
 
-- **Site** : https://sanaeb.github.io/galerie/
-- **Admin** : https://app.pagescms.org (projet « galerie »)
-- **Code** : dépôt GitHub `sanaeb/galerie` (compte de Sanae, qui s'occupe de la partie technique)
+- **Site** : https://subartkor.github.io/
+- **Admin** : https://app.pagescms.org (projet « subartkor.github.io »)
+- **Code** : dépôt GitHub `subartkor/subartkor.github.io` (organisation GitHub de la galerie ; Sanae s'occupe de la partie technique)
 
 ## Déjà fait
 
 - Le site est en ligne, hébergé gratuitement par GitHub Pages sur le compte de Sanae.
-- L'admin Pages CMS est installé sur le dépôt `galerie`.
+- L'admin Pages CMS est installé sur le dépôt `subartkor.github.io`.
 - Julien est invité comme collaborateur.
 - Chaque enregistrement dans l'admin republie le site automatiquement en 1 à 2 minutes. Les photos sont réduites et compressées au passage. Une version légère est aussi créée pour les murs et les vignettes : le site reste rapide sur téléphone.
 
@@ -74,7 +74,7 @@ Tant qu'aucun nom PayPal.me ni lien Stripe n'est réglé, le site propose de **r
    - Limiter le nombre de paiements à 1.
    - Collecter l'adresse de livraison.
    - Ajouter les frais de livraison (option « frais de port » du lien), du même montant que sur le site.
-   - Après paiement, rediriger vers `https://sanaeb.github.io/galerie/merci.html`.
+   - Après paiement, rediriger vers `https://subartkor.github.io/merci.html`.
 3. Coller le lien dans le champ « Lien de paiement Stripe » du tableau.
 
 PayPal et Stripe prennent une commission sur chaque vente, sans abonnement.
