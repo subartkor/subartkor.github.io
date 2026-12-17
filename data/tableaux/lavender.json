@@ -1,0 +1,10 @@
+{
+  "titre": "Lavender",
+  "image": "/images/tableaux/lavender.jpg",
+  "prix": 15,
+  "format": "20x20",
+  "statut": "disponible",
+  "texte": "Un bleu lavande parcouru de fines cellules, traversé par quelques éclats de bleu vif et de mauve.",
+  "technique": "Acrylique fluide et silicone",
+  "fond": "colore"
+}
