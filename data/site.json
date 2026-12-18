@@ -3,11 +3,11 @@
   "artiste": "Subli",
   "ville": "Villeurbanne",
   "email": "roux.julien1979@gmail.com",
+  "paypal": "paypal.me/AtelierSubArtKor",
+  "description": "Peintures originales en acrylique fluide, chacune unique. Paiement sécurisé, envoi suivi.",
   "livraison": "En point relais, France métropolitaine",
+  "port": 5.99,
   "delaiEnvoi": "sous 3 jours ouvrés",
   "essaiJours": 14,
-  "noelLimite": "",
-  "exemples": false,
-  "description": "Peintures originales en acrylique fluide, chacune unique. Paiement sécurisé, envoi suivi.",
-  "port": 5.99
+  "exemples": false
 }
