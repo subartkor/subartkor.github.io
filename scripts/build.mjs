@@ -85,7 +85,7 @@ if (sharp) {
   // Un dépôt nommé <compte>.github.io est servi à la racine (https://<compte>.github.io/).
   const host = owner ? `${owner.toLowerCase()}.github.io` : '';
   const base = owner && repo ? (repo.toLowerCase() === host ? `https://${host}/` : `https://${host}/${repo}/`) : '';
-  const first = JSON.parse(fs.readFileSync(path.join(out, 'data/tableaux.json'), 'utf8')).find(t => t.image && t.statut !== 'vendu');
+  const first = JSON.parse(fs.readFileSync(path.join(out, 'data/tableaux.json'), 'utf8')).find(t => t.image && !['vendu', 'reserve'].includes(t.statut));
   const og = `<meta property="og:type" content="website"><meta property="og:title" content="${at(nom + (site.artiste ? ' · ' + site.artiste : ''))}"><meta property="og:description" content="${at(desc)}">` +
     (base ? `<meta property="og:url" content="${base}">` : '') + (base && first ? `<meta property="og:image" content="${at(base + first.image)}">` : '');
   for (const f of fs.readdirSync(out).filter(f => f.endsWith('.html'))) {

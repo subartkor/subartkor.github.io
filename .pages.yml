@@ -76,6 +76,8 @@ content:
           values:
             - name: disponible
               label: Disponible
+            - name: reserve
+              label: Réservé (promis, pas encore payé)
             - name: vendu
               label: Vendu
       - name: texte
